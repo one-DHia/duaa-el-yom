@@ -1,0 +1,27 @@
+{
+  "short_name": "DUAA",
+  "name": "DUAA",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "display": "standalone",
+  "orientation": "portrait",
+  "description": "DUAA Islamic App - Invocations quotidiennes à 8h00, Azkar du matin et du soir, chapelet numérique et horaires des prières."
+}

@@ -1,0 +1,741 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { BookOpen, Download, CheckCircle, Search, Bookmark, ChevronLeft, ChevronRight, Type, Sparkles, Languages, Info, X } from 'lucide-react';
+import { QURAN_SURAHS } from '../data/quranMetadata';
+import { isQuranDownloaded, downloadFullQuran, getSurahData, getAyahTafsir, getQuranBookmark, saveQuranBookmark, clearQuranCache } from '../services/quranService';
+
+export default function QuranReader({ showToast, lang = 'fr' }) {
+  const [downloaded, setDownloaded] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState(0);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSurahId, setSelectedSurahId] = useState(null);
+  const [surahData, setSurahData] = useState(null);
+  const [loadingSurah, setLoadingSurah] = useState(false);
+  const [fontSize, setFontSize] = useState(24);
+  const [transLang, setTransLang] = useState(() => (lang === 'en' ? 'en' : 'fr'));
+  const [bookmark, setBookmark] = useState(() => getQuranBookmark());
+  const [activeAyah, setActiveAyah] = useState(null);
+
+  // Etat pour le Tafsir Modal
+  const [tafsirModalData, setTafsirModalData] = useState(null);
+  const [loadingTafsir, setLoadingTafsir] = useState(false);
+
+  const ayahRefs = useRef({});
+
+  // Vérification initiale du statut hors-ligne
+  useEffect(() => {
+    isQuranDownloaded().then(setDownloaded);
+  }, []);
+
+  // Chargement de la sourate avec la traduction sélectionnée
+  useEffect(() => {
+    if (!selectedSurahId) return;
+    setLoadingSurah(true);
+    getSurahData(selectedSurahId, transLang).then((data) => {
+      setSurahData(data);
+      setLoadingSurah(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }, [selectedSurahId, transLang]);
+
+  // Télécharger le Coran complet (Arabe + Traductions Fr/En + Tafsir)
+  const handleDownload = async () => {
+    setDownloading(true);
+    setDownloadProgress(10);
+    try {
+      await downloadFullQuran((progress) => setDownloadProgress(progress));
+      setDownloaded(true);
+      if (showToast) showToast('Saint Coran, traductions & Tafsir téléchargés avec succès (100% Hors-ligne) !');
+    } catch (err) {
+      if (showToast) showToast('Erreur lors du téléchargement. Veuillez réessayer.');
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  // Marquer un verset
+  const handleBookmarkAyah = (surahNum, ayahNum, surahName) => {
+    const newBm = saveQuranBookmark(surahNum, ayahNum, surahName);
+    setBookmark(newBm);
+    setActiveAyah(ayahNum);
+    if (showToast) showToast(`Marque-page : ${surahName} (Verset ${ayahNum})`);
+  };
+
+  // Vider le cache Coran
+  const handleClearCache = async () => {
+    if (!window.confirm('Vider le cache ? Tu devras re-télécharger le Coran.')) return;
+    await clearQuranCache();
+    setDownloaded(false);
+    setSelectedSurahId(null);
+    setSurahData(null);
+    if (showToast) showToast('Cache vidé — prêt pour un nouveau téléchargement');
+  };
+
+  // Reprendre la lecture
+  const handleResumeBookmark = () => {
+    if (!bookmark) return;
+    setSelectedSurahId(bookmark.surahNumber);
+    setActiveAyah(bookmark.ayahNumber);
+  };
+
+  // Ouvrir le Tafsir d'un verset
+  const handleOpenTafsir = async (ayahNumberInSurah) => {
+    if (!surahData) return;
+    setLoadingTafsir(true);
+    setTafsirModalData({
+      surahName: surahData.name,
+      englishName: surahData.englishName,
+      surahNumber: surahData.number,
+      ayahNumber: ayahNumberInSurah,
+      text: 'Chargement du Tafsir Al-Muyassar certifié...',
+    });
+
+    const tafsirText = await getAyahTafsir(surahData.number, ayahNumberInSurah);
+    setTafsirModalData({
+      surahName: surahData.name,
+      englishName: surahData.englishName,
+      surahNumber: surahData.number,
+      ayahNumber: ayahNumberInSurah,
+      text: tafsirText || 'Explication indisponible pour ce verset.',
+    });
+    setLoadingTafsir(false);
+  };
+
+  // Filtrer les sourates
+  const filteredSurahs = QURAN_SURAHS.filter((s) => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return true;
+    return (
+      s.name.includes(q) ||
+      s.englishName.toLowerCase().includes(q) ||
+      s.englishNameTranslation.toLowerCase().includes(q) ||
+      s.id.toString() === q
+    );
+  });
+
+  return (
+    <div className="quran-container" style={{ padding: '1rem', maxWidth: '900px', margin: '0 auto' }}>
+      {/* En-tête Statut Hors-ligne */}
+      <div className="quran-status-card" style={{
+        background: 'var(--card-bg, rgba(255,255,255,0.05))',
+        backdropFilter: 'blur(10px)',
+        border: '1px solid var(--card-border, rgba(255,255,255,0.1))',
+        borderRadius: '16px',
+        padding: '1.25rem',
+        marginBottom: '1.5rem',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.75rem'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{
+              background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+              padding: '0.6rem',
+              borderRadius: '12px',
+              color: '#fff',
+              display: 'flex'
+            }}>
+              <BookOpen size={24} />
+            </div>
+            <div>
+              <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: '700' }}>القرآن الكريم (Saint Coran)</h2>
+              <span style={{ fontSize: '0.825rem', opacity: 0.8 }}>
+                Texte Uthmani • Traduction Hamidullah (FR) / Saheeh (EN) • Tafsir Al-Muyassar
+              </span>
+            </div>
+          </div>
+
+          {downloaded ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                background: 'var(--accent-soft)',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border-color)',
+                padding: '0.4rem 0.85rem',
+                borderRadius: '20px',
+                fontSize: '0.82rem',
+                fontWeight: '600'
+              }}>
+                <CheckCircle size={15} /> Hors-ligne actif
+              </div>
+              <button
+                onClick={handleClearCache}
+                title="Vider le cache et re-télécharger"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  background: 'transparent',
+                  border: '1px solid var(--border-color)',
+                  color: 'var(--text-muted)',
+                  padding: '0.4rem 0.75rem',
+                  borderRadius: '20px',
+                  fontSize: '0.78rem',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+                onMouseEnter={e => { e.target.style.color = 'var(--text-primary)'; e.target.style.borderColor = 'var(--text-primary)'; }}
+                onMouseLeave={e => { e.target.style.color = 'var(--text-muted)'; e.target.style.borderColor = 'var(--border-color)'; }}
+              >
+                🗑 Vider le cache
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={handleDownload}
+              disabled={downloading}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                background: 'linear-gradient(135deg, #10b981, #059669)',
+                color: '#fff',
+                border: 'none',
+                padding: '0.55rem 1rem',
+                borderRadius: '12px',
+                fontSize: '0.85rem',
+                fontWeight: '600',
+                cursor: downloading ? 'not-allowed' : 'pointer'
+              }}
+            >
+              <Download size={16} />
+              {downloading ? `Téléchargement... ${downloadProgress}%` : 'Télécharger tout (Coran, Traduction & Tafsir)'}
+            </button>
+          )}
+        </div>
+
+        {downloading && (
+          <div style={{ width: '100%', background: 'rgba(255,255,255,0.1)', height: '6px', borderRadius: '3px', overflow: 'hidden' }}>
+            <div style={{ width: `${downloadProgress}%`, background: '#10b981', height: '100%', transition: 'width 0.3s ease' }} />
+          </div>
+        )}
+
+        {/* Marque-page Reprendre la lecture */}
+        {bookmark && (
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justify: 'space-between',
+            background: 'rgba(245, 158, 11, 0.1)',
+            border: '1px dashed rgba(245, 158, 11, 0.4)',
+            padding: '0.6rem 1rem',
+            borderRadius: '10px',
+            fontSize: '0.875rem'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#f59e0b' }}>
+              <Bookmark size={16} />
+              <span>Dernière lecture : <strong>{bookmark.surahName}</strong> (Verset {bookmark.ayahNumber})</span>
+            </div>
+            <button
+              onClick={handleResumeBookmark}
+              style={{
+                background: '#f59e0b',
+                color: '#fff',
+                border: 'none',
+                padding: '0.25rem 0.65rem',
+                borderRadius: '6px',
+                fontSize: '0.75rem',
+                fontWeight: '600',
+                cursor: 'pointer'
+              }}
+            >
+              Reprendre
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* VUE 1 : Liste des Sourates */}
+      {!selectedSurahId ? (
+        <div>
+          {/* Barre de Recherche */}
+          <div style={{ position: 'relative', marginBottom: '1.25rem' }}>
+            <Search size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
+            <input
+              type="text"
+              placeholder="Rechercher une sourate (ex: Al-Fatiha, Yasin, البقرة, 36)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '0.75rem 1rem 0.75rem 2.5rem',
+                borderRadius: '12px',
+                border: '1px solid var(--card-border, rgba(255,255,255,0.15))',
+                background: 'var(--card-bg, rgba(255,255,255,0.05))',
+                color: 'inherit',
+                fontSize: '0.95rem',
+                outline: 'none'
+              }}
+            />
+          </div>
+
+          {/* Grille des Sourates */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+            gap: '0.85rem'
+          }}>
+            {filteredSurahs.map((surah) => (
+              <div
+                key={surah.id}
+                onClick={() => setSelectedSurahId(surah.id)}
+                className="surah-card"
+                style={{
+                  background: 'var(--card-bg, rgba(255,255,255,0.03))',
+                  border: '1px solid var(--card-border, rgba(255,255,255,0.08))',
+                  borderRadius: '14px',
+                  padding: '1rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justify: 'space-between',
+                  cursor: 'pointer',
+                  transition: 'transform 0.2s ease, border-color 0.2s ease'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                  <div style={{
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: '10px',
+                    background: 'rgba(245, 158, 11, 0.12)',
+                    color: '#f59e0b',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justify: 'center',
+                    fontWeight: '700',
+                    fontSize: '0.9rem',
+                    flexShrink: 0
+                  }}>
+                    <span style={{ margin: 'auto' }}>{surah.id}</span>
+                  </div>
+
+                  <div>
+                    <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '600' }}>{surah.englishName}</h3>
+                    <div style={{ fontSize: '0.775rem', opacity: 0.75 }}>
+                      {surah.englishNameTranslation} • {surah.numberOfAyahs} versets
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ fontFamily: 'Traditional Arabic, Amiri, serif', fontSize: '1.4rem', color: '#f59e0b', fontWeight: 'bold' }}>
+                    {surah.name}
+                  </div>
+                  <span style={{ fontSize: '0.7rem', opacity: 0.5, textTransform: 'uppercase' }}>
+                    {surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        /* VUE 2 : Lecteur de Sourate */
+        <div>
+          {/* Barre d'outils du lecteur */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justify: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+            background: 'var(--card-bg, rgba(255,255,255,0.05))',
+            padding: '0.75rem 1rem',
+            borderRadius: '14px',
+            marginBottom: '1.25rem',
+            border: '1px solid var(--card-border, rgba(255,255,255,0.1))'
+          }}>
+            <button
+              onClick={() => setSelectedSurahId(null)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                background: 'rgba(255,255,255,0.1)',
+                color: 'inherit',
+                border: 'none',
+                padding: '0.45rem 0.85rem',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontSize: '0.85rem',
+                fontWeight: '600'
+              }}
+            >
+              <ChevronLeft size={18} /> Sourates
+            </button>
+
+            {/* Sélecteur de Traduction */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(0,0,0,0.2)', padding: '0.2rem 0.5rem', borderRadius: '8px' }}>
+              <Languages size={16} style={{ opacity: 0.7 }} />
+              <select
+                value={transLang}
+                onChange={(e) => setTransLang(e.target.value)}
+                style={{
+                  background: 'transparent',
+                  color: 'inherit',
+                  border: 'none',
+                  outline: 'none',
+                  fontSize: '0.825rem',
+                  fontWeight: '600',
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="fr" style={{ background: '#1e293b' }}>🇫🇷 Traduction Français (Hamidullah)</option>
+                <option value="en" style={{ background: '#1e293b' }}>🇬🇧 English Translation (Saheeh)</option>
+                <option value="none" style={{ background: '#1e293b' }}>🇸🇦 Arabe uniquement</option>
+              </select>
+            </div>
+
+            {/* Taille de Police */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <Type size={16} style={{ opacity: 0.6 }} />
+              <button
+                onClick={() => setFontSize((prev) => Math.max(18, prev - 2))}
+                style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'inherit', borderRadius: '4px', padding: '0.2rem 0.5rem', cursor: 'pointer' }}
+              >
+                A-
+              </button>
+              <span style={{ fontSize: '0.8rem', opacity: 0.7 }}>{fontSize}px</span>
+              <button
+                onClick={() => setFontSize((prev) => Math.min(42, prev + 2))}
+                style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'inherit', borderRadius: '4px', padding: '0.2rem 0.5rem', cursor: 'pointer' }}
+              >
+                A+
+              </button>
+            </div>
+
+            {/* Nav Prec / Suiv */}
+            <div style={{ display: 'flex', gap: '0.35rem' }}>
+              <button
+                disabled={selectedSurahId <= 1}
+                onClick={() => setSelectedSurahId((id) => id - 1)}
+                style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'inherit', padding: '0.4rem 0.6rem', borderRadius: '6px', cursor: selectedSurahId <= 1 ? 'not-allowed' : 'pointer' }}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                disabled={selectedSurahId >= 114}
+                onClick={() => setSelectedSurahId((id) => id + 1)}
+                style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'inherit', padding: '0.4rem 0.6rem', borderRadius: '6px', cursor: selectedSurahId >= 114 ? 'not-allowed' : 'pointer' }}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
+
+          {loadingSurah ? (
+            <div style={{ textAlign: 'center', padding: '3rem 0', opacity: 0.7 }}>
+              <Sparkles className="spin" size={32} style={{ color: '#f59e0b' }} />
+              <p>Chargement de la sourate et des traductions certifiées...</p>
+            </div>
+          ) : surahData ? (
+            <div style={{
+              background: 'var(--card-bg, rgba(255,255,255,0.03))',
+              border: '1px solid var(--card-border, rgba(255,255,255,0.08))',
+              borderRadius: '16px',
+              padding: '2rem 1.5rem'
+            }}>
+              {/* En-tete Sourate */}
+              <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+                <h1 style={{ fontFamily: 'Traditional Arabic, Amiri, serif', fontSize: '2.5rem', color: 'var(--text-primary)', margin: '0 0 0.3rem 0' }}>
+                  سُورَةُ {surahData.name}
+                </h1>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                  {surahData.englishName} ({surahData.englishNameTranslation}) • {surahData.numberOfAyahs} versets
+                </div>
+              </div>
+
+              {/* ── Basmalah ── en-tête décoratif, hors numérotation des versets ── */}
+              {selectedSurahId !== 9 && selectedSurahId !== 1 && (
+                <div style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  margin: '0.5rem 0 2rem 0',
+                  padding: '1rem 1.5rem',
+                  borderTop: '1px solid var(--border-color)',
+                  borderBottom: '1px solid var(--border-color)',
+                  position: 'relative',
+                }}>
+                  {/* Ornements latéraux */}
+                  <div style={{
+                    position: 'absolute',
+                    top: '50%',
+                    left: '0.75rem',
+                    transform: 'translateY(-50%)',
+                    opacity: 0.25,
+                    fontSize: '1rem',
+                    fontFamily: 'serif',
+                  }}>﴾</div>
+                  <div style={{
+                    position: 'absolute',
+                    top: '50%',
+                    right: '0.75rem',
+                    transform: 'translateY(-50%)',
+                    opacity: 0.25,
+                    fontSize: '1rem',
+                    fontFamily: 'serif',
+                  }}>﴿</div>
+
+                  {/* Texte de la Basmalah */}
+                  <div style={{
+                    fontFamily: 'Scheherazade New, Amiri, Traditional Arabic, serif',
+                    fontSize: `${fontSize + 2}px`,
+                    color: 'var(--text-primary)',
+                    direction: 'rtl',
+                    lineHeight: '2',
+                    letterSpacing: '0.02em',
+                    opacity: 0.88,
+                  }}>
+                    بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                  </div>
+
+                  {/* Label explicite (non-verset) */}
+                  <div style={{
+                    fontSize: '0.65rem',
+                    color: 'var(--text-muted)',
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                  }}>
+                    Basmalah · non numérotée
+                  </div>
+                </div>
+              )}
+
+              {/* ── Texte continu style Mushaf ── */}
+              <div style={{
+                direction: 'rtl',
+                textAlign: 'justify',
+                fontFamily: 'Amiri, Scheherazade New, Traditional Arabic, serif',
+                fontSize: `${fontSize}px`,
+                lineHeight: '2.8',
+                color: 'var(--text-arabic, var(--text-primary))',
+                padding: '0 0.5rem',
+              }}>
+                {surahData.ayahs.map((ayah) => (
+                  <span key={ayah.numberInSurah} ref={(el) => (ayahRefs.current[ayah.numberInSurah] = el)}>
+                    <span
+                      style={{
+                        background: activeAyah === ayah.numberInSurah ? 'var(--accent-soft)' : 'transparent',
+                        borderRadius: '4px',
+                        padding: '0 2px',
+                        transition: 'background 0.2s ease',
+                      }}
+                    >
+                      {ayah.text}
+                    </span>
+                    {/* Numéro de verset en cercle cliquable — Bookmark + Tafsir */}
+                    <span
+                      title={`Verset ${ayah.numberInSurah} — Cliquer pour actions`}
+                      onClick={() => setActiveAyah(prev => prev === ayah.numberInSurah ? null : ayah.numberInSurah)}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '1.8em',
+                        height: '1.8em',
+                        borderRadius: '50%',
+                        border: `1px solid ${activeAyah === ayah.numberInSurah ? 'var(--text-primary)' : 'var(--border-color)'}`,
+                        background: activeAyah === ayah.numberInSurah ? 'var(--text-primary)' : 'var(--bg-glass, rgba(0,0,0,0.03))',
+                        color: activeAyah === ayah.numberInSurah ? 'var(--bg-primary)' : 'var(--text-secondary)',
+                        fontSize: '0.55em',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        margin: '0 0.35em',
+                        verticalAlign: 'middle',
+                        transition: 'all 0.2s ease',
+                        flexShrink: 0,
+                        direction: 'ltr',
+                        fontFamily: "'Outfit', sans-serif",
+                        userSelect: 'none',
+                      }}
+                    >
+                      {ayah.numberInSurah}
+                    </span>
+                    {/* Actions Marque-page & Tafsir au clic sur le numéro */}
+                    {activeAyah === ayah.numberInSurah && (
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          gap: '0.35rem',
+                          verticalAlign: 'middle',
+                          direction: 'ltr',
+                        }}
+                      >
+                        <button
+                          onClick={(e) => { e.stopPropagation(); handleBookmarkAyah(surahData.number, ayah.numberInSurah, surahData.englishName); }}
+                          style={{
+                            background: 'var(--text-primary)',
+                            border: 'none',
+                            color: 'var(--bg-primary)',
+                            borderRadius: 6,
+                            padding: '0.15rem 0.45rem',
+                            fontSize: '0.5em',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.2rem',
+                            fontFamily: "'Outfit', sans-serif",
+                          }}
+                        >
+                          <Bookmark size={10} /> Marquer
+                        </button>
+                        <button
+                          onClick={(e) => { e.stopPropagation(); handleOpenTafsir(ayah.numberInSurah); }}
+                          style={{
+                            background: 'var(--accent-soft)',
+                            border: '1px solid var(--border-color)',
+                            color: 'var(--text-primary)',
+                            borderRadius: 6,
+                            padding: '0.15rem 0.45rem',
+                            fontSize: '0.5em',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.2rem',
+                            fontFamily: "'Outfit', sans-serif",
+                          }}
+                        >
+                          <Info size={10} /> Tafsir
+                        </button>
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
+
+              {/* ── Traductions sous le texte ── */}
+              {transLang !== 'none' && (
+                <div style={{ marginTop: '2rem', borderTop: '1px solid var(--border-color)', paddingTop: '1.5rem' }}>
+                  <p style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: '1rem' }}>
+                    {transLang === 'fr' ? '🇫🇷 Traduction — Hamidullah' : '🇬🇧 Translation — Saheeh International'}
+                  </p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    {surahData.ayahs.map((ayah) => ayah.translation ? (
+                      <div key={ayah.numberInSurah} style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
+                        <span style={{
+                          flexShrink: 0,
+                          background: 'var(--accent-soft)',
+                          color: 'var(--text-primary)',
+                          border: '1px solid var(--border-color)',
+                          fontSize: '0.7rem',
+                          fontWeight: 700,
+                          padding: '0.15rem 0.5rem',
+                          borderRadius: 6,
+                          marginTop: '0.15rem',
+                        }}>{ayah.numberInSurah}</span>
+                        <p style={{
+                          margin: 0,
+                          fontSize: `${Math.max(13, fontSize - 9)}px`,
+                          lineHeight: '1.75',
+                          color: 'var(--text-secondary)',
+                          fontStyle: 'italic',
+                        }}>{ayah.translation}</p>
+                      </div>
+                    ) : null)}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <p style={{ textAlign: 'center', opacity: 0.7 }}>Impossible de charger cette sourate.</p>
+          )}
+        </div>
+      )}
+
+      {/* MODAL TAFSIR AL-MUYASSAR */}
+      {tafsirModalData && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0,0,0,0.6)',
+          backdropFilter: 'blur(8px)',
+          zIndex: 9999,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '1rem'
+        }}>
+          <div style={{
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-color)',
+            borderRadius: '20px',
+            maxWidth: '620px',
+            width: '100%',
+            maxHeight: '85vh',
+            overflowY: 'auto',
+            padding: '1.5rem',
+            boxShadow: 'var(--shadow-hover)',
+            position: 'relative',
+            color: 'var(--text-primary)'
+          }}>
+            <button
+              onClick={() => setTafsirModalData(null)}
+              style={{
+                position: 'absolute',
+                top: '1.25rem',
+                right: '1.25rem',
+                background: 'var(--accent-soft)',
+                border: '1px solid var(--border-color)',
+                color: 'var(--text-primary)',
+                borderRadius: '50%',
+                width: '32px',
+                height: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer'
+              }}
+            >
+              <X size={18} />
+            </button>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
+              <Info size={18} />
+              <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: '700' }}>
+                Tafsir Al-Muyassar (التفسير الميسر)
+              </h3>
+            </div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
+              Sourate {tafsirModalData.englishName} ({tafsirModalData.surahName}) • Verset {tafsirModalData.ayahNumber}
+            </div>
+
+            {loadingTafsir ? (
+              <div style={{ textAlign: 'center', padding: '2rem 0', opacity: 0.7 }}>
+                <Sparkles className="spin" size={24} style={{ color: 'var(--text-primary)' }} />
+                <p style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>Chargement de l'explication officielle...</p>
+              </div>
+            ) : (
+              <div style={{
+                background: 'var(--accent-soft)',
+                border: '1px solid var(--border-color)',
+                borderRadius: '14px',
+                padding: '1.25rem',
+                direction: 'rtl',
+                textAlign: 'justify',
+                fontFamily: 'Amiri, Scheherazade New, Traditional Arabic, serif',
+                fontSize: '1.3rem',
+                lineHeight: '2.2',
+                color: 'var(--text-arabic, var(--text-primary))'
+              }}>
+                {tafsirModalData.text}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
