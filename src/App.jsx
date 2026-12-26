@@ -5,7 +5,7 @@ import DuaaExplorer from './components/DuaaExplorer';
 import NotificationSettings from './components/NotificationSettings';
 import ShareModal from './components/ShareModal';
 import TasbihModal from './components/TasbihModal';
-import TabNav from './components/TabNav';
+import {Welcome, LibraryPage, Navigation, Periods} from './components/Companion';
 import DailyTab from './components/tabs/DailyTab';
 import SabahTab from './components/tabs/SabahTab';
 import MasaaTab from './components/tabs/MasaaTab';
@@ -36,7 +36,10 @@ export default function App() {
   // ── UI Modals State ──────────────────────────────────────────────────────────
   const [activeTab, setActiveTab] = useState('daily');
   const [theme, setTheme] = useState('light');
-  const [lang, setLang] = useState('fr');
+  const [lang, setLang] = useState(() => {
+    const saved = localStorage.getItem('duaa_lang');
+    return ['fr','en','ar'].includes(saved) ? saved : 'fr';
+  });
   const [favorites, setFavorites] = useState([]);
   const [showNotifModal, setShowNotifModal] = useState(false);
   const [showTasbihModal, setShowTasbihModal] = useState(false);
@@ -55,12 +58,11 @@ export default function App() {
 
   // ── Persist preferences ──────────────────────────────────────────────────────
   useEffect(() => {
-    const savedTheme = localStorage.getItem('duaa_theme') || 'light';
+    const savedTheme = localStorage.getItem('duaa_theme') || 'sepia';
     setTheme(savedTheme);
     document.documentElement.setAttribute('data-theme', savedTheme);
 
-    const savedLang = localStorage.getItem('duaa_lang') || 'fr';
-    setLang(savedLang);
+
 
     const savedFavs = JSON.parse(localStorage.getItem('duaa_favorites') || '[]');
     setFavorites(savedFavs);
@@ -80,15 +82,14 @@ export default function App() {
     localStorage.setItem('duaa_theme', next);
     document.documentElement.setAttribute('data-theme', next);
     const themeNames = { dark: 'Thème Nuit 🌙', sepia: 'Thème Sépia 📜', light: 'Thème Clair ☀️' };
-    showToast(themeNames[next]);
+    showToast(lang==='ar' ? {sepia:'المظهر الدافئ',light:'المظهر الفاتح',dark:'المظهر الداكن'}[next] : themeNames[next]);
   };
 
   // ── Language toggle ───────────────────────────────────────────────────────────
-  const toggleLang = () => {
-    const next = lang === 'fr' ? 'en' : 'fr';
+  const toggleLang = (next) => {
     setLang(next);
     localStorage.setItem('duaa_lang', next);
-    showToast(next === 'en' ? 'Language switched to English' : 'Langue changée en Français');
+    showToast(next === 'ar' ? 'تم اختيار العربية' : next === 'en' ? 'Language switched to English' : 'Langue changée en Français');
   };
 
   // ── Favorites toggle ─────────────────────────────────────────────────────────
@@ -108,13 +109,7 @@ export default function App() {
   // ── Refresh 8 AM Duaa ────────────────────────────────────────────────────────
   const fetchDailyDuaa = useCallback(async () => {
     setDailyData(getDaily8AMDuaaInfo());
-    try {
-      const res = await fetch('/api/duaa/daily');
-      if (res.ok) {
-        const json = await res.json();
-        if (json.status === 'success') setDailyData(json);
-      }
-    } catch (_) {}
+    setHijriData(getHijriDate());
   }, []);
 
   // ── Favorites combined catalog ────────────────────────────────────────────────
@@ -123,6 +118,16 @@ export default function App() {
 
   // ── Shared props for tabs ─────────────────────────────────────────────────────
   const sharedTabProps = { favorites, onToggleFavorite: toggleFavorite, onShare: setShareDuaa, showToast, lang };
+  const go = tab => {
+    if(tab==='tasbih') return setShowTasbihModal(true);
+    setActiveTab(tab);
+    window.scrollTo(0,0);
+  };
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'دعاء اليوم' : 'Duaa El Yom';
+  }, [lang]);
 
   return (
     <div className="app-container">
@@ -139,13 +144,13 @@ export default function App() {
       />
 
       <main className="app-content">
-        {dailyData && (
+        {activeTab === 'daily' && <Welcome lang={lang} date={hijriData} go={go} streak={streakData.streak} />}
+        {['daily','explore','sabah','masaa'].includes(activeTab) && <Periods go={go} lang={lang}/>}
+        {activeTab === 'daily' && dailyData && (
           <Countdown8AM
             nextRefreshAt={dailyData.meta.nextRefreshAt}
             onRefresh={fetchDailyDuaa}
             lang={lang}
-            hijriData={hijriData}
-            streakData={streakData}
           />
         )}
 
@@ -162,16 +167,17 @@ export default function App() {
           <MasaaTab azkarMasaa={azkarMasaa} {...sharedTabProps} />
         )}
         {activeTab === 'explore' && (
-          <DuaaExplorer duaas={allDuaas} categories={categories} {...sharedTabProps} />
+          <DuaaExplorer duaas={combinedCatalog} categories={[...new Set([...categories,...combinedCatalog.map(d=>d.category)])]} {...sharedTabProps} />
         )}
         {activeTab === 'favorites' && (
           <FavoritesTab favoriteDuaas={favoriteDuaas} {...sharedTabProps} />
         )}
+        <LibraryPage tab={activeTab} lang={lang} date={hijriData} go={go} />
       </main>
 
-      <TabNav
+      <Navigation
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={go}
         favoritesCount={favorites.length}
         lang={lang}
       />

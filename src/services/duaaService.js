@@ -1,5 +1,9 @@
-import { DUAAS_DATA } from '../../server/duaasData.js';
-import { AZKAR_SABAH, AZKAR_MASAA } from '../../server/azkarData.js';
+import library from '../catalog/duaas_library.json' with {type:'json'};
+const all = library.map(d => ({...d, category:d.categoryFr, benefit:d.benefitFr,
+  tags:[d.categoryId, d.categoryFr.toLowerCase(), ...({maladie:['santé'],serenite:['paix'],savoir:['examen']}[d.categoryId] || [])]}));
+const DUAAS_DATA = all.filter(d=>!d.isSabah && !d.isMasaa);
+const AZKAR_SABAH = all.filter(d=>d.isSabah);
+const AZKAR_MASAA = all.filter(d=>d.isMasaa);
 
 /**
  * Calculates the effective 8 AM date key and next refresh time deterministically on client or server.
@@ -34,7 +38,7 @@ export function getDaily8AMDuaaInfo(now = new Date()) {
     hash |= 0;
   }
 
-  const index = Math.abs(hash) % DUAAS_DATA.length;
+  const index = (hash & 0x7fffffff) % DUAAS_DATA.length;
   const dailyDuaa = DUAAS_DATA[index];
 
   return {

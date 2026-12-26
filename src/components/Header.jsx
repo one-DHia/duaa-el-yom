@@ -1,6 +1,6 @@
 import React from 'react';
-import { Moon, Sun, Bell, Heart } from 'lucide-react';
-import { TRANSLATIONS } from '../i18n/translations';
+import LanguagePicker from './LanguagePicker';
+import { Moon, Sun, Bell, Heart, Hand, ScrollText } from 'lucide-react';
 
 export default function Header({ 
   theme, 
@@ -11,11 +11,10 @@ export default function Header({
   lang, 
   toggleLang 
 }) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.fr;
 
   const themeIcon = () => {
     if (theme === 'dark') return <Sun size={16} />;
-    if (theme === 'sepia') return <span style={{ fontSize: '1rem', lineHeight: 1 }}>📜</span>;
+    if (theme === 'sepia') return <ScrollText size={16} />;
     return <Moon size={16} />;
   };
 
@@ -23,12 +22,12 @@ export default function Header({
     <header className="app-header">
       <div className="brand-logo">
         <div className="brand-logo-frame">
-          <img src="/DUAA.png" alt="DUAA Logo" className="brand-logo-img" />
+          <img src="/app-logo.png" alt="" className="brand-logo-img" />
         </div>
 
         <div className="brand-text">
-          <span className="brand-main-title">{t.appTitle}</span>
-          <span className="brand-sub">{t.appTagline}</span>
+          <span className="brand-main-title">{lang==='ar'?'دعاء اليوم':'Duaa El Yom'}</span>
+          <span className="brand-sub">{lang==='ar'?'السلام عليكم':lang==='fr'?'Que la paix soit sur vous':'Peace be upon you'}</span>
         </div>
       </div>
 
@@ -37,7 +36,7 @@ export default function Header({
         <button
           className="icon-btn support-btn"
           onClick={openSupportModal}
-          title={lang === 'fr' ? 'Soutenir l\'application' : 'Support the App'}
+          title={lang === 'ar' ? 'دعم التطبيق' : lang === 'fr' ? 'Soutenir l\'application' : 'Support the App'}
           style={{
             background: 'linear-gradient(135deg, rgba(245,158,11,0.15), rgba(217,119,6,0.2))',
             borderColor: 'rgba(245,158,11,0.4)',
@@ -47,23 +46,17 @@ export default function Header({
           <Heart size={15} fill="currentColor" />
         </button>
 
-        <button className="icon-btn" onClick={openTasbihModal} title="Tasbih • Chapelet">
-          <span style={{ fontSize: '0.95rem', lineHeight: 1 }}>📿</span>
+        <button className="icon-btn" onClick={openTasbihModal} title={lang==='ar'?'المسبحة':'Tasbih • Chapelet'}>
+          <Hand size={16} />
         </button>
 
-        <button 
-          className="icon-btn lang-btn" 
-          onClick={toggleLang} 
-          title="Switch Language (FR / EN)"
-        >
-          <span>{lang === 'fr' ? 'EN' : 'FR'}</span>
-        </button>
+        <LanguagePicker lang={lang} onChange={toggleLang}/>
 
-        <button className="icon-btn" onClick={openNotifModal} title="Rappel / Reminder">
+        <button className="icon-btn" onClick={openNotifModal} title={lang==='ar'?'التذكير':'Rappel / Reminder'}>
           <Bell size={16} />
         </button>
 
-        <button className="icon-btn" onClick={toggleTheme} title="Thème / Theme">
+        <button className="icon-btn" onClick={toggleTheme} title={lang==='ar'?'المظهر':'Thème / Theme'}>
           {themeIcon()}
         </button>
       </div>

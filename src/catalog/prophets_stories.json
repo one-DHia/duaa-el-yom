@@ -1,0 +1,1139 @@
+[
+  {
+    "id": 1,
+    "nameAr": "آدم عليه السلام",
+    "nameFr": "Adam",
+    "nameEn": "Adam",
+    "titleFr": "Le père de l'humanité",
+    "titleEn": "Father of Humanity",
+    "titleAr": "أبو البشر",
+    "dua": {
+      "arabic": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ",
+      "french": "Tous deux dirent: «O notre Seigneur, nous avons fait du tort à nous-mêmes. Et si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons très certainement du nombre des perdants».",
+      "english": "They said, \"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\"",
+      "surah": 7,
+      "ayah": 23,
+      "page": 153,
+      "ref": "Coran 7:23"
+    },
+    "chapters": [
+      {
+        "titleFr": "La création et l'honneur accordé par Allah",
+        "titleEn": "Creation and Honor",
+        "titleAr": "الخلق والتكريم",
+        "bodyFr": "Allah créa Adam de terre de Ses propres Mains, lui insuffla de Son esprit et lui enseigna les noms de toutes choses. Il ordonna aux anges de se prosterner devant lui en signe d'honneur ; tous obéirent sauf Iblis qui s'enfla d'orgueil et devint parmi les mécréants.",
+        "bodyEn": "Allah created Adam from clay, breathed into him of His spirit, and taught him the names of all things. He commanded the angels to prostrate to him in honor; all obeyed except Iblis, who refused out of arrogance.",
+        "bodyAr": "خلق الله آدم من طين ونفخ فيه من روحه وعلّمه الأسماء كلها، وأمر الملائكة بالسجود له تكريماً فسجدوا إلا إبليس أبى واستكبر.",
+        "refSurah": 2,
+        "refAyah": 30,
+        "refPage": 6,
+        "refLabel": "Coran 2:30-34"
+      },
+      {
+        "titleFr": "Le Paradis, l'épreuve et le repentir sincère",
+        "titleEn": "Paradise, the Test, and Repentance",
+        "titleAr": "الجنة والابتلاء والتوبة",
+        "bodyFr": "Allah installa Adam et son épouse au Paradis en leur interdisant un seul arbre. Satan les fit glisser par tromperie. Aussitôt conscients de leur faute, ils se repentirent sincèrement par des paroles qu'Allah inspira à Adam, et Allah accueillit leur repentir et les fit descendre sur terre comme lieu de séjour et d'épreuve.",
+        "bodyEn": "Allah placed Adam and his wife in Paradise, forbidding them one tree. Satan deceived them, and upon realizing their mistake, they repented sincerely with words Allah taught Adam. Allah accepted their repentance and sent them to earth.",
+        "bodyAr": "أسكن الله آدم وزوجه الجنة ونهاهما عن شجرة واحدة، فأزلهما الشيطان، فتابا إلى الله توبة نصوحاً وتلقى آدم من ربه كلمات فتاب عليه وأهبطهما إلى الأرض.",
+        "refSurah": 7,
+        "refAyah": 19,
+        "refPage": 152,
+        "refLabel": "Coran 7:19-25"
+      }
+    ],
+    "lessonsFr": [
+      "L'orgueil est la racine de la perdition, tandis que l'humilité et le repentir ouvrent la miséricorde d'Allah."
+    ],
+    "lessonsEn": [
+      "Arrogance leads to ruin, while humility and sincere repentance open Allah's mercy."
+    ],
+    "lessonsAr": [
+      "الكِبر أصل الهلاك، بينما التواضع وسرعة التوبة يفتحان أبواب رحمة الله."
+    ]
+  },
+  {
+    "id": 2,
+    "nameAr": "إدريس عليه السلام",
+    "nameFr": "Idris",
+    "nameEn": "Idris",
+    "titleFr": "Le véridique élevé en rang",
+    "titleEn": "The Truthful, Raised High",
+    "titleAr": "الصديق المرفوع مكاناً علياً",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "Éloge coranique de sa véracité et de sa patience",
+        "titleEn": "Quranic Praise of His Truthfulness",
+        "titleAr": "ثناء القرآن على صدقه وصبره",
+        "bodyFr": "Le Saint Coran mentionne Idris avec les plus grands éloges : il était un homme de vérité (Siddiq), un Prophète patient parmi les vertueux qu'Allah a fait entrer dans Sa miséricorde et qu'Il a élevé à un haut rang.",
+        "bodyEn": "The Holy Quran praises Idris as a man of truth (Siddiq) and a patient Prophet among the righteous whom Allah admitted into His mercy and raised to a high station.",
+        "bodyAr": "ذكر القرآن الكريم إدريس عليه السلام بأعظم الثناء: كان صديقاً نبياً، ومن الصابرين الصالحين الذين أدخلهم الله في رحمته ورفعه مكاناً علياً.",
+        "refSurah": 19,
+        "refAyah": 56,
+        "refPage": 309,
+        "refLabel": "Coran 19:56-57"
+      }
+    ],
+    "lessonsFr": [
+      "La véracité et la patience élèvent le croyant auprès d'Allah."
+    ],
+    "lessonsEn": [
+      "Truthfulness and patience elevate the believer with Allah."
+    ],
+    "lessonsAr": [
+      "الصدق والصبر يرفعان مكانة العبد عند الله."
+    ]
+  },
+  {
+    "id": 3,
+    "nameAr": "نوح عليه السلام",
+    "nameFr": "Nuh (Noé)",
+    "nameEn": "Nuh (Noah)",
+    "titleFr": "Le premier Messager patient",
+    "titleEn": "The First Patient Messenger",
+    "titleAr": "أول الرسل وشيخ الأنبياء",
+    "dua": {
+      "arabic": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًۭا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ وَلَا تَزِدِ ٱلظَّٰلِمِينَ إِلَّا تَبَارًۢا",
+      "french": "Seigneur! Pardonne-moi, et à mes père et mère et à celui qui entre dans ma demeure croyant, ainsi qu'aux croyants et croyantes; et ne fais croître les injustes qu'en perdition».",
+      "english": "My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women. And do not increase the wrongdoers except in destruction.\"",
+      "surah": 71,
+      "ayah": 28,
+      "page": 571,
+      "ref": "Coran 71:28"
+    },
+    "chapters": [
+      {
+        "titleFr": "950 ans d'appel patient à l'Unicité d'Allah",
+        "titleEn": "950 Years of Patient Calling",
+        "titleAr": "950 عاماً من الدعوة الصابرة",
+        "bodyFr": "Allah envoya Nuh à son peuple qui adorait des idoles. Il demeura parmi eux neuf cent cinquante ans, les appelant nuit et jour, en secret et en public, avec sagesse et douceur, mais la majorité s'entêta dans le rejet et l'orgueil.",
+        "bodyEn": "Allah sent Nuh to his people who worshipped idols. He remained among them for 950 years, calling them night and day, privately and publicly, yet most persisted in arrogance and denial.",
+        "bodyAr": "أرسل الله نوحاً إلى قومه الذين عبدوا الأصنام، فلبث فيهم ألف سنة إلا خمسين عاماً يدعوهم ليلاً ونهاراً سراً وجهاراً، فأصرّ أكثرهم على الاستكبار.",
+        "refSurah": 29,
+        "refAyah": 14,
+        "refPage": 397,
+        "refLabel": "Coran 29:14 / 71:1-20"
+      },
+      {
+        "titleFr": "L'Arche et le Déluge",
+        "titleEn": "The Ark and the Flood",
+        "titleAr": "السفينة والطوفان",
+        "bodyFr": "Sur ordre d'Allah, Nuh construisit l'Arche sous Sa surveillance malgré les moqueries de son peuple. Lorsque vint l'ordre d'Allah, il y embarqua un couple de chaque espèce ainsi que les croyants. Allah sauva Nuh et ceux qui crurent, et l'Arche s'arrêta sur le mont Al-Judi.",
+        "bodyEn": "By Allah's command, Nuh built the Ark under His watch despite mockery. When the command came, he boarded pairs of every kind and the believers. Allah saved Nuh and the believers, and the Ark came to rest upon Mount Judi.",
+        "bodyAr": "بأمر الله صنع نوح السفينة بأعين الله ووحيه رغم سخرية قومه، ولما جاء أمر الله حمل فيها من كل زوجين اثنين ومن آمن معه، فنجّاه الله واستوت السفينة على الجودي.",
+        "refSurah": 11,
+        "refAyah": 37,
+        "refPage": 225,
+        "refLabel": "Coran 11:37-44"
+      }
+    ],
+    "lessonsFr": [
+      "La persévérance dans le bien ne se mesure pas à la rapidité des résultats, mais à la constance."
+    ],
+    "lessonsEn": [
+      "Perseverance in truth is measured by steadfastness, not quick results."
+    ],
+    "lessonsAr": [
+      "الثبات على الحق والصبر في الدعوة هما مقياس النجاح عند الله."
+    ]
+  },
+  {
+    "id": 4,
+    "nameAr": "هود عليه السلام",
+    "nameFr": "Hud",
+    "nameEn": "Hud",
+    "titleFr": "Le Messager envoyé aux 'Ad",
+    "titleEn": "Messenger to the People of 'Ad",
+    "titleAr": "رسول الله إلى قوم عاد",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "L'appel au peuple de 'Ad",
+        "titleEn": "Calling the People of 'Ad",
+        "titleAr": "دعوة قوم عاد",
+        "bodyFr": "Allah envoya Hud à son peuple, les 'Ad, qui étaient dotés d'une force physique immense et bâtissaient des monuments élevés sur les hauteurs. Hud les appela à adorer Allah Seul et à abandonner l'orgueil et l'oppression.",
+        "bodyEn": "Allah sent Hud to the people of 'Ad, who were gifted great physical strength and built lofty structures. Hud called them to worship Allah alone and abandon arrogance and tyranny.",
+        "bodyAr": "أرسل الله هوداً إلى قوم عاد الذين أوتوا قوة عظيمة وبنوا الصروح العالية، فدعاهم إلى توحيد الله وترك الاستكبار والبطش.",
+        "refSurah": 7,
+        "refAyah": 65,
+        "refPage": 158,
+        "refLabel": "Coran 7:65-69"
+      },
+      {
+        "titleFr": "La délivrance des croyants",
+        "titleEn": "Deliverance of the Believers",
+        "titleAr": "نجاة المؤمنين",
+        "bodyFr": "Lorsque les 'Ad persistèrent dans leur refus et défièrent le châtiment, Allah envoya un vent glacial et violent pendant sept nuits et huit jours consécutifs, et sauva Hud et les croyants par Sa miséricorde.",
+        "bodyEn": "When 'Ad persisted in denial, Allah sent a fierce roaring wind for seven nights and eight days consecutively, and saved Hud and the believers by His mercy.",
+        "bodyAr": "لما أصرّ عاد على التكذيب، أرسل الله عليهم ريحاً صرصراً عاتية سبع ليال وثمانية أيام حسوماً، ونجّى هوداً والذين آمنوا معه برحمته.",
+        "refSurah": 69,
+        "refAyah": 6,
+        "refPage": 566,
+        "refLabel": "Coran 69:6-8 / 11:58"
+      }
+    ],
+    "lessonsFr": [
+      "La puissance matérielle sans foi ni humilité ne protège personne."
+    ],
+    "lessonsEn": [
+      "Worldly might without faith and humility protects no one."
+    ],
+    "lessonsAr": [
+      "القوة المادية بلا إيمان وتواضع لا تغني عن صاحبها شيئاً."
+    ]
+  },
+  {
+    "id": 5,
+    "nameAr": "صالح عليه السلام",
+    "nameFr": "Salih",
+    "nameEn": "Salih",
+    "titleFr": "Le Messager envoyé aux Thamud",
+    "titleEn": "Messenger to the Thamud",
+    "titleAr": "رسول الله إلى ثمود",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "La chamelle miraculeuse",
+        "titleEn": "The Miraculous She-Camel",
+        "titleAr": "ناقة الله وآيتها",
+        "bodyFr": "Allah envoya Salih au peuple de Thamud qui taillait ses demeures dans les montagnes. Comme signe évident de la vérité de son message, Allah leur fit apparaître une chamelle miraculeuse, avec l'ordre strict de la laisser paître librement et de ne lui faire aucun mal.",
+        "bodyEn": "Allah sent Salih to Thamud, who carved homes into mountains. As a clear sign, Allah brought forth a miraculous she-camel, strictly commanding them to let her graze freely and never harm her.",
+        "bodyAr": "أرسل الله صالحاً إلى ثمود الذين ينحتون من الجبال بيوتاً، وجعل لهم ناقة الله آية مبصرة، وأمرهم أن يذروها تأكل في أرض الله ولا يمسوها بسوء.",
+        "refSurah": 7,
+        "refAyah": 73,
+        "refPage": 159,
+        "refLabel": "Coran 7:73-77"
+      },
+      {
+        "titleFr": "La transgression et le salut des pieux",
+        "titleEn": "Transgression and Rescue",
+        "titleAr": "عقر الناقة ونجاة الصالحين",
+        "bodyFr": "Les plus rebelles parmi eux tuèrent la chamelle par défi. Salih les avertit d'un délai de trois jours, puis le Cri terrible les saisit, tandis qu'Allah sauva Salih et ceux qui avaient cru avec lui.",
+        "bodyEn": "The most defiant among them hamstrung the she-camel. Salih warned them of three days, after which the mighty Blast seized them, while Allah saved Salih and the believers.",
+        "bodyAr": "فعقرها أشقى القوم استكباراً، فأنذرهم صالح ثلاثة أيام ثم أخذتهم الصيحة، ونجّى الله صالحاً والذين آمنوا معه برحمته.",
+        "refSurah": 11,
+        "refAyah": 64,
+        "refPage": 229,
+        "refLabel": "Coran 11:64-68"
+      }
+    ],
+    "lessonsFr": [
+      "Respecter les limites sacrées d'Allah est un signe de piété véritable."
+    ],
+    "lessonsEn": [
+      "Honoring the sacred limits of Allah is a mark of true piety."
+    ],
+    "lessonsAr": [
+      "تعظيم شعائر الله وحدوده من تقوى القلوب."
+    ]
+  },
+  {
+    "id": 6,
+    "nameAr": "إبراهيم عليه السلام",
+    "nameFr": "Ibrahim (Abraham)",
+    "nameEn": "Ibrahim (Abraham)",
+    "titleFr": "L'Ami intime d'Allah (Khalilullah)",
+    "titleEn": "The Close Friend of Allah",
+    "titleAr": "خليل الرحمن",
+    "dua": {
+      "arabic": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
+      "french": "O mon Seigneur! Fais que j'accomplisse assidûment la Salât ainsi qu'une partie de ma descendance; exauce ma prière, ô notre Seigneur!",
+      "english": "My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication.",
+      "surah": 14,
+      "ayah": 40,
+      "page": 260,
+      "ref": "Coran 14:40"
+    },
+    "chapters": [
+      {
+        "titleFr": "La quête de la vérité et le rejet des idoles",
+        "titleEn": "Rejecting Idols for Pure Tawhid",
+        "titleAr": "تحطيم الأصنام وإقامة الحجة",
+        "bodyFr": "Dès sa jeunesse, Allah accorda à Ibrahim la droiture. Il appela son père et son peuple avec sagesse à délaisser les idoles impuissantes. Après avoir brisé les idoles sauf la plus grande pour éveiller leur raison, son peuple décida de le jeter dans un immense feu, mais Allah ordonna : « Ô feu, sois pour Ibrahim fraîcheur et paix ! »",
+        "bodyEn": "From youth, Allah granted Ibrahim right guidance. He reasoned gently with his father and people against powerless idols. When they cast him into a blazing fire, Allah commanded: 'O fire, be coolness and safety upon Ibrahim.'",
+        "bodyAr": "آتى الله إبراهيم رشده من صغره، ودعا أباه وقومه بالحكمة لترك الأصنام، ولما ألقوه في النار قال الله: ﴿يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ﴾.",
+        "refSurah": 21,
+        "refAyah": 51,
+        "refPage": 326,
+        "refLabel": "Coran 21:51-70"
+      },
+      {
+        "titleFr": "L'épreuve suprême et l'édification de la Kaaba",
+        "titleEn": "The Great Test & Building the Kaaba",
+        "titleAr": "الابتلاء العظيم وبناء الكعبة",
+        "bodyFr": "Ibrahim vit en songe l'ordre de sacrifier son fils Isma'il ; tous deux se soumirent totalement à Allah, qui racheta Isma'il par un sacrifice immense. Plus tard, Ibrahim et Isma'il élevèrent les assises de la Maison Sacrée (la Kaaba) à La Mecque en invoquant Allah d'accepter leur œuvre et de bénir leur descendance.",
+        "bodyEn": "Ibrahim saw in a dream that he was commanded to sacrifice his son Isma'il; both submitted completely to Allah, Who ransomed Isma'il with a great sacrifice. Together they raised the foundations of the Kaaba in Makkah.",
+        "bodyAr": "رأى إبراهيم في المنام أنه يذبح ابنه إسماعيل فأسلما لأمر الله، ففداه الله بذبح عظيم. ثم رفع إبراهيم وإسماعيل القواعد من البيت الحرام داعيين الله بالقبول.",
+        "refSurah": 37,
+        "refAyah": 102,
+        "refPage": 449,
+        "refLabel": "Coran 37:102-107 / 2:127"
+      }
+    ],
+    "lessonsFr": [
+      "La soumission sincère à Allah transforme chaque épreuve en élévation et en bénédiction durable."
+    ],
+    "lessonsEn": [
+      "Sincere submission to Allah turns every trial into lasting elevation and blessing."
+    ],
+    "lessonsAr": [
+      "التسليم الصادق لأمر الله يحول كل ابتلاء إلى رفعة وبركة خالدة."
+    ]
+  },
+  {
+    "id": 7,
+    "nameAr": "لوط عليه السلام",
+    "nameFr": "Lut (Loth)",
+    "nameEn": "Lut (Lot)",
+    "titleFr": "Le Prophète de la pureté morale",
+    "titleEn": "Prophet of Moral Purity",
+    "titleAr": "نبي العفة والطهارة",
+    "dua": {
+      "arabic": "رَبِّ نَجِّنِى وَأَهْلِى مِمَّا يَعْمَلُونَ",
+      "french": "Seigneur, sauve-moi ainsi que ma famille de ce qu'ils font».",
+      "english": "My Lord, save me and my family from [the consequence of] what they do.\"",
+      "surah": 26,
+      "ayah": 169,
+      "page": 374,
+      "ref": "Coran 26:169"
+    },
+    "chapters": [
+      {
+        "titleFr": "L'appel contre la turpitude et le salut",
+        "titleEn": "Calling Against Immorality",
+        "titleAr": "الدعوة إلى الطهارة والنجاة",
+        "bodyFr": "Lut crut au message d'Ibrahim et fut envoyé à un peuple qui commettait une turpitude sans précédent. Il les appela avec fermeté à craindre Allah. Des anges vinrent à lui sous forme d'hôtes, lui ordonnèrent de partir de nuit avec sa famille (sauf son épouse qui faisait partie des coupables), et Allah renversa la cité.",
+        "bodyEn": "Lut believed in Ibrahim and was sent to a people committing unprecedented immorality. Angels visited him as guests, instructed him to depart by night with his family (except his wife), and Allah overturned the city.",
+        "bodyAr": "آمن لوط بإبراهيم وأرسله الله إلى قوم يأتون الفاحشة، فدعاهم لتقوى الله، ثم جاءته الملائكة وأمرته أن يسري بأهله ليلاً فنجّاه الله وأهله إلا امرأته.",
+        "refSurah": 11,
+        "refAyah": 77,
+        "refPage": 230,
+        "refLabel": "Coran 11:77-83"
+      }
+    ],
+    "lessonsFr": [
+      "Rester ferme sur la vérité même lorsqu'on est isolé attire le secours d'Allah."
+    ],
+    "lessonsEn": [
+      "Remaining firm on truth even when isolated brings Allah's rescue."
+    ],
+    "lessonsAr": [
+      "الثبات على الحق ولو قلّ الناصر يجلب نصر الله ونجاته."
+    ]
+  },
+  {
+    "id": 8,
+    "nameAr": "إسماعيل عليه السلام",
+    "nameFr": "Isma'il (Ismaël)",
+    "nameEn": "Isma'il (Ishmael)",
+    "titleFr": "Le patient fidèle à sa promesse",
+    "titleEn": "Patient and True to His Promise",
+    "titleAr": "الذبيح صادق الوعد",
+    "dua": {
+      "arabic": "وَإِذْ يَرْفَعُ إِبْرَٰهِۦمُ ٱلْقَوَاعِدَ مِنَ ٱلْبَيْتِ وَإِسْمَٰعِيلُ رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+      "french": "Et quand Abraham et Ismaël élevaient les assises de la Maison: «O notre Seigneur, accepte ceci de notre part! Car c'est Toi l'Audient, l'Omniscient.",
+      "english": "And [mention] when Abraham was raising the foundations of the House and [with him] Ishmael, [saying], \"Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing.",
+      "surah": 2,
+      "ayah": 127,
+      "page": 20,
+      "ref": "Coran 2:127"
+    },
+    "chapters": [
+      {
+        "titleFr": "Enfance à La Mecque et source de Zamzam",
+        "titleEn": "Childhood in Makkah & Zamzam",
+        "titleAr": "النشأة بمكة ونبع زمزم",
+        "bodyFr": "Dans Sahih Al-Bukhari (3364), Ibrahim déposa Hajar et son nourrisson Isma'il dans la vallée désertique de La Mecque par ordre d'Allah. Lorsque l'eau s'épuisa, Hajar courut sept fois entre As-Safa et Al-Marwa, et Allah fit jaillir la source bénie de Zamzam sous l'aile de l'ange Jibril.",
+        "bodyEn": "In Sahih Al-Bukhari (3364), Ibrahim left Hajar and infant Isma'il in the barren valley of Makkah by Allah's command. After Hajar ran seven times between Safa and Marwah, Allah caused the blessed Zamzam spring to gush forth.",
+        "bodyAr": "في صحيح البخاري (3364)، وضع إبراهيم هاجر ورضيعها إسماعيل بوادٍ غير ذي زرع بأمر الله، فسعت هاجر بين الصفا والمروة سبعاً ففجّر الله لهما بئر زمزم المباركة.",
+        "refSurah": 14,
+        "refAyah": 37,
+        "refPage": 260,
+        "refLabel": "Coran 14:37 / Bukhari 3364"
+      },
+      {
+        "titleFr": "Obéissance, fidélité et construction de la Kaaba",
+        "titleEn": "Obedience & Building the Kaaba",
+        "titleAr": "الطاعة وبناء الكعبة",
+        "bodyFr": "Le Coran loue Isma'il pour sa fidélité à ses promesses, sa patience exemplaire lors de l'épreuve du sacrifice, son assiduité à recommander la prière et l'aumône à sa famille, et sa participation à la construction de la Kaaba avec son père Ibrahim.",
+        "bodyEn": "The Quran praises Isma'il for being true to his promise, patient in the trial of sacrifice, enjoining prayer and charity upon his family, and raising the Kaaba with his father Ibrahim.",
+        "bodyAr": "أثنى القرآن على إسماعيل بصدق الوعد والصبر عند البلاء، وكان يأمر أهله بالصلاة والزكاة، وشارك أباه إبراهيم في بناء الكعبة المشرفة.",
+        "refSurah": 19,
+        "refAyah": 54,
+        "refPage": 309,
+        "refLabel": "Coran 19:54-55 / 2:127"
+      }
+    ],
+    "lessonsFr": [
+      "La piété filiale, la patience et la fidélité à la parole donnée sont des vertus prophétiques majeures."
+    ],
+    "lessonsEn": [
+      "Filial piety, patience, and keeping promises are noble prophetic virtues."
+    ],
+    "lessonsAr": [
+      "بر الوالدين والصبر وصدق الوعد من أعظم صفات الأنبياء."
+    ]
+  },
+  {
+    "id": 9,
+    "nameAr": "إسحاق عليه السلام",
+    "nameFr": "Ishaq (Isaac)",
+    "nameEn": "Ishaq (Isaac)",
+    "titleFr": "La bonne nouvelle bénie",
+    "titleEn": "The Blessed Glad Tiding",
+    "titleAr": "البشرى المباركة",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "La naissance annoncée par les anges",
+        "titleEn": "Birth Announced by Angels",
+        "titleAr": "البشارة بولادته من الملائكة",
+        "bodyFr": "Les anges annoncèrent à Ibrahim et Sarah, malgré leur grand âge, la naissance d'un fils savant : Ishaq, et après lui Ya'qub. Allah bénit Ishaq, fit de lui un Prophète parmi les vertueux et un guide inspiré pour accomplir les bonnes œuvres.",
+        "bodyEn": "Angels brought glad tidings to Ibrahim and Sarah in old age of a knowledgeable son, Ishaq, and after him Ya'qub. Allah blessed Ishaq and made him a righteous Prophet and guiding leader.",
+        "bodyAr": "بشّرت الملائكة إبراهيم وسارة على كِبَرهما بغلام عليم هو إسحاق ومن ورائه يعقوب، وبارك الله عليه وجعله نبياً من الصالحين وإماماً يهدي بأمر الله.",
+        "refSurah": 11,
+        "refAyah": 69,
+        "refPage": 229,
+        "refLabel": "Coran 11:69-73 / 37:112-113"
+      }
+    ],
+    "lessonsFr": [
+      "Rien n'est impossible à la puissance et à la miséricorde d'Allah."
+    ],
+    "lessonsEn": [
+      "Nothing is impossible for Allah's power and mercy."
+    ],
+    "lessonsAr": [
+      "لا يعجز الله شيء في الأرض ولا في السماء."
+    ]
+  },
+  {
+    "id": 10,
+    "nameAr": "يعقوب عليه السلام",
+    "nameFr": "Ya'qub (Jacob)",
+    "nameEn": "Ya'qub (Jacob)",
+    "titleFr": "L'exemple de la belle patience",
+    "titleEn": "Model of Beautiful Patience",
+    "titleAr": "إمام الصبر الجميل",
+    "dua": {
+      "arabic": "قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",
+      "french": "- Il dit: «Je ne me plains qu'à Allah de mon déchirement et de mon chagrin. Et, je sais de la part d'Allah, ce que vous ne savez pas.",
+      "english": "He said, \"I only complain of my suffering and my grief to Allah, and I know from Allah that which you do not know.",
+      "surah": 12,
+      "ayah": 86,
+      "page": 245,
+      "ref": "Coran 12:86"
+    },
+    "chapters": [
+      {
+        "titleFr": "La belle patience et la confiance absolue",
+        "titleEn": "Beautiful Patience & Trust",
+        "titleAr": "الصبر الجميل وحسن الظن بالله",
+        "bodyFr": "Fils d'Ishaq et père de Yusuf, Ya'qub incarne la « belle patience » (Sabr Jamil) durant les longues années de séparation d'avec son fils Yusuf. Il ne confia sa tristesse qu'à Allah, recommanda à ses fils de ne jamais désespérer de la miséricorde d'Allah, et réunit ses enfants avant sa mort pour s'assurer qu'ils resteraient soumis à Allah Seul.",
+        "bodyEn": "Son of Ishaq and father of Yusuf, Ya'qub embodied 'beautiful patience' through years of separation from Yusuf. He complained of his grief only to Allah, urged his sons never to despair of Allah's mercy, and reaffirmed pure monotheism on his deathbed.",
+        "bodyAr": "ابن إسحاق ووالد يوسف، ضرب أروع مثل في الصبر الجميل طوال سنوات فراق ابنه، ولم يشكُ بثّه وحزنه إلا إلى الله، وأوصى أبناءه ألا ييأسوا من روح الله، وثبّتهم على الإسلام عند وفاته.",
+        "refSurah": 12,
+        "refAyah": 83,
+        "refPage": 245,
+        "refLabel": "Coran 12:83-87 / 2:132-133"
+      }
+    ],
+    "lessonsFr": [
+      "Ne jamais désespérer de la miséricorde d'Allah, même lorsque l'épreuve dure des années."
+    ],
+    "lessonsEn": [
+      "Never despair of Allah's mercy, even when a trial lasts for years."
+    ],
+    "lessonsAr": [
+      "عدم اليأس من روح الله مهما طال أمد الابتلاء."
+    ]
+  },
+  {
+    "id": 11,
+    "nameAr": "يوسف عليه السلام",
+    "nameFr": "Yusuf (Joseph)",
+    "nameEn": "Yusuf (Joseph)",
+    "titleFr": "Le plus beau des récits",
+    "titleEn": "The Best of Stories",
+    "titleAr": "صاحب أحسن القصص",
+    "dua": {
+      "arabic": "۞ رَبِّ قَدْ ءَاتَيْتَنِى مِنَ ٱلْمُلْكِ وَعَلَّمْتَنِى مِن تَأْوِيلِ ٱلْأَحَادِيثِ ۚ فَاطِرَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ أَنتَ وَلِىِّۦ فِى ٱلدُّنْيَا وَٱلْءَاخِرَةِ ۖ تَوَفَّنِى مُسْلِمًۭا وَأَلْحِقْنِى بِٱلصَّٰلِحِينَ",
+      "french": "O mon Seigneur, Tu m'as donné du pouvoir et m'as enseigné l'interprétation des rêves. [C'est Toi Le] Créateur des cieux et de la terre, Tu es mon patron, ici-bas et dans l'au-delà. Fais-moi mourir en parfaite soumission et fais moi rejoindre les vertueux.",
+      "english": "My Lord, You have given me [something] of sovereignty and taught me of the interpretation of dreams. Creator of the heavens and earth, You are my protector in this world and in the Hereafter. Cause me to die a Muslim and join me with the righteous.\"",
+      "surah": 12,
+      "ayah": 101,
+      "page": 247,
+      "ref": "Coran 12:101"
+    },
+    "chapters": [
+      {
+        "titleFr": "L'enfance, le rêve et le puits",
+        "titleEn": "Childhood, the Dream & the Well",
+        "titleAr": "الطفولة والرؤيا والجب",
+        "bodyFr": "Encore enfant, Yusuf vit en songe onze étoiles, le soleil et la lune se prosterner devant lui. Par jalousie, ses frères le jetèrent au fond d'un puits. Une caravane le recueillit et le vendit en Égypte chez un haut dignitaire.",
+        "bodyEn": "As a boy, Yusuf dreamed of eleven stars, the sun, and the moon prostrating to him. Out of jealousy, his brothers cast him into a well. A caravan rescued him and sold him in Egypt.",
+        "bodyAr": "رأى يوسف في صغره أحد عشر كوكباً والشمس والقمر له ساجدين، فألقاه إخوته في غيابت الجب حسداً، فالتقطته سيارة وباعوه في مصر.",
+        "refSurah": 12,
+        "refAyah": 4,
+        "refPage": 235,
+        "refLabel": "Coran 12:4-21"
+      },
+      {
+        "titleFr": "La chasteté, la prison et l'élévation",
+        "titleEn": "Chastity, Prison & Elevation",
+        "titleAr": "العفة والسجن والتمكين",
+        "bodyFr": "Éprouvé par une tentation difficile, Yusuf choisit la crainte d'Allah et préféra la prison au péché. Allah lui enseigna l'interprétation des rêves. Après avoir interprété le rêve du roi sur les sept années d'abondance et de famine, il fut innocenté et nommé responsable des dépôts d'Égypte.",
+        "bodyEn": "Tested by severe temptation, Yusuf feared Allah and preferred prison over sin. Allah taught him dream interpretation. After interpreting the king's dream of seven years of plenty and famine, he was vindicated and placed in charge of Egypt's storehouses.",
+        "bodyAr": "ابتُلي بفتنة شديدة فاستعصم بالله وآثر السجن على المعصية، وعلّمه الله تأويل الأحاديث، ثم برّأه الله ومكّن له على خزائن الأرض.",
+        "refSurah": 12,
+        "refAyah": 23,
+        "refPage": 238,
+        "refLabel": "Coran 12:23-56"
+      },
+      {
+        "titleFr": "Le pardon envers ses frères et les retrouvailles",
+        "titleEn": "Forgiveness & Reunion",
+        "titleAr": "العفو عن إخوته ولقاء والديه",
+        "bodyFr": "Lorsque ses frères vinrent chercher des vivres, Yusuf finit par se révéler à eux et leur pardonna avec grandeur d'âme : « Pas de reproche contre vous aujourd'hui ! Qu'Allah vous pardonne. » Il fit venir ses parents et son rêve d'enfance se réalisa.",
+        "bodyEn": "When his brothers came seeking grain, Yusuf revealed himself and forgave them nobly: 'No blame upon you today. May Allah forgive you.' He reunited with his parents, fulfilling his childhood dream.",
+        "bodyAr": "لما جاءه إخوته عرّفهم بنفسه وعفا عنهم قائلاً: ﴿لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ ۖ يَغْفِرُ اللَّهُ لَكُمْ﴾، وجمع الله شمله بوالديه وتحقق تأويل رؤياه.",
+        "refSurah": 12,
+        "refAyah": 90,
+        "refPage": 246,
+        "refLabel": "Coran 12:90-101"
+      }
+    ],
+    "lessonsFr": [
+      "La piété, la chasteté et le pardon transforment les épreuves les plus sombres en victoire."
+    ],
+    "lessonsEn": [
+      "Piety, chastity, and forgiveness turn the darkest trials into triumph."
+    ],
+    "lessonsAr": [
+      "التقوى والعفة والعفو عند المقدرة تحول المحن إلى مِنَح وتمكين."
+    ]
+  },
+  {
+    "id": 12,
+    "nameAr": "أيوب عليه السلام",
+    "nameFr": "Ayyub (Job)",
+    "nameEn": "Ayyub (Job)",
+    "titleFr": "Le modèle de patience dans la maladie",
+    "titleEn": "Model of Patience in Illness",
+    "titleAr": "قدوة الصابرين في البلاء",
+    "dua": {
+      "arabic": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ",
+      "french": "Et Job, quand il implora son Seigneur: «Le mal m'a touché. Mais Toi, tu es le plus miséricordieux des miséricordieux»!",
+      "english": "And [mention] Job, when he called to his Lord, \"Indeed, adversity has touched me, and you are the Most Merciful of the merciful.\"",
+      "surah": 21,
+      "ayah": 83,
+      "page": 329,
+      "ref": "Coran 21:83"
+    },
+    "chapters": [
+      {
+        "titleFr": "L'épreuve et l'invocation pleine de pudeur",
+        "titleEn": "The Trial & Humble Supplication",
+        "titleAr": "الابتلاء والدعاء بأدب",
+        "bodyFr": "Ayyub fut éprouvé dans sa santé et la perte de sa famille, mais il resta reconnaissant et patient. Il invoqua Allah avec une immense pudeur : « Le mal m'a touché, mais Toi, Tu es le plus Miséricordieux des miséricordieux. »",
+        "bodyEn": "Ayyub was tested in his health and family, yet remained patient and grateful. He called upon Allah with utmost humility: 'Indeed, adversity has touched me, and You are the Most Merciful of the merciful.'",
+        "bodyAr": "ابتُلي أيوب في جسده وأهله فصبر صبراً عظيماً، ودعا ربه بأدب رفيع: ﴿أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ﴾.",
+        "refSurah": 21,
+        "refAyah": 83,
+        "refPage": 329,
+        "refLabel": "Coran 21:83-84"
+      },
+      {
+        "titleFr": "La guérison et la double récompense",
+        "titleEn": "Healing & Restored Blessings",
+        "titleAr": "الشفاء ومضاعفة العطاء",
+        "bodyFr": "Allah l'exauça : Il lui ordonna de frapper le sol de son pied, faisant jaillir une eau fraîche pour se laver et boire. Allah le guérit complètement, lui rendit sa famille et autant avec eux par miséricorde, et le qualifia dans le Coran d'« excellent serviteur ».",
+        "bodyEn": "Allah answered him, commanding him to strike the ground for cool water to wash and drink. Allah healed him completely, restored his family doubled by mercy, and praised him as an 'excellent servant'.",
+        "bodyAr": "فاستجاب الله له وأمره أن يركض برجله فخرج مغتسل بارد وشراب فشُفي، وآتاه الله أهله ومثلهم معهم رحمة منه وأثنى عليه بقوله: ﴿نِعْمَ الْعَبْدُ إِنَّهُ أَوَّابٌ﴾.",
+        "refSurah": 38,
+        "refAyah": 41,
+        "refPage": 455,
+        "refLabel": "Coran 38:41-44"
+      }
+    ],
+    "lessonsFr": [
+      "La patience accompagnée de l'invocation sincère mène toujours à la délivrance."
+    ],
+    "lessonsEn": [
+      "Patience paired with humble supplication always leads to relief."
+    ],
+    "lessonsAr": [
+      "الصبر مع حسن الأدب في الدعاء مفتاح الفرج والشفاء."
+    ]
+  },
+  {
+    "id": 13,
+    "nameAr": "شعيب عليه السلام",
+    "nameFr": "Shu'ayb",
+    "nameEn": "Shu'ayb",
+    "titleFr": "Le Prophète de la justice commerciale",
+    "titleEn": "Prophet of Fair Dealing",
+    "titleAr": "خطيب الأنبياء ورسول مدين",
+    "dua": {
+      "arabic": "قَدِ ٱفْتَرَيْنَا عَلَى ٱللَّهِ كَذِبًا إِنْ عُدْنَا فِى مِلَّتِكُم بَعْدَ إِذْ نَجَّىٰنَا ٱللَّهُ مِنْهَا ۚ وَمَا يَكُونُ لَنَآ أَن نَّعُودَ فِيهَآ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّنَا ۚ وَسِعَ رَبُّنَا كُلَّ شَىْءٍ عِلْمًا ۚ عَلَى ٱللَّهِ تَوَكَّلْنَا ۚ رَبَّنَا ٱفْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِٱلْحَقِّ وَأَنتَ خَيْرُ ٱلْفَٰتِحِينَ",
+      "french": "Certes, nous aurions forgé un mensonge contre Allah si nous revenions à votre religion après qu'Allah nous en a sauvés. Il ne nous appartient pas d'y retourner à moins qu'Allah notre Seigneur ne le veuille. Notre Seigneur embrasse toute chose de Sa science. C'est en Allah que nous plaçons notre confiance. O notre Seigneur, tranche par la vérité, entre nous et notre peuple car Tu es le meilleur des juges.»",
+      "english": "We would have invented against Allah a lie if we returned to your religion after Allah had saved us from it. And it is not for us to return to it except that Allah, our Lord, should will. Our Lord has encompassed all things in knowledge. Upon Allah we have relied. Our Lord, decide between us and our people in truth, and You are the best of those who give decision.\"",
+      "surah": 7,
+      "ayah": 89,
+      "page": 162,
+      "ref": "Coran 7:89"
+    },
+    "chapters": [
+      {
+        "titleFr": "L'appel aux gens de Madyan",
+        "titleEn": "Calling the People of Madyan",
+        "titleAr": "دعوة أهل مدين",
+        "bodyFr": "Allah envoya Shu'ayb au peuple de Madyan pour les appeler à l'Unicité d'Allah et à l'honnêteté dans les poids et les mesures. Il leur rappela avec sagesse : « Ma réussite ne dépend que d'Allah. En Lui je place ma confiance et c'est vers Lui que je reviens repentant. »",
+        "bodyEn": "Allah sent Shu'ayb to Madyan to call them to Tawhid and honesty in weights and measures. He told them: 'My success is not but through Allah. Upon Him I rely, and to Him I turn.'",
+        "bodyAr": "أرسل الله شعيباً إلى مدين ليدعوهم إلى توحيد الله وإيفاء الكيل والميزان، وقال لهم: ﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ﴾.",
+        "refSurah": 11,
+        "refAyah": 84,
+        "refPage": 231,
+        "refLabel": "Coran 11:84-95"
+      }
+    ],
+    "lessonsFr": [
+      "La foi authentique se reflète dans l'honnêteté quotidienne et la justice envers les gens."
+    ],
+    "lessonsEn": [
+      "True faith is reflected in everyday honesty and fairness toward people."
+    ],
+    "lessonsAr": [
+      "الإيمان الصادق يظهر في الأمانة والعدل في معاملات الناس."
+    ]
+  },
+  {
+    "id": 14,
+    "nameAr": "موسى عليه السلام",
+    "nameFr": "Musa (Moïse)",
+    "nameEn": "Musa (Moses)",
+    "titleFr": "L'Interlocuteur d'Allah (Kalimullah)",
+    "titleEn": "The One Who Spoke to Allah",
+    "titleAr": "كليم الله",
+    "dua": {
+      "arabic": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى",
+      "french": "[Moïse] dit: «Seigneur, ouvre-moi ma poitrine,",
+      "english": "[Moses] said, \"My Lord, expand for me my breast [with assurance]",
+      "surah": 20,
+      "ayah": 25,
+      "page": 313,
+      "ref": "Coran 20:25"
+    },
+    "chapters": [
+      {
+        "titleFr": "Sa naissance, le coffre sur le Nil et le palais de Pharaon",
+        "titleEn": "Birth, the River & Pharaoh's Palace",
+        "titleAr": "ولادته وإلقاؤه في اليم",
+        "bodyFr": "Pharaon persécutait les Enfants d'Israël en tuant leurs nouveau-nés garçons. Allah inspira à la mère de Musa de l'allaiter puis de le déposer dans un coffre sur le fleuve, lui promettant de le lui rendre. La famille de Pharaon le recueillit, et par la sagesse d'Allah, il fut rendu à sa propre mère pour être allaité.",
+        "bodyEn": "Pharaoh slaughtered newborn sons of the Children of Israel. Allah inspired Musa's mother to place him in a chest upon the river, promising to return him. Pharaoh's household took him in, and by Allah's wisdom he was returned to his own mother to nurse.",
+        "bodyAr": "كان فرعون يذبح أبناء بني إسرائيل، فأوحى الله لأم موسى أن ترضعه ثم تلقيه في اليم ووعدها بردّه إليها، فالتقطه آل فرعون ورفض المراضع فردّه الله إلى أمه كي تقرّ عينها.",
+        "refSurah": 28,
+        "refAyah": 7,
+        "refPage": 386,
+        "refLabel": "Coran 28:7-13"
+      },
+      {
+        "titleFr": "Madyan, le Buisson ardent et la mission prophétique",
+        "titleEn": "Madyan & the Sacred Valley of Tuwa",
+        "titleAr": "مدين والوادي المقدس طوى",
+        "bodyFr": "Devenu adulte, Musa quitta l'Égypte pour Madyan où il fit preuve de générosité envers deux femmes puis invoqua Allah : « Seigneur, j'ai grand besoin du bien que Tu feras descendre vers moi. » Des années plus tard, sur le chemin du retour, Allah lui parla directement dans la vallée sacrée de Tuwa, lui confia les signes du bâton et de la main blanche, et lui accorda son frère Harun comme soutien.",
+        "bodyEn": "As a young man, Musa fled to Madyan, helped two women, and prayed: 'My Lord, indeed I am in need of whatever good You send down to me.' Years later, Allah spoke to him directly in the sacred valley of Tuwa and sent him with his brother Harun.",
+        "bodyAr": "خرج موسى إلى مدين وسقى للمرأتين ودعا: ﴿رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ﴾، ثم كلّمه الله في الوادي المقدس طوى وأيده بأخيه هارون والآيات البينات.",
+        "refSurah": 28,
+        "refAyah": 22,
+        "refPage": 388,
+        "refLabel": "Coran 28:22-35 / 20:9-36"
+      },
+      {
+        "titleFr": "La confrontation avec Pharaon et l'ouverture de la mer",
+        "titleEn": "Pharaoh & Parting of the Sea",
+        "titleAr": "مواجهة فرعون وانفلاق البحر",
+        "bodyFr": "Musa et Harun appelèrent Pharaon avec des paroles douces et montrèrent les signes d'Allah ; les magiciens reconnurent la vérité et se prosternèrent en croyants. Lorsque Pharaon poursuivit Musa et les croyants jusqu'à la mer, Musa proclama : « Jamais ! Car j'ai avec moi mon Seigneur qui va me guider ! » Allah fendit la mer, sauva Musa et engloutit Pharaon.",
+        "bodyEn": "Musa and Harun called Pharaoh gently with clear signs; the magicians recognized the truth and believed. Trapped at the sea, Musa declared: 'No! Indeed, with me is my Lord; He will guide me.' Allah parted the sea, saving Musa and drowning Pharaoh.",
+        "bodyAr": "دعا موسى وهارون فرعون باللين فأبى، وآمن السحرة بالحق، ولما أدركهم فرعون عند البحر قال موسى بيقين: ﴿كَلَّا ۖ إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ﴾، فانفلق البحر ونجّى الله موسى وأغرق فرعون.",
+        "refSurah": 26,
+        "refAyah": 61,
+        "refPage": 370,
+        "refLabel": "Coran 26:61-68"
+      }
+    ],
+    "lessonsFr": [
+      "La certitude absolue en l'aide d'Allah (« Mon Seigneur est avec moi ») ouvre des issues là où tout semble fermé."
+    ],
+    "lessonsEn": [
+      "Certainty in Allah's help opens a way where none seems possible."
+    ],
+    "lessonsAr": [
+      "اليقين بمعية الله ﴿إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ﴾ يفتح أبواب النجاة في أشد اللحظات."
+    ]
+  },
+  {
+    "id": 15,
+    "nameAr": "هارون عليه السلام",
+    "nameFr": "Harun (Aaron)",
+    "nameEn": "Harun (Aaron)",
+    "titleFr": "Le frère et soutien éloquent",
+    "titleEn": "Eloquent Brother & Helper",
+    "titleAr": "أخو موسى ووزيره",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "Soutien de Musa et gardien de l'Unicité",
+        "titleEn": "Helper of Musa & Guardian of Tawhid",
+        "titleAr": "مؤازرة موسى وحفظ التوحيد",
+        "bodyFr": "Musa demanda à Allah de lui associer son frère Harun, plus éloquent que lui. Allah exauça sa prière et fit de Harun un Prophète. Lorsque Musa partit au rendez-vous de son Seigneur, Harun rappela fermement à son peuple de ne pas adorer le veau d'or et de rester fidèle au Tout Miséricordieux.",
+        "bodyEn": "Musa asked Allah to appoint his eloquent brother Harun alongside him, and Allah made Harun a Prophet. While Musa went to Mount Sinai, Harun firmly warned the people against worshipping the calf.",
+        "bodyAr": "سأل موسى ربه أن يشد أزره بأخيه هارون الأفصح لساناً فاستجاب الله وجعله نبياً، ولما ذهب موسى لميقات ربه نصح هارون قومه وحذّرهم من فتنة العجل.",
+        "refSurah": 20,
+        "refAyah": 29,
+        "refPage": 313,
+        "refLabel": "Coran 20:29-36 / 20:90-94"
+      }
+    ],
+    "lessonsFr": [
+      "L'entraide fraternelle dans le bien et la douceur dans le conseil sont des forces précieuses."
+    ],
+    "lessonsEn": [
+      "Brotherly support in righteousness and gentleness in advice are great strengths."
+    ],
+    "lessonsAr": [
+      "التآزر في الخير والرفق في النصح من أسباب الثبات."
+    ]
+  },
+  {
+    "id": 16,
+    "nameAr": "ذو الكفل عليه السلام",
+    "nameFr": "Dhul-Kifl",
+    "nameEn": "Dhul-Kifl",
+    "titleFr": "Parmi les patients et les meilleurs",
+    "titleEn": "Among the Patient & Chosen",
+    "titleAr": "من الصابرين والأخيار",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "Éloge coranique de sa constance",
+        "titleEn": "Quranic Praise of His Steadfastness",
+        "titleAr": "ثناء القرآن على صبره",
+        "bodyFr": "Le Saint Coran cite Dhul-Kifl aux côtés d'Isma'il et d'Idris parmi les patients et les pieux qu'Allah a fait entrer dans Sa miséricorde, et parmi les meilleurs (Al-Akhyar).",
+        "bodyEn": "The Holy Quran mentions Dhul-Kifl alongside Isma'il and Idris among the patient and righteous whom Allah admitted into His mercy, and among the chosen best.",
+        "bodyAr": "ذكر القرآن ذَا الكفل مع إسماعيل وإدريس في زمرة الصابرين الصالحين الذين أدخلهم الله في رحمته، ووصفه بأنه من الأخيار.",
+        "refSurah": 21,
+        "refAyah": 85,
+        "refPage": 329,
+        "refLabel": "Coran 21:85-86 / 38:48"
+      }
+    ],
+    "lessonsFr": [
+      "La constance silencieuse dans la patience vaut un rang immense auprès d'Allah."
+    ],
+    "lessonsEn": [
+      "Quiet steadfastness in patience earns an immense rank with Allah."
+    ],
+    "lessonsAr": [
+      "الصبر والثبات يرفعان العبد في زمرة الأخيار عند الله."
+    ]
+  },
+  {
+    "id": 17,
+    "nameAr": "داود عليه السلام",
+    "nameFr": "Dawud (David)",
+    "nameEn": "Dawud (David)",
+    "titleFr": "Le Roi-Prophète reconnaissant",
+    "titleEn": "The Grateful Prophet-King",
+    "titleAr": "النبي الملك الأوّاب",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "La victoire sur Jalut et le don des Psaumes (Zabur)",
+        "titleEn": "Victory Over Goliath & the Zabur",
+        "titleAr": "النصر على جالوت وإيتاء الزبور",
+        "bodyFr": "Allah accorda à Dawud la victoire sur Jalut (Goliath), puis lui donna la royauté, la sagesse et le Zabur. Les montagnes et les oiseaux glorifiaient Allah avec lui matin et soir, et Allah rendit le fer malléable entre ses mains pour fabriquer des cottes de mailles.",
+        "bodyEn": "Allah granted Dawud victory over Goliath, then bestowed upon him kingship, wisdom, and the Zabur. The mountains and birds glorified Allah with him, and Allah made iron pliable in his hands.",
+        "bodyAr": "نصر الله داود على جالوت وآتاه الملك والحكمة والزبور، وسخّر معه الجبال والطير يسبحن بالعشي والإشراق، وألان له الحديد.",
+        "refSurah": 34,
+        "refAyah": 10,
+        "refPage": 429,
+        "refLabel": "Coran 2:251 / 34:10-11"
+      },
+      {
+        "titleFr": "Son adoration et son repentir exemplaire",
+        "titleEn": "His Devotion & Repentance",
+        "titleAr": "عبادته وتوبته",
+        "bodyFr": "Dans Sahih Al-Bukhari (1131), le Prophète ﷺ enseigna que le jeûne le plus aimé d'Allah est le jeûne de Dawud (un jour sur deux) et la prière la plus aimée est la prière de Dawud (il dormait la moitié de la nuit, priait le tiers, puis dormait le sixième).",
+        "bodyEn": "In Sahih Al-Bukhari (1131), the Prophet ﷺ taught that the most beloved fasting to Allah is Dawud's (every alternate day) and the most beloved night prayer is Dawud's.",
+        "bodyAr": "في صحيح البخاري (1131)، أخبر النبي ﷺ أن أحب الصيام إلى الله صيام داود (يصوم يوماً ويفطر يوماً) وأحب الصلاة صلاة داود.",
+        "refSurah": 38,
+        "refAyah": 17,
+        "refPage": 454,
+        "refLabel": "Coran 38:17-26 / Bukhari 1131"
+      }
+    ],
+    "lessonsFr": [
+      "L'équilibre dans l'adoration, la gratitude et le repentir rapide caractérisent les proches d'Allah."
+    ],
+    "lessonsEn": [
+      "Balance in worship, gratitude, and swift repentance mark those close to Allah."
+    ],
+    "lessonsAr": [
+      "الاعتدال في العبادة وكثرة الذكر والتسبيح من صفات المقربين."
+    ]
+  },
+  {
+    "id": 18,
+    "nameAr": "سليمان عليه السلام",
+    "nameFr": "Sulayman (Salomon)",
+    "nameEn": "Sulayman (Solomon)",
+    "titleFr": "Le Prophète à la royauté unique",
+    "titleEn": "Prophet of Unique Kingdom",
+    "titleAr": "النبي الملك الشاكر",
+    "dua": {
+      "arabic": "فَتَبَسَّمَ ضَاحِكًۭا مِّن قَوْلِهَا وَقَالَ رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَٰلِحًۭا تَرْضَىٰهُ وَأَدْخِلْنِى بِرَحْمَتِكَ فِى عِبَادِكَ ٱلصَّٰلِحِينَ",
+      "french": "Il sourit, amusé par ses propos et dit: «Permets-moi Seigneur, de rendre grâce pour le bienfait dont Tu m'as comblé ainsi que mes père et mère, et que je fasse une bonne œuvre que tu agrées et fais-moi entrer, par Ta miséricorde, parmi Tes serviteurs vertueux».",
+      "english": "So [Solomon] smiled, amused at her speech, and said, \"My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to do righteousness of which You approve. And admit me by Your mercy into [the ranks of] Your righteous servants.\"",
+      "surah": 27,
+      "ayah": 19,
+      "page": 378,
+      "ref": "Coran 27:19"
+    },
+    "chapters": [
+      {
+        "titleFr": "Le savoir, le vent, les oiseaux et la fourmi",
+        "titleEn": "Wisdom, the Wind, Birds & the Ant",
+        "titleAr": "العلم وتسخير الريح والطير والنملة",
+        "bodyFr": "Héritier de Dawud, Sulayman reçut la compréhension du langage des oiseaux, la soumission du vent et des djinns. Lorsqu'une fourmi avertit sa colonie à l'approche de son armée, Sulayman sourit et remercia humblement Allah en demandant d'être toujours reconnaissant et compté parmi les pieux.",
+        "bodyEn": "Inheriting from Dawud, Sulayman was taught the language of birds and given command over the wind and jinn. Hearing an ant warn its colony, he smiled and prayed to remain grateful and righteous.",
+        "bodyAr": "ورث سليمان داود وعُلّم منطق الطير وسُخّرت له الريح والجن، ولما سمع نملة تحذّر قومها تبسّم ضاحكاً ودعا ربه أن يوزعه شكر نعمته.",
+        "refSurah": 27,
+        "refAyah": 15,
+        "refPage": 378,
+        "refLabel": "Coran 27:15-19"
+      },
+      {
+        "titleFr": "La reine de Saba et la soumission à Allah",
+        "titleEn": "The Queen of Sheba",
+        "titleAr": "ملكة سبأ وإسلامها",
+        "bodyFr": "Informé par la huppe que le peuple de Saba adorait le soleil, Sulayman envoya une lettre commençant par la Basmalah les invitant à se soumettre à Allah. Lorsque la reine constata la sagesse et les signes d'Allah, elle proclama : « Je me soumets avec Sulayman à Allah, Seigneur des mondes. »",
+        "bodyEn": "Informed by the hoopoe that Sheba worshipped the sun, Sulayman sent a letter beginning with the Basmalah inviting them to Islam. Seeing the clear signs, the Queen declared her submission to Allah.",
+        "bodyAr": "أخبره الهدهد عن قوم سبأ، فكتب لهم كتاباً يبدأ بالبسملة يدعوهم إلى الإسلام، فلما رأت الملكة آيات الله قالت: ﴿وَأَسْلَمْتُ مَعَ سُلَيْمَانَ لِلَّهِ رَبِّ الْعَالَمِينَ﴾.",
+        "refSurah": 27,
+        "refAyah": 20,
+        "refPage": 378,
+        "refLabel": "Coran 27:20-44"
+      }
+    ],
+    "lessonsFr": [
+      "Plus les bienfaits augmentent, plus la gratitude et l'humilité doivent grandir."
+    ],
+    "lessonsEn": [
+      "The greater the blessings, the deeper one's gratitude and humility should be."
+    ],
+    "lessonsAr": [
+      "كلما عظمت النعم وجب أن يعظم الشكر والتواضع لله."
+    ]
+  },
+  {
+    "id": 19,
+    "nameAr": "إلياس عليه السلام",
+    "nameFr": "Ilyas (Élie)",
+    "nameEn": "Ilyas (Elijah)",
+    "titleFr": "Le défenseur du Tawhid pur",
+    "titleEn": "Defender of Pure Tawhid",
+    "titleAr": "الداعي إلى التوحيد الخالص",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "L'appel contre l'idole Ba'l",
+        "titleEn": "Calling Against the Idol Ba'l",
+        "titleAr": "دعوة قومه لترك عبادة بعل",
+        "bodyFr": "Allah envoya Ilyas à son peuple qui adorait une idole nommée Ba'l. Il les interpella avec clarté : « Ne craignez-vous pas Allah ? Invoquez-vous Ba'l et délaissez-vous le Meilleur des créateurs, Allah votre Seigneur ? » Allah lui adressa la paix dans le Coran et le compta parmi Ses serviteurs croyants.",
+        "bodyEn": "Allah sent Ilyas to his people who worshipped an idol named Ba'l. He asked them: 'Will you not fear Allah? Do you call upon Ba'l and leave the Best of creators?' Allah sent peace upon him in the Quran.",
+        "bodyAr": "أرسل الله إلياس إلى قومه الذين عبدوا صنماً يُدعى بعلاً، فدعاهم لعبادة أحسن الخالقين، وسلّم الله عليه في القرآن وعدّه من عباده المؤمنين.",
+        "refSurah": 37,
+        "refAyah": 123,
+        "refPage": 450,
+        "refLabel": "Coran 37:123-132"
+      }
+    ],
+    "lessonsFr": [
+      "Rappeler la vérité avec courage et clarté laisse un souvenir béni auprès d'Allah."
+    ],
+    "lessonsEn": [
+      "Speaking the truth with clarity leaves a blessed legacy with Allah."
+    ],
+    "lessonsAr": [
+      "الصدع بالحق والتوحيد يورث ذكراً طيباً وسلاماً من الله."
+    ]
+  },
+  {
+    "id": 20,
+    "nameAr": "اليسع عليه السلام",
+    "nameFr": "Al-Yasa' (Élisée)",
+    "nameEn": "Al-Yasa' (Elisha)",
+    "titleFr": "Parmi les meilleurs et les élus",
+    "titleEn": "Among the Preferred & Chosen",
+    "titleAr": "من المفضلين والأخيار",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "Éloge coranique",
+        "titleEn": "Quranic Praise",
+        "titleAr": "ثناء القرآن الكريم عليه",
+        "bodyFr": "Le Saint Coran cite Al-Yasa' parmi les Prophètes vertueux qu'Allah a favorisés au-dessus des mondes et comptés parmi les meilleurs (Al-Akhyar).",
+        "bodyEn": "The Holy Quran mentions Al-Yasa' among the righteous Prophets whom Allah preferred over the worlds and counted among the chosen best.",
+        "bodyAr": "ذكر القرآن الكريم اليسع عليه السلام في زمرة الأنبياء الذين فضّلهم الله على العالمين وعدّه من الأخيار.",
+        "refSurah": 6,
+        "refAyah": 86,
+        "refPage": 138,
+        "refLabel": "Coran 6:86 / 38:48"
+      }
+    ],
+    "lessonsFr": [
+      "La vraie noblesse réside dans la piété et la fidélité à Allah."
+    ],
+    "lessonsEn": [
+      "True nobility lies in piety and devotion to Allah."
+    ],
+    "lessonsAr": [
+      "الشرف الحقيقي في التقوى والصلاح عند الله."
+    ]
+  },
+  {
+    "id": 21,
+    "nameAr": "يونس عليه السلام",
+    "nameFr": "Yunus (Jonas)",
+    "nameEn": "Yunus (Jonah)",
+    "titleFr": "Le compagnon du poisson (Dhun-Nun)",
+    "titleEn": "Companion of the Whale",
+    "titleAr": "ذو النون",
+    "dua": {
+      "arabic": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
+      "french": "Et Dû'n-Nûn (Jonas) quand il partit, irrité. Il pensa que Nous N'allions pas l'éprouver. Puis il fit, dans les ténèbres, l'appel que voici: «Pas de divinité à part Toi! Pureté à Toi! J'ai été vraiment du nombre des injustes».",
+      "english": "And [mention] the man of the fish, when he went off in anger and thought that We would not decree [anything] upon him. And he called out within the darknesses, \"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\"",
+      "surah": 21,
+      "ayah": 87,
+      "page": 329,
+      "ref": "Coran 21:87"
+    },
+    "chapters": [
+      {
+        "titleFr": "L'épreuve dans les ténèbres et la délivrance",
+        "titleEn": "Trial in Darkness & Deliverance",
+        "titleAr": "الابتلاء في الظلمات والنجاة",
+        "bodyFr": "Yunus quitta son peuple avant d'en avoir reçu l'ordre d'Allah. Embarqué sur un navire surchargé, le tirage au sort le désigna et il fut jeté à la mer, où un grand poisson l'avala sans le blesser. Dans les ténèbres, il glorifia Allah : « Point de divinité à part Toi ! Pureté à Toi ! J'ai été vraiment du nombre des injustes. » Allah l'exauça, le rejeta sur le rivage et fit croître pour lui un arbre de courge. Son peuple crut entièrement et fut sauvé.",
+        "bodyEn": "Yunus departed his people before receiving Allah's permission. Cast into the sea after drawing lots, a great whale swallowed him. In the darkness he cried: 'There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.' Allah answered him, saved him, and his entire people believed.",
+        "bodyAr": "خرج يونس قبل أن يُؤذن له، فالتقمه الحوت فنادى في الظلمات: ﴿لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ﴾، فاستجاب الله له ونجّاه من الغم، وآمن قومه أجمعون فمتّعهم الله إلى حين.",
+        "refSurah": 21,
+        "refAyah": 87,
+        "refPage": 329,
+        "refLabel": "Coran 21:87-88 / 37:139-148"
+      }
+    ],
+    "lessonsFr": [
+      "Le Tasbih et la reconnaissance de ses torts devant Allah dissipent les détresses les plus profondes."
+    ],
+    "lessonsEn": [
+      "Glorifying Allah and humbly admitting one's faults lifts the deepest distress."
+    ],
+    "lessonsAr": [
+      "التسبيح والاعتراف بالتقصير بين يدي الله سبب عظيم لتفريج الكربات."
+    ]
+  },
+  {
+    "id": 22,
+    "nameAr": "زكريا عليه السلام",
+    "nameFr": "Zakariya (Zacharie)",
+    "nameEn": "Zakariya (Zechariah)",
+    "titleFr": "L'invocateur confiant",
+    "titleEn": "The Hopeful Supplicant",
+    "titleAr": "العبد الداعي بقلب خفي",
+    "dua": {
+      "arabic": "وَزَكَرِيَّآ إِذْ نَادَىٰ رَبَّهُۥ رَبِّ لَا تَذَرْنِى فَرْدًۭا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ",
+      "french": "Et Zacharie, quand il implora son Seigneur: «Ne me laisse pas seul, Seigneur, alors que Tu es le meilleur des héritiers».",
+      "english": "And [mention] Zechariah, when he called to his Lord, \"My Lord, do not leave me alone [with no heir], while you are the best of inheritors.\"",
+      "surah": 21,
+      "ayah": 89,
+      "page": 329,
+      "ref": "Coran 21:89"
+    },
+    "chapters": [
+      {
+        "titleFr": "La prière secrète dans le sanctuaire",
+        "titleEn": "Secret Prayer in the Sanctuary",
+        "titleAr": "النداء الخفي في المحراب",
+        "bodyFr": "Gardien de Maryam, Zakariya voyait les bienfaits miraculeux qu'Allah lui accordait. Malgré son grand âge et la stérilité de son épouse, il adressa à Allah un appel discret et plein d'espoir pour obtenir un héritier pieux. Les anges lui annoncèrent la bonne nouvelle de Yahya pendant qu'il priait dans le sanctuaire.",
+        "bodyEn": "Guardian of Maryam, Zakariya witnessed Allah's miraculous provision for her. Despite old age, he called upon Allah softly in hope for a righteous heir. Angels announced the glad tidings of Yahya while he stood in prayer.",
+        "bodyAr": "كفل زكريا مريم، ولما رأى رزق الله لها نادى ربه نداءً خفياً رغم كِبَره يرجو ذرية طيبة، فنادته الملائكة وهو قائم يصلي في المحراب وبشّرته بيحيى.",
+        "refSurah": 19,
+        "refAyah": 2,
+        "refPage": 305,
+        "refLabel": "Coran 19:2-11 / 3:37-41"
+      }
+    ],
+    "lessonsFr": [
+      "N'abandonne jamais l'invocation : Allah exauce même ce qui semble humainement impossible."
+    ],
+    "lessonsEn": [
+      "Never give up on Dua: Allah answers even what seems humanly impossible."
+    ],
+    "lessonsAr": [
+      "لا تيأس من الدعاء؛ فالله يستجيب ما يظنه البشر مستحيلاً."
+    ]
+  },
+  {
+    "id": 23,
+    "nameAr": "يحيى عليه السلام",
+    "nameFr": "Yahya (Jean)",
+    "nameEn": "Yahya (John)",
+    "titleFr": "Le sage pieux dès l'enfance",
+    "titleEn": "Wise & Pious from Youth",
+    "titleAr": "النبي الحصور البار بوالديه",
+    "dua": null,
+    "chapters": [
+      {
+        "titleFr": "Sagesse dès l'enfance et piété filiale",
+        "titleEn": "Wisdom in Childhood & Filial Piety",
+        "titleAr": "الحكم في الصبا وبر الوالدين",
+        "bodyFr": "Fils de Zakariya, Yahya reçut un nom unique que nul n'avait porté avant lui. Allah lui ordonna de tenir le Livre avec force, lui accorda la sagesse dès son enfance, ainsi que la tendresse, la pureté et une piété exemplaire envers ses parents, sans jamais être arrogant ni rebelle.",
+        "bodyEn": "Son of Zakariya, Yahya was given a unique name never given before. Allah granted him wisdom even as a child, compassion, purity, and utmost dutifulness to his parents.",
+        "bodyAr": "ابن زكريا، سمّاه الله يحيى ولم يجعل له من قبل سميّاً، وآتاه الحكم صبياً وحناناً وزكاةً، وكان براً بوالديه ولم يكن جباراً عصياً.",
+        "refSurah": 19,
+        "refAyah": 12,
+        "refPage": 306,
+        "refLabel": "Coran 19:12-15"
+      }
+    ],
+    "lessonsFr": [
+      "La sagesse, la douceur et la bonté envers les parents sont des trésors de la foi."
+    ],
+    "lessonsEn": [
+      "Wisdom, compassion, and kindness to parents are treasures of faith."
+    ],
+    "lessonsAr": [
+      "الحكمة والرحمة وبر الوالدين من أعظم زينة المؤمن."
+    ]
+  },
+  {
+    "id": 24,
+    "nameAr": "عيسى عليه السلام",
+    "nameFr": "'Isa (Jésus)",
+    "nameEn": "'Isa (Jesus)",
+    "titleFr": "Le Messie, serviteur et Messager d'Allah",
+    "titleEn": "The Messiah, Servant of Allah",
+    "titleAr": "المسيح عبد الله ورسوله",
+    "dua": {
+      "arabic": "قَالَ عِيسَى ٱبْنُ مَرْيَمَ ٱللَّهُمَّ رَبَّنَآ أَنزِلْ عَلَيْنَا مَآئِدَةًۭ مِّنَ ٱلسَّمَآءِ تَكُونُ لَنَا عِيدًۭا لِّأَوَّلِنَا وَءَاخِرِنَا وَءَايَةًۭ مِّنكَ ۖ وَٱرْزُقْنَا وَأَنتَ خَيْرُ ٱلرَّٰزِقِينَ",
+      "french": "«O Allah, notre Seigneur, dit Jésus, fils de Marie, fais descendre du ciel sur nous une table servie qui soit une fête pour nous, pour le premier d'entre nous, comme pour le dernier, ainsi qu'un signe de Ta part. Nourris-nous: Tu es le meilleur des nourrisseurs.»",
+      "english": "Said Jesus, the son of Mary, \"O Allah, our Lord, send down to us a table [spread with food] from the heaven to be for us a festival for the first of us and the last of us and a sign from You. And provide for us, and You are the best of providers.\"",
+      "surah": 5,
+      "ayah": 114,
+      "page": 127,
+      "ref": "Coran 5:114"
+    },
+    "chapters": [
+      {
+        "titleFr": "Sa naissance miraculeuse et sa parole au berceau",
+        "titleEn": "Miraculous Birth & Speaking in the Cradle",
+        "titleAr": "ميلاده المعجز وكلامه في المهد",
+        "bodyFr": "Allah envoya l'ange Jibril à Maryam la véridique pour lui annoncer un fils pur créé par Sa parole « Sois ! ». Après sa naissance miraculeuse sous un palmier, Allah fit parler 'Isa dès le berceau pour innocenter sa mère : « Je suis vraiment le serviteur d'Allah. Il m'a donné le Livre et m'a désigné Prophète. »",
+        "bodyEn": "Allah sent Angel Jibril to Maryam to announce a pure son created by His command 'Be'. After his miraculous birth, Allah enabled 'Isa to speak from the cradle: 'Indeed, I am the servant of Allah. He has given me the Scripture and made me a prophet.'",
+        "bodyAr": "أرسل الله جبريل إلى مريم الصديقة فبشّرها بغلام زكي، ولما ولدته أنطقه الله في المهد دفاعاً عن أمه: ﴿إِنِّي عَبْدُ اللَّهِ آتَانِيَ الْكِتَابَ وَجَعَلَنِي نَبِيًّا﴾.",
+        "refSurah": 19,
+        "refAyah": 16,
+        "refPage": 306,
+        "refLabel": "Coran 19:16-34"
+      },
+      {
+        "titleFr": "Ses miracles par la permission d'Allah et son élévation",
+        "titleEn": "Miracles by Allah's Leave & Elevation",
+        "titleAr": "معجزاته بإذن الله ورفعه",
+        "bodyFr": "Par la permission d'Allah, 'Isa guérissait l'aveugle-né et le lépreux, ressuscitait les morts et annonçait la venue d'un Messager après lui nommé Ahmad (Muhammad ﷺ). Lorsqu'ils complotèrent pour le tuer, Allah le protégea et l'éleva vers Lui : ils ne l'ont ni tué ni crucifié.",
+        "bodyEn": "By Allah's permission, 'Isa healed the blind and lepers, revived the dead, and gave glad tidings of a Messenger after him named Ahmad (Muhammad ﷺ). When they plotted against him, Allah raised him up to Himself.",
+        "bodyAr": "بإذن الله أبرأ الأكمه والأبرص وأحيا الموتى وبشّر برسول يأتي من بعده اسمه أحمد، ولما مكروا به لم يقتلوه ولم يصلبوه بل رفعه الله إليه.",
+        "refSurah": 4,
+        "refAyah": 157,
+        "refPage": 103,
+        "refLabel": "Coran 3:49 / 4:157-158 / 61:6"
+      }
+    ],
+    "lessonsFr": [
+      "La soumission pure à Allah, la miséricorde et le respect envers sa mère rayonnent dans la vie de 'Isa."
+    ],
+    "lessonsEn": [
+      "Pure devotion to Allah, mercy, and honoring one's mother shine in 'Isa's life."
+    ],
+    "lessonsAr": [
+      "العبودية الخالصة لله والرحمة وبر الوالدة من أبرز دروس قصة عيسى عليه السلام."
+    ]
+  },
+  {
+    "id": 25,
+    "nameAr": "محمد ﷺ",
+    "nameFr": "Muhammad ﷺ",
+    "nameEn": "Muhammad ﷺ",
+    "titleFr": "Le Sceau des Prophètes et Miséricorde pour les mondes",
+    "titleEn": "Seal of the Prophets & Mercy to the Worlds",
+    "titleAr": "خاتم الأنبياء ورحمة للعالمين",
+    "dua": {
+      "arabic": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا",
+      "french": "Et dis: «O mon Seigneur, fais que j'entre par une entrée de vérité et que je sorte par une sortie de vérité; et accorde-moi de Ta part, un pouvoir bénéficiant de Ton secours».",
+      "english": "And say, \"My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority.\"",
+      "surah": 17,
+      "ayah": 80,
+      "page": 290,
+      "ref": "Coran 17:80"
+    },
+    "chapters": [
+      {
+        "titleFr": "Sa naissance, sa jeunesse véridique et la Révélation à Hira",
+        "titleEn": "Birth, Trustworthy Youth & Revelation",
+        "titleAr": "مولده ونشأته ونزول الوحي",
+        "bodyFr": "Né orphelin à La Mecque, Muhammad ﷺ grandit connu de tous comme « As-Sadiq Al-Amin » (le Véridique, le Digne de confiance). À 40 ans, alors qu'il méditait dans la grotte de Hira, l'ange Jibril lui apporta les premiers versets du Coran : « Lis au nom de ton Seigneur qui a créé ! » (Sahih Al-Bukhari 3).",
+        "bodyEn": "Born an orphan in Makkah, Muhammad ﷺ grew up known as 'As-Sadiq Al-Amin' (the Truthful, the Trustworthy). At age 40 in Cave Hira, Angel Jibril brought the first verses of the Quran: 'Read in the name of your Lord Who created' (Sahih Al-Bukhari 3).",
+        "bodyAr": "وُلد يتيماً بمكة وعُرف بين قومه بالصادق الأمين، وفي سن الأربعين جاءه جبريل في غار حراء بأول آيات القرآن: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ (صحيح البخاري 3).",
+        "refSurah": 96,
+        "refAyah": 1,
+        "refPage": 597,
+        "refLabel": "Coran 96:1-5 / Bukhari 3"
+      },
+      {
+        "titleFr": "La patience à La Mecque et l'Hégire vers Médine",
+        "titleEn": "Patience in Makkah & Hijrah to Madinah",
+        "titleAr": "الصبر بمكة والهجرة إلى المدينة",
+        "bodyFr": "Pendant treize ans à La Mecque, le Prophète ﷺ et ses Compagnons endurèrent persécutions et boycott avec une patience exemplaire. Lors de l'Hégire vers Médine avec Abu Bakr, dans la grotte de Thawr, il rassura son compagnon : « Ne t'afflige pas, car Allah est avec nous. »",
+        "bodyEn": "For thirteen years in Makkah, the Prophet ﷺ and his Companions endured persecution with patience. During the Hijrah to Madinah with Abu Bakr in Cave Thawr, he reassured him: 'Do not grieve; indeed Allah is with us.'",
+        "bodyAr": "صبر النبي ﷺ وأصحابه ثلاث عشرة سنة على الأذى في مكة، وعند الهجرة إلى المدينة طمأن أبا بكر في الغار بقوله: ﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾.",
+        "refSurah": 9,
+        "refAyah": 40,
+        "refPage": 193,
+        "refLabel": "Coran 9:40 / Bukhari 3905"
+      },
+      {
+        "titleFr": "La miséricorde, la conquête pacifique de La Mecque et le message universel",
+        "titleEn": "Mercy, Makkah & Universal Message",
+        "titleAr": "الرحمة وفتح مكة وتمام الرسالة",
+        "bodyFr": "À Médine, il fonda une communauté fraternelle. Lors de l'ouverture pacifique de La Mecque, il pardonna à ceux qui l'avaient combattu. Il transmit fidèlement le Coran complet et la Sunnah, incarnant la parole d'Allah : « Et Nous ne t'avons envoyé qu'en miséricorde pour l'univers. »",
+        "bodyEn": "In Madinah he built a community of brotherhood. Upon the peaceful opening of Makkah, he pardoned his former persecutors. He delivered the complete Quran and Sunnah as a mercy to all worlds.",
+        "bodyAr": "أسّس مجتمع الأخوّة بالمدينة، وعند فتح مكة عفا عمن آذوه، وأدّى الأمانة وبلّغ الرسالة كما وصفه الله: ﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ﴾.",
+        "refSurah": 21,
+        "refAyah": 107,
+        "refPage": 331,
+        "refLabel": "Coran 21:107 / 110:1-3"
+      }
+    ],
+    "lessonsFr": [
+      "Suivre la Sunnah du Prophète ﷺ, c'est unir la foi sincère, la miséricorde, l'honnêteté et le pardon."
+    ],
+    "lessonsEn": [
+      "Following the Prophet ﷺ unites sincere faith, mercy, honesty, and forgiveness."
+    ],
+    "lessonsAr": [
+      "اتباع سنة النبي ﷺ يجمع بين صدق الإيمان والرحمة والأمانة والعفو."
+    ]
+  }
+]

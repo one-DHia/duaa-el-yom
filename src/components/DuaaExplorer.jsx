@@ -33,24 +33,25 @@ export default function DuaaExplorer({
     const randomIndex = Math.floor(Math.random() * duaas.length);
     const selected = duaas[randomIndex];
     setRandomDuaa(selected);
-    showToast(lang === 'en' ? 'A Duaa was picked at random!' : 'Un Duaa a été pioché au hasard !');
+    showToast(lang==='ar'?'تم اختيار دعاء عشوائي':lang === 'en' ? 'A Duaa was picked at random!' : 'Un Duaa a été pioché au hasard !');
   };
 
   const handlePrintPdf = () => {
     const listToPrint = filteredDuaas.length > 0 ? filteredDuaas : duaas;
-    const success = generatePrintableBooklet(listToPrint, 'Recueil d\'Invocations • DUAA Islamic App', lang);
-    if (success && showToast) showToast(lang === 'en' ? 'Opening PDF Print Preview...' : 'Ouverture de l\'impression PDF...');
+    const success = generatePrintableBooklet(listToPrint, lang==='ar'?'مجموعة الأدعية':'Recueil d\'Invocations • DUAA Islamic App', lang);
+    if (success && showToast) showToast(lang==='ar'?'جارٍ فتح معاينة الطباعة':lang === 'en' ? 'Opening PDF Print Preview...' : 'Ouverture de l\'impression PDF...');
   };
 
+  const normalize = text => text.replace(/[\p{M}ـ]/gu,'').replace(/[أإآٱ]/g,'ا').toLowerCase();
+  const q = normalize(searchTerm.trim());
   const filteredDuaas = (duaas || []).filter(d => {
     const matchesCat = selectedCategory === 'Tous' || selectedCategory === 'All' || d.category === selectedCategory || d.categoryEn === selectedCategory;
     const matchesSit = !selectedSituation || d.tags?.some(t => t.toLowerCase() === selectedSituation);
-    const q = searchTerm.toLowerCase();
     const translationText = (lang === 'en' && d.english) ? d.english : d.french;
     const matchesSearch = !q || (
       translationText.toLowerCase().includes(q) ||
       d.transliteration.toLowerCase().includes(q) ||
-      d.arabic.includes(q) ||
+      normalize(d.arabic).includes(q) || normalize(d.categoryAr).includes(q) ||
       d.tags.some(t => t.toLowerCase().includes(q))
     );
     return matchesCat && matchesSit && matchesSearch;
@@ -85,7 +86,7 @@ export default function DuaaExplorer({
           className="btn-secondary" 
           onClick={handlePrintPdf}
           style={{ padding: '0 0.75rem' }}
-          title="Exporter / Imprimer PDF"
+          title={lang==='ar'?'طباعة أو تصدير PDF':'Exporter / Imprimer PDF'}
         >
           <Printer size={18} />
         </button>
@@ -100,7 +101,7 @@ export default function DuaaExplorer({
             className={`filter-chip ${selectedSituation === sit.tag ? 'active' : ''}`}
             style={{ fontSize: '0.78rem', whiteSpace: 'nowrap', padding: '0.3rem 0.7rem' }}
           >
-            {lang === 'en' ? sit.labelEn : sit.labelFr}
+            {lang==='ar'?{voyage:'✈️ السفر',sante:'🏥 الصحة والمرض',examen:'🎓 الامتحان والعمل',paix:'🕊️ السكينة',pardon:'🤲 المغفرة'}[sit.key]:lang === 'en' ? sit.labelEn : sit.labelFr}
           </button>
         ))}
       </div>
@@ -114,7 +115,7 @@ export default function DuaaExplorer({
               className={`chip ${selectedCategory === cat ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat)}
             >
-              {cat}
+              {lang==='ar'?(cat==='Tous'?'الكل':duaas.find(d=>d.category===cat)?.categoryAr):cat}
             </button>
           ))}
         </div>

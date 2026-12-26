@@ -1,8 +1,8 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { rateLimit } from 'express-rate-limit';
-import { DUAAS_DATA } from './duaasData.js';
-import { AZKAR_SABAH, AZKAR_MASAA } from './azkarData.js';
+import { getStaticCatalog } from '../src/services/duaaService.js';
+const {duaas: DUAAS_DATA, azkarSabah: AZKAR_SABAH, azkarMasaa: AZKAR_MASAA} = getStaticCatalog();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -77,7 +77,7 @@ export function getDaily8AMDuaaInfo(now = new Date()) {
     hash |= 0;
   }
 
-  const index = Math.abs(hash) % DUAAS_DATA.length;
+  const index = (hash & 0x7fffffff) % DUAAS_DATA.length;
   const dailyDuaa = DUAAS_DATA[index];
 
   return {

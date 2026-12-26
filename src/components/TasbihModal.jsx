@@ -25,7 +25,7 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
     }
 
     if (nextCount === target) {
-      if (showToast) showToast(lang === 'en' ? `Target of ${target} completed! ✨` : `Objectif de ${target} accompli ! ✨`);
+      if (showToast) showToast(lang==='ar' ? `أتممت ${target} تسبيحة` : lang === 'en' ? `Target of ${target} completed! ✨` : `Objectif de ${target} accompli ! ✨`);
     }
   };
 
@@ -40,7 +40,7 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '400px', textAlign: 'center' }}>
         <div className="modal-header">
-          <span className="modal-title">📿 Tasbih — Chapelet Numérique</span>
+          <span className="modal-title">{lang==='ar'?'المسبحة الإلكترونية':'📿 Tasbih — Chapelet Numérique'}</span>
           <button className="icon-btn" onClick={onClose}><X size={18} /></button>
         </div>
 
@@ -53,7 +53,7 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
               className={`filter-chip ${target === tVal ? 'active' : ''}`}
               style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}
             >
-              {tVal === 0 ? (lang === 'en' ? 'Free' : 'Libre') : `${tVal}x`}
+              {tVal === 0 ? (lang==='ar' ? 'حر' : lang === 'en' ? 'Free' : 'Libre') : `${tVal}x`}
             </button>
           ))}
         </div>
@@ -108,7 +108,7 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
           >
             <span style={{ fontSize: '3.2rem', fontWeight: 800, lineHeight: 1 }}>{count}</span>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
-              {target > 0 ? `/ ${target}` : (lang === 'en' ? 'Taps' : 'Répétitions')}
+              {target > 0 ? `/ ${target}` : (lang==='ar' ? 'تكرارات' : lang === 'en' ? 'Taps' : 'Répétitions')}
             </span>
           </button>
         </div>
@@ -118,7 +118,7 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
           <button
             className="icon-btn"
             onClick={handleReset}
-            title="Réinitialiser"
+            title={lang==='ar'?'تصفير العداد':'Réinitialiser'}
             style={{ width: 42, height: 42, borderRadius: '50%', border: '1px solid var(--border-color)' }}
           >
             <RotateCcw size={18} />
@@ -127,7 +127,7 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
           <button
             className="icon-btn"
             onClick={() => setVibrate(!vibrate)}
-            title="Vibration Haptique"
+            title={lang==='ar'?'الاهتزاز':'Vibration Haptique'}
             style={{
               width: 42,
               height: 42,
@@ -141,7 +141,7 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
         </div>
 
         <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '1rem' }}>
-          {lang === 'en' ? 'Tap anywhere inside the ring. Mobile haptic vibration enabled.' : 'Touchez le cercle pour compter. Vibration haptique activée.'}
+          {lang==='ar' ? 'اضغط داخل الدائرة للتسبيح' : lang === 'en' ? 'Tap anywhere inside the ring. Mobile haptic vibration enabled.' : 'Touchez le cercle pour compter. Vibration haptique activée.'}
         </p>
       </div>
     </div>

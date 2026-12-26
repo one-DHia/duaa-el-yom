@@ -116,7 +116,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
     const isLight = themeStyle === 'light';
 
     // ── 2. Category & Header ──────────────────────────────────────────────────
-    const catText = (lang === 'en' && duaa.categoryEn ? duaa.categoryEn : duaa.category || 'DUAA').toUpperCase();
+    const catText = lang==='ar'?duaa.categoryAr:(lang === 'en' && duaa.categoryEn ? duaa.categoryEn : duaa.category || 'DUAA').toUpperCase();
     const catHeight = 32;
     const gapCatToArabic = format === 'square' ? 44 : 64;
 
@@ -128,7 +128,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
 
     // ── 4. Transliteration Lines ──────────────────────────────────────────────
     ctx.font = 'italic 23px Inter, sans-serif';
-    const transliterationLines = wrapText(ctx, duaa.transliteration || '', maxTextWidth);
+    const transliterationLines = lang==='ar'?[]:wrapText(ctx, duaa.transliteration || '', maxTextWidth);
     const transliterationLineHeight = 38;
     const transliterationTotalHeight = transliterationLines.length > 0 ? transliterationLines.length * transliterationLineHeight : 0;
     const gapArabicToTrans = transliterationTotalHeight > 0 ? (format === 'square' ? 36 : 48) : 0;
@@ -137,7 +137,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
     ctx.font = '500 27px Inter, sans-serif';
     const rawTranslation = lang === 'en' && duaa.english ? duaa.english : duaa.french;
     const translationText = `« ${rawTranslation} »`;
-    const translationLines = wrapText(ctx, translationText, maxTextWidth);
+    const translationLines = lang==='ar'?[]:wrapText(ctx, translationText, maxTextWidth);
     const translationLineHeight = 46;
     const translationTotalHeight = translationLines.length * translationLineHeight;
     const gapTransToTranslation = format === 'square' ? 36 : 52;
@@ -193,7 +193,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
     ctx.font = '600 20px Inter, sans-serif';
     ctx.fillStyle = isLight ? '#9ca3af' : 'rgba(255, 255, 255, 0.38)';
     const footerY = height - (format === 'square' ? 65 : 120);
-    ctx.fillText('DUAA Islamic App • duaa-app.vercel.app', width / 2, footerY);
+    ctx.fillText(t.watermarkText, width / 2, footerY);
   }, [duaa, format, themeStyle, lang]);
 
   useEffect(() => {
@@ -224,7 +224,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
           const file = new File([blob], 'duaa.png', { type: 'image/png' });
           await navigator.share({
             title: t.shareTitle,
-            text: `${duaa.arabic}\n\n${duaa.transliteration ? duaa.transliteration + '\n\n' : ''}« ${lang === 'en' && duaa.english ? duaa.english : duaa.french} »\n\n— DUAA App (duaa-app.vercel.app)`,
+            text: lang==='ar'?duaa.arabic:`${duaa.arabic}\n\n${duaa.transliteration ? duaa.transliteration + '\n\n' : ''}« ${lang === 'en' && duaa.english ? duaa.english : duaa.french} »\n\n— DUAA App (duaa-app.vercel.app)`,
             files: [file]
           });
         } catch (_) {}
@@ -235,7 +235,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
   };
 
   const handleCopyText = async () => {
-    const text = `${duaa.arabic}\n\n${duaa.transliteration ? duaa.transliteration + '\n\n' : ''}« ${lang === 'en' && duaa.english ? duaa.english : duaa.french} »\n\n— DUAA App (duaa-app.vercel.app)`;
+    const text = lang==='ar'?duaa.arabic:`${duaa.arabic}\n\n${duaa.transliteration ? duaa.transliteration + '\n\n' : ''}« ${lang === 'en' && duaa.english ? duaa.english : duaa.french} »\n\n— DUAA App (duaa-app.vercel.app)`;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedText(true);
@@ -352,7 +352,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
 
           {/* Main Action Buttons */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
-            <button className="btn-secondary" onClick={handleDownload} title="Télécharger l'image PNG">
+            <button className="btn-secondary" onClick={handleDownload} title={t.downloadImage}>
               <Download size={17} /> {t.downloadImage}
             </button>
             <button className="btn-primary" onClick={handleWebShare} title="Partager l'invocation">
@@ -375,13 +375,13 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
           {/* Share App Link */}
           <button
             onClick={async () => {
-              const text = lang === 'en'
+              const text = lang==='ar'?'تطبيق دعاء اليوم للأدعية والأذكار وقراءة القرآن':lang === 'en'
                 ? 'Discover DUAA: Daily supplications at 8:00 AM, Morning & Evening Azkar, Holy Quran & Prayer times ✨'
                 : 'Découvrez DUAA : Invocations quotidiennes à 8h00, Azkar du matin & du soir, Saint Coran et horaires de prière ✨';
               const url = 'https://duaa-app.vercel.app/';
               if (navigator.share) {
                 try {
-                  await navigator.share({ title: 'DUAA — Islamic App', text, url });
+                  await navigator.share({ title: lang==='ar'?'دعاء اليوم':'Duaa El Yom', text, url });
                 } catch (_) {}
               } else {
                 try {
@@ -407,7 +407,7 @@ export default function ShareModal({ duaa, onClose, showToast, lang = 'fr' }) {
             onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-muted)'}
           >
             <Share2 size={13} />
-            <span>{lang === 'en' ? 'Share App link (with social banner preview)' : 'Partager le lien de l\'application (avec bannière)'}</span>
+            <span>{lang==='ar'?'مشاركة رابط التطبيق':lang === 'en' ? 'Share App link (with social banner preview)' : 'Partager le lien de l\'application (avec bannière)'}</span>
           </button>
         </div>
       </div>

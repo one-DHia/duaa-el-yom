@@ -46,7 +46,7 @@ export default function NotificationSettings({ onClose, showToast, lang = 'fr' }
         setNotifEnabled(true);
         setDeniedPermission(false);
         localStorage.setItem('duaa_notif_8am', 'true');
-        showToast(lang === 'en' ? 'Daily 8:00 AM reminder enabled!' : 'Rappel quotidien activé pour 8h00 du matin !');
+        showToast(lang==='ar'?'تم تفعيل التذكير اليومي':lang === 'en' ? 'Daily 8:00 AM reminder enabled!' : 'Rappel quotidien activé pour 8h00 du matin !');
 
         try {
           new Notification(t.appTitle, {
@@ -67,7 +67,7 @@ export default function NotificationSettings({ onClose, showToast, lang = 'fr' }
   const disableNotifications = () => {
     setNotifEnabled(false);
     localStorage.setItem('duaa_notif_8am', 'false');
-    showToast(lang === 'en' ? 'Reminder disabled.' : 'Rappel quotidien désactivé.');
+    showToast(lang==='ar'?'تم إيقاف التذكير':lang === 'en' ? 'Reminder disabled.' : 'Rappel quotidien désactivé.');
   };
 
   // Condition to show iOS / PWA Installation guide
@@ -175,7 +175,7 @@ export default function NotificationSettings({ onClose, showToast, lang = 'fr' }
             }}>
               <Info size={16} style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                {lang === 'en'
+                {lang==='ar'?'اسمح بالإشعارات من إعدادات المتصفح':lang === 'en'
                   ? 'Notifications are blocked by your browser settings. Please enable notifications for this site in your browser settings.'
                   : 'Les notifications sont bloquées par votre navigateur. Autorisez-les dans les paramètres de votre navigateur.'}
               </div>
@@ -193,7 +193,7 @@ export default function NotificationSettings({ onClose, showToast, lang = 'fr' }
             </button>
           ) : (
             <button className="btn-secondary" onClick={onClose}>
-              {lang === 'en' ? 'Got it' : 'J\'ai compris'}
+              {lang==='ar'?'فهمت':lang === 'en' ? 'Got it' : 'J\'ai compris'}
             </button>
           )}
 

@@ -41,7 +41,7 @@ export default function Countdown8AM({ nextRefreshAt, onRefresh, lang = 'fr', hi
             <span>{t.nextDuaaAt8}</span>
           </div>
           <div className="status-time">
-            {pad(timeLeft.hours)}h {pad(timeLeft.minutes)}m {pad(timeLeft.seconds)}s
+            {lang==='ar'?<bdi dir="ltr">{[timeLeft.hours,timeLeft.minutes,timeLeft.seconds].map(pad).join(':')}</bdi>:<>{pad(timeLeft.hours)}h {pad(timeLeft.minutes)}m {pad(timeLeft.seconds)}s</>}
           </div>
         </div>
         

@@ -4,6 +4,7 @@ import { QURAN_SURAHS } from '../data/quranMetadata';
 import { isQuranDownloaded, downloadFullQuran, getSurahData, getAyahTafsir, getQuranBookmark, saveQuranBookmark, clearQuranCache } from '../services/quranService';
 
 export default function QuranReader({ showToast, lang = 'fr' }) {
+  const ar = lang === 'ar';
   const [downloaded, setDownloaded] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState(0);
@@ -12,7 +13,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
   const [surahData, setSurahData] = useState(null);
   const [loadingSurah, setLoadingSurah] = useState(false);
   const [fontSize, setFontSize] = useState(24);
-  const [transLang, setTransLang] = useState(() => (lang === 'en' ? 'en' : 'fr'));
+  const [transLang, setTransLang] = useState(ar ? 'none' : lang);
   const [bookmark, setBookmark] = useState(() => getQuranBookmark());
   const [activeAyah, setActiveAyah] = useState(null);
 
@@ -22,6 +23,8 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
 
   const ayahRefs = useRef({});
 
+  useEffect(() => { setTransLang(lang === 'ar' ? 'none' : lang); }, [lang]);
+
   // Vérification initiale du statut hors-ligne
   useEffect(() => {
     isQuranDownloaded().then(setDownloaded);
@@ -30,12 +33,15 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
   // Chargement de la sourate avec la traduction sélectionnée
   useEffect(() => {
     if (!selectedSurahId) return;
+    let cancelled = false;
     setLoadingSurah(true);
     getSurahData(selectedSurahId, transLang).then((data) => {
+      if (cancelled) return;
       setSurahData(data);
       setLoadingSurah(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    return () => { cancelled = true; };
   }, [selectedSurahId, transLang]);
 
   // Télécharger le Coran complet (Arabe + Traductions Fr/En + Tafsir)
@@ -45,9 +51,9 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
     try {
       await downloadFullQuran((progress) => setDownloadProgress(progress));
       setDownloaded(true);
-      if (showToast) showToast('Saint Coran, traductions & Tafsir téléchargés avec succès (100% Hors-ligne) !');
+      if (showToast) showToast(ar?'تم تنزيل القرآن للقراءة دون اتصال':'Saint Coran, traductions & Tafsir téléchargés avec succès (100% Hors-ligne) !');
     } catch (err) {
-      if (showToast) showToast('Erreur lors du téléchargement. Veuillez réessayer.');
+      if (showToast) showToast(ar?'تعذر التنزيل، حاول مجددًا':'Erreur lors du téléchargement. Veuillez réessayer.');
     } finally {
       setDownloading(false);
     }
@@ -58,23 +64,23 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
     const newBm = saveQuranBookmark(surahNum, ayahNum, surahName);
     setBookmark(newBm);
     setActiveAyah(ayahNum);
-    if (showToast) showToast(`Marque-page : ${surahName} (Verset ${ayahNum})`);
+    if (showToast) showToast(ar?`تم حفظ موضع القراءة عند الآية ${ayahNum}`:`Marque-page : ${surahName} (Verset ${ayahNum})`);
   };
 
   // Vider le cache Coran
   const handleClearCache = async () => {
-    if (!window.confirm('Vider le cache ? Tu devras re-télécharger le Coran.')) return;
+    if (!window.confirm(ar?'هل تريد حذف النسخة المحفوظة وإعادة تنزيل القرآن؟':'Vider le cache ? Tu devras re-télécharger le Coran.')) return;
     await clearQuranCache();
     setDownloaded(false);
     setSelectedSurahId(null);
     setSurahData(null);
-    if (showToast) showToast('Cache vidé — prêt pour un nouveau téléchargement');
+    if (showToast) showToast(ar?'تم حذف النسخة المحفوظة':'Cache vidé — prêt pour un nouveau téléchargement');
   };
 
-  // Reprendre la lecture
+  // {ar?'متابعة':'Reprendre'} la lecture
   const handleResumeBookmark = () => {
     if (!bookmark) return;
-    setSelectedSurahId(bookmark.surahNumber);
+    setSelectedSurahId(Number(bookmark.surahNumber));
     setActiveAyah(bookmark.ayahNumber);
   };
 
@@ -87,7 +93,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
       englishName: surahData.englishName,
       surahNumber: surahData.number,
       ayahNumber: ayahNumberInSurah,
-      text: 'Chargement du Tafsir Al-Muyassar certifié...',
+      text: ar?'جارٍ تحميل التفسير…':'Chargement du Tafsir Al-Muyassar certifié...',
     });
 
     const tafsirText = await getAyahTafsir(surahData.number, ayahNumberInSurah);
@@ -96,14 +102,14 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
       englishName: surahData.englishName,
       surahNumber: surahData.number,
       ayahNumber: ayahNumberInSurah,
-      text: tafsirText || 'Explication indisponible pour ce verset.',
+      text: tafsirText || (ar?'التفسير غير متاح لهذه الآية':'Explication indisponible pour ce verset.'),
     });
     setLoadingTafsir(false);
   };
 
   // Filtrer les sourates
   const filteredSurahs = QURAN_SURAHS.filter((s) => {
-    const q = searchQuery.toLowerCase().trim();
+    const q = searchQuery.toLowerCase().trim().replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/\p{M}/gu,'');
     if (!q) return true;
     return (
       s.name.includes(q) ||
@@ -139,9 +145,9 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
               <BookOpen size={24} />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: '700' }}>القرآن الكريم (Saint Coran)</h2>
+              <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: '700' }}>{ar?'القرآن الكريم':'القرآن الكريم (Saint Coran)'}</h2>
               <span style={{ fontSize: '0.825rem', opacity: 0.8 }}>
-                Texte Uthmani • Traduction Hamidullah (FR) / Saheeh (EN) • Tafsir Al-Muyassar
+                {ar?'الرسم العثماني • التفسير الميسر':'Texte Uthmani • Traduction Hamidullah (FR) / Saheeh (EN) • Tafsir Al-Muyassar'}
               </span>
             </div>
           </div>
@@ -160,11 +166,11 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                 fontSize: '0.82rem',
                 fontWeight: '600'
               }}>
-                <CheckCircle size={15} /> Hors-ligne actif
+                <CheckCircle size={15} /> {ar?'متاح دون اتصال':'Hors-ligne actif'}
               </div>
               <button
                 onClick={handleClearCache}
-                title="Vider le cache et re-télécharger"
+                title={ar?'حذف النسخة وإعادة التنزيل':'Vider le cache et re-télécharger'}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -182,7 +188,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                 onMouseEnter={e => { e.target.style.color = 'var(--text-primary)'; e.target.style.borderColor = 'var(--text-primary)'; }}
                 onMouseLeave={e => { e.target.style.color = 'var(--text-muted)'; e.target.style.borderColor = 'var(--border-color)'; }}
               >
-                🗑 Vider le cache
+                {ar?'حذف النسخة المحفوظة':'🗑 Vider le cache'}
               </button>
             </div>
           ) : (
@@ -204,7 +210,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
               }}
             >
               <Download size={16} />
-              {downloading ? `Téléchargement... ${downloadProgress}%` : 'Télécharger tout (Coran, Traduction & Tafsir)'}
+              {ar?(downloading?'جارٍ التنزيل… '+downloadProgress+'%':'تنزيل القرآن والترجمات والتفسير'):downloading ? `Téléchargement... ${downloadProgress}%` : 'Télécharger tout (Coran, Traduction & Tafsir)'}
             </button>
           )}
         </div>
@@ -215,7 +221,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
           </div>
         )}
 
-        {/* Marque-page Reprendre la lecture */}
+        {/* Marque-page {ar?'متابعة':'Reprendre'} la lecture */}
         {bookmark && (
           <div style={{
             display: 'flex',
@@ -229,7 +235,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#f59e0b' }}>
               <Bookmark size={16} />
-              <span>Dernière lecture : <strong>{bookmark.surahName}</strong> (Verset {bookmark.ayahNumber})</span>
+              <span>{ar?'آخر قراءة':'Dernière lecture'} <strong>{ar?QURAN_SURAHS[bookmark.surahNumber-1]?.name:bookmark.surahName}</strong> ({ar?'الآية':'Verset'} {bookmark.ayahNumber})</span>
             </div>
             <button
               onClick={handleResumeBookmark}
@@ -244,7 +250,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                 cursor: 'pointer'
               }}
             >
-              Reprendre
+              {ar?'متابعة':'Reprendre'}
             </button>
           </div>
         )}
@@ -258,7 +264,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
             <Search size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }} />
             <input
               type="text"
-              placeholder="Rechercher une sourate (ex: Al-Fatiha, Yasin, البقرة, 36)..."
+              placeholder={ar?'ابحث باسم السورة أو رقمها…':'Rechercher une sourate (ex: Al-Fatiha, Yasin, البقرة, 36)...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -315,16 +321,16 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                   </div>
 
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '600' }}>{surah.englishName}</h3>
+                    <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '600' }}>{ar?surah.name:surah.englishName}</h3>
                     <div style={{ fontSize: '0.775rem', opacity: 0.75 }}>
-                      {surah.englishNameTranslation} • {surah.numberOfAyahs} versets
+                      {ar?'عدد الآيات '+surah.numberOfAyahs:<>{surah.englishNameTranslation} • {surah.numberOfAyahs} versets</>}
                     </div>
                   </div>
                 </div>
 
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontFamily: 'Traditional Arabic, Amiri, serif', fontSize: '1.4rem', color: '#f59e0b', fontWeight: 'bold' }}>
-                    {surah.name}
+                    {!ar && surah.name}
                   </div>
                   <span style={{ fontSize: '0.7rem', opacity: 0.5, textTransform: 'uppercase' }}>
                     {surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية'}
@@ -366,7 +372,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                 fontWeight: '600'
               }}
             >
-              <ChevronLeft size={18} /> Sourates
+              <ChevronLeft size={18} /> {ar?'السور':'Sourates'}
             </button>
 
             {/* Sélecteur de Traduction */}
@@ -385,9 +391,9 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                   cursor: 'pointer'
                 }}
               >
-                <option value="fr" style={{ background: '#1e293b' }}>🇫🇷 Traduction Français (Hamidullah)</option>
-                <option value="en" style={{ background: '#1e293b' }}>🇬🇧 English Translation (Saheeh)</option>
-                <option value="none" style={{ background: '#1e293b' }}>🇸🇦 Arabe uniquement</option>
+                <option value="fr" style={{ background: '#1e293b' }}>{ar?'ترجمة فرنسية':'🇫🇷 Traduction Français (Hamidullah)'}</option>
+                <option value="en" style={{ background: '#1e293b' }}>{ar?'ترجمة إنجليزية':'🇬🇧 English Translation (Saheeh)'}</option>
+                <option value="none" style={{ background: '#1e293b' }}>{ar?'العربية فقط':'🇸🇦 Arabe uniquement'}</option>
               </select>
             </div>
 
@@ -431,7 +437,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
           {loadingSurah ? (
             <div style={{ textAlign: 'center', padding: '3rem 0', opacity: 0.7 }}>
               <Sparkles className="spin" size={32} style={{ color: '#f59e0b' }} />
-              <p>Chargement de la sourate et des traductions certifiées...</p>
+              <p>{ar?'جارٍ تحميل السورة…':'Chargement de la sourate et des traductions certifiées...'}</p>
             </div>
           ) : surahData ? (
             <div style={{
@@ -443,15 +449,15 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
               {/* En-tete Sourate */}
               <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                 <h1 style={{ fontFamily: 'Traditional Arabic, Amiri, serif', fontSize: '2.5rem', color: 'var(--text-primary)', margin: '0 0 0.3rem 0' }}>
-                  سُورَةُ {surahData.name}
+                  {surahData.name}
                 </h1>
                 <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  {surahData.englishName} ({surahData.englishNameTranslation}) • {surahData.numberOfAyahs} versets
+                  {ar?'عدد الآيات '+surahData.ayahs.length:<>{surahData.englishName} ({surahData.englishNameTranslation}) • {surahData.ayahs.length} {lang === 'en' ? 'verses' : 'versets'}</>}
                 </div>
               </div>
 
               {/* ── Basmalah ── en-tête décoratif, hors numérotation des versets ── */}
-              {selectedSurahId !== 9 && selectedSurahId !== 1 && (
+              {surahData.number !== 9 && surahData.number !== 1 && (
                 <div style={{
                   display: 'flex',
                   flexDirection: 'column',
@@ -504,7 +510,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                     textTransform: 'uppercase',
                     fontWeight: 600,
                   }}>
-                    Basmalah · non numérotée
+                    {ar?'بسملة غير مرقّمة':'Basmalah · non numérotée'}
                   </div>
                 </div>
               )}
@@ -533,7 +539,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                     </span>
                     {/* Numéro de verset en cercle cliquable — Bookmark + Tafsir */}
                     <span
-                      title={`Verset ${ayah.numberInSurah} — Cliquer pour actions`}
+                      title={ar?`الآية ${ayah.numberInSurah}`:`Verset ${ayah.numberInSurah} — Cliquer pour actions`}
                       onClick={() => setActiveAyah(prev => prev === ayah.numberInSurah ? null : ayah.numberInSurah)}
                       style={{
                         display: 'inline-flex',
@@ -586,7 +592,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                             fontFamily: "'Outfit', sans-serif",
                           }}
                         >
-                          <Bookmark size={10} /> Marquer
+                          <Bookmark size={10} /> {ar?'حفظ':'Marquer'}
                         </button>
                         <button
                           onClick={(e) => { e.stopPropagation(); handleOpenTafsir(ayah.numberInSurah); }}
@@ -605,7 +611,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
                             fontFamily: "'Outfit', sans-serif",
                           }}
                         >
-                          <Info size={10} /> Tafsir
+                          <Info size={10} /> {ar?'التفسير':'Tafsir'}
                         </button>
                       </span>
                     )}
@@ -647,7 +653,7 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
               )}
             </div>
           ) : (
-            <p style={{ textAlign: 'center', opacity: 0.7 }}>Impossible de charger cette sourate.</p>
+            <p style={{ textAlign: 'center', opacity: 0.7 }}>{ar?'تعذر تحميل السورة.':'Impossible de charger cette sourate.'}</p>
           )}
         </div>
       )}
@@ -705,11 +711,11 @@ export default function QuranReader({ showToast, lang = 'fr' }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
               <Info size={18} />
               <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: '700' }}>
-                Tafsir Al-Muyassar (التفسير الميسر)
+                {ar?'التفسير الميسر':'Tafsir Al-Muyassar (التفسير الميسر)'}
               </h3>
             </div>
             <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
-              Sourate {tafsirModalData.englishName} ({tafsirModalData.surahName}) • Verset {tafsirModalData.ayahNumber}
+              {ar?tafsirModalData.surahName+' • الآية':<>Sourate {tafsirModalData.englishName} ({tafsirModalData.surahName}) • Verset</>} {tafsirModalData.ayahNumber}
             </div>
 
             {loadingTafsir ? (

@@ -10,8 +10,8 @@ export default function FavoritesTab({ favoriteDuaas, favorites, onToggleFavorit
 
   const handleExportPdf = () => {
     if (favoriteDuaas.length === 0) return;
-    const success = generatePrintableBooklet(favoriteDuaas, 'Mes Favoris • DUAA Islamic App', lang);
-    if (success && showToast) showToast(lang === 'en' ? 'Generating PDF Booklet...' : 'Génération du livret PDF...');
+    const success = generatePrintableBooklet(favoriteDuaas, lang==='ar'?'المفضلة':'Mes Favoris • DUAA Islamic App', lang);
+    if (success && showToast) showToast(lang==='ar'?'جارٍ إعداد الملف':lang === 'en' ? 'Generating PDF Booklet...' : 'Génération du livret PDF...');
   };
 
   return (

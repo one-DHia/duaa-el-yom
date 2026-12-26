@@ -10,11 +10,11 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
   if (!duaa) return null;
 
   const translationText = (lang === 'en' && duaa.english) ? duaa.english : duaa.french;
-  const categoryText = (lang === 'en' && duaa.categoryEn) ? duaa.categoryEn : duaa.category;
-  const benefitText = (lang === 'en' && duaa.benefitEn) ? duaa.benefitEn : duaa.benefit;
+  const categoryText = lang === 'ar' ? duaa.categoryAr : (lang === 'en' && duaa.categoryEn) ? duaa.categoryEn : duaa.category;
+  const benefitText = lang === 'ar' ? null : (lang === 'en' && duaa.benefitEn) ? duaa.benefitEn : duaa.benefit;
 
   const handleCopy = () => {
-    const textToCopy = `${duaa.arabic}\n\n${duaa.transliteration}\n\n"${translationText}"\n\n- ${t.appTitle} (8:00 AM)`;
+    const textToCopy = lang==='ar'?duaa.arabic:`${duaa.arabic}\n\n${duaa.transliteration}\n\n"${translationText}"\n\n- ${t.appTitle} (8:00 AM)`;
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
     if (showToast) showToast(t.copiedToast);
@@ -30,7 +30,7 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
           <button 
             className="icon-btn" 
             onClick={() => onToggleFavorite(duaa.id)}
-            title={isFavorite ? "Remove favorite" : "Add favorite"}
+            title={lang==='ar' ? (isFavorite?'حذف من المفضلة':'إضافة إلى المفضلة') : isFavorite ? "Remove favorite" : "Add favorite"}
             style={{ background: isFavorite ? 'var(--text-primary)' : undefined, color: isFavorite ? 'var(--bg-primary)' : undefined }}
           >
             <Heart size={18} fill={isFavorite ? 'var(--bg-primary)' : 'none'} />
@@ -39,7 +39,7 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
           <button 
             className="icon-btn" 
             onClick={handleCopy}
-            title="Copy"
+            title={t.copyText}
           >
             {copied ? <Check size={18} /> : <Copy size={18} />}
           </button>
@@ -47,7 +47,7 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
           <button 
             className="icon-btn" 
             onClick={() => onShare(duaa)}
-            title="Share"
+            title={t.shareBtn}
           >
             <Share2 size={18} />
           </button>
@@ -58,6 +58,7 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
         {duaa.arabic}
       </div>
 
+      {lang !== 'ar' && <>
       <div className="transliteration">
         {duaa.transliteration}
       </div>
@@ -65,6 +66,7 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
       <div className="french-translation">
         "{translationText}"
       </div>
+      </>}
 
       {benefitText && (
         <div className="benefit-box">
@@ -77,7 +79,7 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
 
       <AudioPlayer textArabic={duaa.arabic} lang={lang} />
 
-      {duaa.tags && duaa.tags.length > 0 && (
+      {lang!=='ar' && duaa.tags && duaa.tags.length > 0 && (
         <div className="tags-list">
           {duaa.tags.map((tag, idx) => (
             <span key={idx} className="tag-item">#{tag}</span>

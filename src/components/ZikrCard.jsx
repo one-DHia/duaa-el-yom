@@ -12,8 +12,8 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
   const isCompleted = currentCount >= targetCount;
 
   const translationText = (lang === 'en' && zikr.english) ? zikr.english : zikr.french;
-  const categoryText = (lang === 'en' && zikr.categoryEn) ? zikr.categoryEn : zikr.category;
-  const benefitText = (lang === 'en' && zikr.benefitEn) ? zikr.benefitEn : zikr.benefit;
+  const categoryText = lang === 'ar' ? zikr.categoryAr : (lang === 'en' && zikr.categoryEn) ? zikr.categoryEn : zikr.category;
+  const benefitText = lang === 'ar' ? null : (lang === 'en' && zikr.benefitEn) ? zikr.benefitEn : zikr.benefit;
 
   const handleIncrement = () => {
     if (currentCount < targetCount) {
@@ -31,7 +31,7 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
   };
 
   const handleCopy = () => {
-    const textToCopy = `${zikr.arabic}\n\n${zikr.transliteration}\n\n"${translationText}"\n\n- ${t.appTitle}`;
+    const textToCopy = lang==='ar'?zikr.arabic:`${zikr.arabic}\n\n${zikr.transliteration}\n\n"${translationText}"\n\n- ${t.appTitle}`;
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
     if (showToast) showToast(t.copiedToast);
@@ -63,17 +63,17 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
           <button 
             className="icon-btn" 
             onClick={() => onToggleFavorite(zikr.id)}
-            title={isFavorite ? "Remove favorite" : "Add favorite"}
+            title={lang==='ar' ? (isFavorite?'حذف من المفضلة':'إضافة إلى المفضلة') : isFavorite ? "Remove favorite" : "Add favorite"}
             style={{ background: isFavorite ? 'var(--text-primary)' : undefined, color: isFavorite ? 'var(--bg-primary)' : undefined }}
           >
             <Heart size={18} fill={isFavorite ? 'var(--bg-primary)' : 'none'} />
           </button>
 
-          <button className="icon-btn" onClick={handleCopy} title="Copy">
+          <button className="icon-btn" onClick={handleCopy} title={t.copyText}>
             {copied ? <Check size={18} /> : <Copy size={18} />}
           </button>
 
-          <button className="icon-btn" onClick={() => onShare(zikr)} title="Share">
+          <button className="icon-btn" onClick={() => onShare(zikr)} title={t.shareBtn}>
             <Share2 size={18} />
           </button>
         </div>
@@ -83,6 +83,7 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
         {zikr.arabic}
       </div>
 
+      {lang !== 'ar' && <>
       <div className="transliteration">
         {zikr.transliteration}
       </div>
@@ -90,6 +91,7 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
       <div className="french-translation">
         "{translationText}"
       </div>
+      </>}
 
       {benefitText && (
         <div className="benefit-box">
@@ -143,7 +145,7 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
           <button 
             className="icon-btn" 
             onClick={handleReset}
-            title="Reset counter"
+            title={lang==='ar'?'تصفير العداد':'Reset counter'}
             style={{ width: 34, height: 34 }}
           >
             <RotateCcw size={16} />

@@ -3,41 +3,16 @@
 const DB_NAME = 'DuaaElYomQuranDB';
 const DB_VERSION = 2; // Incrémenté pour purger l'ancien cache avec Basmalah mal incluse
 
-// ── Supprime les voyelles / diacritiques arabes pour comparaison ──
-const DIACRITIC_RE = /[\u064B-\u065F\u0610-\u061A\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\uFE70-\uFE7F\u0640]/g;
-const stripDiacritics = (s) => s.replace(DIACRITIC_RE, '').replace(/\s+/g, ' ').trim();
+// Reconnaître uniquement la formule complète, sans réécrire les lettres du verset.
+const marks = String.raw`[\p{M}\p{Cf}ـ]*`;
+const basmala = ['بسم','الله','الرحمن','الرحيم'].map(word =>
+  [...word].map(letter => (letter === 'ا' ? '[اٱ]' : letter) + marks).join('')
+).join(String.raw`\s+`);
+const opening = new RegExp(String.raw`^[\s\p{Cf}]*(?:﷽|${basmala})[\s\p{Cf}]+(?=\S)`, 'u');
 
-/**
- * Supprime la Basmalah du début du texte du premier verset pour toutes les sourates
- * sauf Al-Fatiha (1) où elle EST le verset 1, et At-Tawbah (9) qui n'en a pas.
- * L'algorithme est basé sur la recherche de "الرحيم" (fin de la Basmalah) sans diacritiques.
- */
-function removeBismillahPrefix(text, surahNum) {
-  if (Number(surahNum) === 1 || Number(surahNum) === 9) return text;
-
-  const clean = stripDiacritics(text);
-
-  // Vérifier que ça commence bien par la Basmalah (بسم الله...)
-  if (!clean.startsWith('بسم') && !clean.startsWith('ب سم')) return text;
-
-  // Trouver la fin de la Basmalah = "الرحيم"
-  const RAHIM = 'الرحيم';
-  const rahimIdx = clean.indexOf(RAHIM);
-  if (rahimIdx === -1) return text;
-
-  // Nombre de caractères non-diacritiques à sauter dans le texte original
-  const skipCount = rahimIdx + RAHIM.length;
-
-  // Trouver la position correspondante dans le texte original avec diacritiques
-  let origPos = 0;
-  let cleanCount = 0;
-  while (origPos < text.length && cleanCount < skipCount) {
-    if (!DIACRITIC_RE.test(text[origPos])) cleanCount++;
-    origPos++;
-  }
-
-  const result = text.slice(origPos).trim();
-  return result.length > 0 ? result : text;
+export function removeBismillahPrefix(text, surahNum) {
+  if ([1, 9].includes(Number(surahNum))) return text;
+  return text.replace(opening, '');
 }
 const STORE_NAME = 'quranStore';
 
@@ -204,7 +179,7 @@ export async function getSurahData(surahNumber, transLang = 'fr') {
 
     // Combiner l'arabe et la traduction
     const ayahsCombined = surahUthmani.ayahs.map((ayah, idx) => {
-      const isFirstAyah = idx === 0 && Number(surahNumber) !== 1;
+      const isFirstAyah = idx === 0 && ![1, 9].includes(Number(surahNumber));
 
       // Nettoyer la Basmalah du verset 1 (elle est affichée séparément en en-tête)
       const cleanArabicText = isFirstAyah

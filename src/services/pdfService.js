@@ -8,7 +8,7 @@ export function generatePrintableBooklet(duaas = [], title = 'Recueil d\'Invocat
 
   const html = `
     <!DOCTYPE html>
-    <html lang="${lang}">
+    <html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">
     <head>
       <meta charset="UTF-8">
       <title>${title}</title>
@@ -111,21 +111,21 @@ export function generatePrintableBooklet(duaas = [], title = 'Recueil d\'Invocat
     <body>
       <div class="header">
         <h1>${title}</h1>
-        <p>DUAA Islamic App • Invocations Quotidiennes & Remèdes du Cœur</p>
+        <p>${lang==='ar'?'دعاء اليوم':'DUAA Islamic App • Invocations Quotidiennes & Remèdes du Cœur'}</p>
       </div>
 
       ${duaas.map((d, idx) => `
         <div class="duaa-item">
-          <div class="duaa-category">${d.category || d.categoryEn || 'Invocation'}</div>
+          <div class="duaa-category">${lang==='ar'?d.categoryAr:d.category || d.categoryEn || 'Invocation'}</div>
           <div class="arabic-text">${d.arabic}</div>
-          <div class="transliteration">${d.transliteration}</div>
+          ${lang==='ar'?'':`<div class="transliteration">${d.transliteration}</div>
           <div class="translation">"${lang === 'en' && d.english ? d.english : d.french}"</div>
-          ${(d.benefit || d.benefitEn) ? `<div class="benefit">💡 <strong>${lang === 'en' ? 'Benefit' : 'Bienfait'} :</strong> ${lang === 'en' && d.benefitEn ? d.benefitEn : d.benefit}</div>` : ''}
+          ${(d.benefit || d.benefitEn) ? `<div class="benefit">💡 <strong>${lang === 'en' ? 'Benefit' : 'Bienfait'} :</strong> ${lang === 'en' && d.benefitEn ? d.benefitEn : d.benefit}</div>` : ''}`}
         </div>
       `).join('')}
 
       <div class="footer">
-        Document généré par DUAA Islamic App • duaa-app.vercel.app
+        ${lang==='ar'?'دعاء اليوم':'Document généré par DUAA Islamic App'} • duaa-app.vercel.app
       </div>
 
       <script>

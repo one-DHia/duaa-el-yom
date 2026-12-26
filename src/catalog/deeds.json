@@ -1,0 +1,232 @@
+[
+  {
+    "id": "fri-1",
+    "titleFr": "Lire Sourate Al-Kahf aujourd'hui",
+    "titleEn": "Read Surah Al-Kahf today",
+    "reminderFr": "« Une lumière l'illuminera entre les deux vendredis. » — Al-Hakim",
+    "reminderEn": "\"A light will shine for him between the two Fridays.\" — Al-Hakim",
+    "fridaySpecial": true,
+    "titleAr": "قراءة سورة الكهف اليوم",
+    "reminderAr": "«أضاء له من النور ما بين الجمعتين» — الحاكم"
+  },
+  {
+    "id": "fri-2",
+    "titleFr": "Multiplier la Salat sur le Prophète ﷺ",
+    "titleEn": "Send abundant blessings upon the Prophet ﷺ",
+    "reminderFr": "« Multipliez les prières sur moi le vendredi. » — Abu Dawud",
+    "reminderEn": "\"Send abundant blessings upon me on Friday.\" — Abu Dawud",
+    "fridaySpecial": true,
+    "titleAr": "الإكثار من الصلاة على النبي ﷺ",
+    "reminderAr": "«أكثروا عليّ من الصلاة يوم الجمعة» — أبو داود"
+  },
+  {
+    "id": "fri-3",
+    "titleFr": "Invoquer Allah durant la dernière heure avant le Maghrib",
+    "titleEn": "Make Dua in the final hour before Maghrib",
+    "reminderFr": "Une heure d'exaucement le vendredi — Sahih Al-Bukhari",
+    "reminderEn": "An hour of answered supplication on Friday — Sahih Al-Bukhari",
+    "fridaySpecial": true,
+    "titleAr": "الدعاء في آخر ساعة من يوم الجمعة",
+    "reminderAr": "ساعة استجابة يوم الجمعة — صحيح البخاري"
+  },
+  {
+    "id": "deed-01",
+    "titleFr": "Appeler tes parents ou un proche pour prendre de leurs nouvelles",
+    "titleEn": "Call your parents or a relative to check on them",
+    "reminderFr": "Entretenir les liens de parenté augmente la bénédiction — Bukhari",
+    "reminderEn": "Maintaining family ties increases blessings — Bukhari",
+    "fridaySpecial": false,
+    "titleAr": "الاتصال بالوالدين أو صلة الرحم اليوم",
+    "reminderAr": "صلة الرحم بركة في الرزق والعمر — صحيح البخاري"
+  },
+  {
+    "id": "deed-02",
+    "titleFr": "Offrir un sourire sincère aux personnes que tu croises",
+    "titleEn": "Offer a genuine smile to the people you meet",
+    "reminderFr": "« Ton sourire face à ton frère est une aumône. » — At-Tirmidhi",
+    "reminderEn": "\"Your smile for your brother is charity.\" — At-Tirmidhi",
+    "fridaySpecial": false,
+    "titleAr": "الابتسام في وجوه من تقابلهم اليوم",
+    "reminderAr": "«تبسمك في وجه أخيك لك صدقة» — الترمذي"
+  },
+  {
+    "id": "deed-03",
+    "titleFr": "Faire une invocation secrète pour quelqu'un qui traverse une épreuve",
+    "titleEn": "Make a secret Dua for someone going through hardship",
+    "reminderFr": "L'ange dit : « Amin, et à toi la même chose. » — Sahih Muslim",
+    "reminderEn": "The angel says: \"Ameen, and for you the same.\" — Sahih Muslim",
+    "fridaySpecial": false,
+    "titleAr": "الدعاء بظهر الغيب لشخص يمر بضيق",
+    "reminderAr": "يقول الملك: «آمين ولك بمثل» — صحيح مسلم"
+  },
+  {
+    "id": "deed-04",
+    "titleFr": "Dire « SubhanAllahi wa bihamdihi » 100 fois aujourd'hui",
+    "titleEn": "Say \"SubhanAllahi wa bihamdihi\" 100 times today",
+    "reminderFr": "Efface les péchés même s'ils sont comme l'écume de la mer — Muslim",
+    "reminderEn": "Forgives sins even if like sea foam — Sahih Muslim",
+    "fridaySpecial": false,
+    "titleAr": "قول «سبحان الله وبحمده» 100 مرة اليوم",
+    "reminderAr": "حُطّت خطاياه وإن كانت مثل زبد البحر — صحيح مسلم"
+  },
+  {
+    "id": "deed-05",
+    "titleFr": "Faire une aumône discrète (même modeste)",
+    "titleEn": "Give a quiet charity, however small",
+    "reminderFr": "« L'aumône ne diminue jamais la richesse. » — Sahih Muslim",
+    "reminderEn": "\"Charity never decreases wealth.\" — Sahih Muslim",
+    "fridaySpecial": false,
+    "titleAr": "التصدق بصدقة خفية ولو يسيرة",
+    "reminderAr": "«ما نقصت صدقة من مال» — صحيح مسلم"
+  },
+  {
+    "id": "deed-06",
+    "titleFr": "Lire Sourate Al-Mulk (67) avant de dormir ce soir",
+    "titleEn": "Read Surah Al-Mulk (67) before sleeping tonight",
+    "reminderFr": "Elle intercède pour son lecteur — At-Tirmidhi",
+    "reminderEn": "It intercedes for its reciter — At-Tirmidhi",
+    "fridaySpecial": false,
+    "titleAr": "قراءة سورة الملك قبل النوم الليلة",
+    "reminderAr": "تُشفع لصاحبها — الترمذي"
+  },
+  {
+    "id": "deed-07",
+    "titleFr": "Dire une parole bienveillante ou encourager quelqu'un",
+    "titleEn": "Say a kind word or encourage someone today",
+    "reminderFr": "« La bonne parole est une aumône. » — Sahih Al-Bukhari",
+    "reminderEn": "\"A good word is charity.\" — Sahih Al-Bukhari",
+    "fridaySpecial": false,
+    "titleAr": "إدخال السرور بكلمة طيبة على قلب مسلم",
+    "reminderAr": "«الكلمة الطيبة صدقة» — صحيح البخاري"
+  },
+  {
+    "id": "deed-08",
+    "titleFr": "Retirer un obstacle ou un déchet sur le chemin",
+    "titleEn": "Remove a harmful object or litter from a pathway",
+    "reminderFr": "Une branche de la foi et une aumône — Sahih Muslim",
+    "reminderEn": "A branch of faith and an act of charity — Sahih Muslim",
+    "fridaySpecial": false,
+    "titleAr": "إماطة الأذى عن الطريق",
+    "reminderAr": "إماطة الأذى عن الطريق صدقة — صحيح مسلم"
+  },
+  {
+    "id": "deed-09",
+    "titleFr": "Pardonner sincèrement à quelqu'un dans ton cœur avant de dormir",
+    "titleEn": "Sincerely forgive someone in your heart before sleep",
+    "reminderFr": "« Qu'ils pardonnent et excusent ! N'aimez-vous pas qu'Allah vous pardonne ? » — Coran 24:22",
+    "reminderEn": "\"Let them pardon and overlook. Would you not like Allah to forgive you?\" — Quran 24:22",
+    "fridaySpecial": false,
+    "titleAr": "العفو والصفح بقلب سليم قبل النوم",
+    "reminderAr": "﴿وَلْيَعْفُوا وَلْيَصْفَحُوا أَلَا تُحِبُّونَ أَن يَغْفِرَ اللَّهُ لَكُمْ﴾"
+  },
+  {
+    "id": "deed-10",
+    "titleFr": "Remercier Allah pour 3 bienfaits précis de ta journée",
+    "titleEn": "Thank Allah for 3 specific blessings in your day",
+    "reminderFr": "« Si vous êtes reconnaissants, très certainement J'augmenterai Mes bienfaits. » — Coran 14:7",
+    "reminderEn": "\"If you are grateful, I will surely increase you.\" — Quran 14:7",
+    "fridaySpecial": false,
+    "titleAr": "حمد الله على 3 نعم محددة في يومك",
+    "reminderAr": "﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾ — إبراهيم: 7"
+  },
+  {
+    "id": "deed-11",
+    "titleFr": "Réciter Ayat al-Kursi après chaque prière obligatoire",
+    "titleEn": "Recite Ayat al-Kursi after each obligatory prayer",
+    "reminderFr": "Rien ne sépare son lecteur du Paradis sinon la mort — An-Nasa'i",
+    "reminderEn": "Nothing prevents its reciter from Paradise except death — An-Nasa'i",
+    "fridaySpecial": false,
+    "titleAr": "قراءة آية الكرسي دبر كل صلاة مكتوبة",
+    "reminderAr": "لم يمنعه من دخول الجنة إلا الموت — النسائي"
+  },
+  {
+    "id": "deed-12",
+    "titleFr": "Éviter toute médisance et parole inutile aujourd'hui",
+    "titleEn": "Guard your tongue from backbiting and idle talk today",
+    "reminderFr": "« Que celui qui croit en Allah dise du bien ou se taise. » — Bukhari",
+    "reminderEn": "\"Whoever believes in Allah, let him speak good or remain silent.\" — Bukhari",
+    "fridaySpecial": false,
+    "titleAr": "حفظ اللسان من الغيبة والكلام غير النافع اليوم",
+    "reminderAr": "«من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت» — البخاري"
+  },
+  {
+    "id": "deed-13",
+    "titleFr": "Faire 100 Istighfar (Astaghfirullah) dans la journée",
+    "titleEn": "Say Astaghfirullah 100 times during the day",
+    "reminderFr": "Ouvre les portes du soulagement et de la subsistance — Abu Dawud",
+    "reminderEn": "Opens doors of relief and provision — Abu Dawud",
+    "fridaySpecial": false,
+    "titleAr": "الاستغفار 100 مرة خلال اليوم",
+    "reminderAr": "الاستغفار مفتاح الفرج والرزق — أبو داود"
+  },
+  {
+    "id": "deed-14",
+    "titleFr": "Aider à la maison sans qu'on te le demande",
+    "titleEn": "Help with a chore at home without being asked",
+    "reminderFr": "Le Prophète ﷺ était au service de sa famille — Sahih Al-Bukhari",
+    "reminderEn": "The Prophet ﷺ served his family at home — Sahih Al-Bukhari",
+    "fridaySpecial": false,
+    "titleAr": "المساعدة في شؤون المنزل بطيب نفس",
+    "reminderAr": "كان النبي ﷺ في مهنة أهله — صحيح البخاري"
+  },
+  {
+    "id": "deed-15",
+    "titleFr": "Partager un verset ou une Duaa bénéfique avec un proche",
+    "titleEn": "Share a beneficial verse or Dua with a loved one",
+    "reminderFr": "« Celui qui guide vers le bien a une récompense identique. » — Muslim",
+    "reminderEn": "\"Whoever guides to good receives the same reward.\" — Muslim",
+    "fridaySpecial": false,
+    "titleAr": "مشاركة آية أو دعاء نافع مع شخص عزيز",
+    "reminderAr": "«من دلّ على خير فله مثل أجر فاعله» — مسلم"
+  },
+  {
+    "id": "deed-16",
+    "titleFr": "Méditer lentement sur la traduction d'une page du Coran",
+    "titleEn": "Reflect slowly on the meaning of one page of the Quran",
+    "reminderFr": "« Un Livre béni afin qu'ils méditent sur ses versets. » — Coran 38:29",
+    "reminderEn": "\"A blessed Book so that they may reflect upon its verses.\" — Quran 38:29",
+    "fridaySpecial": false,
+    "titleAr": "تدبّر صفحة واحدة من القرآن الكريم بهدوء",
+    "reminderAr": "﴿كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ﴾"
+  },
+  {
+    "id": "deed-17",
+    "titleFr": "Donner de l'eau ou de la nourriture à un animal ou un oiseau",
+    "titleEn": "Give water or food to a bird or animal",
+    "reminderFr": "« Pour tout être vivant il y a une récompense. » — Sahih Al-Bukhari",
+    "reminderEn": "\"In every living creature there is a reward.\" — Sahih Al-Bukhari",
+    "fridaySpecial": false,
+    "titleAr": "سقي طائر أو حيوان أو إطعامه",
+    "reminderAr": "«في كل كبد رطبة أجر» — صحيح البخاري"
+  },
+  {
+    "id": "deed-18",
+    "titleFr": "Compléter les Adhkar du Matin et du Soir aujourd'hui",
+    "titleEn": "Complete both Morning and Evening Adhkar today",
+    "reminderFr": "Un bouclier de paix et de protection toute la journée.",
+    "reminderEn": "A shield of peace and protection throughout the day.",
+    "fridaySpecial": false,
+    "titleAr": "إتمام أذكار الصباح والمساء كاملة اليوم",
+    "reminderAr": "حصن وطمأنينة وحفظ طوال اليوم."
+  },
+  {
+    "id": "deed-19",
+    "titleFr": "Rester calme et patient face à une contrariété aujourd'hui",
+    "titleEn": "Stay calm and patient if something frustrates you today",
+    "reminderFr": "« Le fort est celui qui se maîtrise dans la colère. » — Bukhari",
+    "reminderEn": "\"The strong person is the one who controls himself in anger.\" — Bukhari",
+    "fridaySpecial": false,
+    "titleAr": "كظم الغيظ والتحلي بالصبر عند أي موقف صعب",
+    "reminderAr": "«ليس الشديد بالصرعة إنما الشديد الذي يملك نفسه عند الغضب» — البخاري"
+  },
+  {
+    "id": "deed-20",
+    "titleFr": "Lire les 2 derniers versets de Sourate Al-Baqarah ce soir",
+    "titleEn": "Recite the last 2 verses of Surah Al-Baqarah tonight",
+    "reminderFr": "Elles suffisent à celui qui les récite la nuit — Sahih Al-Bukhari",
+    "reminderEn": "They suffice the one who recites them at night — Sahih Al-Bukhari",
+    "fridaySpecial": false,
+    "titleAr": "قراءة آخر آيتين من سورة البقرة الليلة",
+    "reminderAr": "من قرأهما في ليلة كفتاه — صحيح البخاري"
+  }
+]

@@ -12,8 +12,8 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
 
   const handleShareApp = async () => {
     const shareData = {
-      title: isEn ? 'DUAA — Islamic App' : 'DUAA — Application Islamique',
-      text: isEn 
+      title: lang==='ar'?'دعاء اليوم':isEn ? 'DUAA — Islamic App' : 'DUAA — Application Islamique',
+      text: lang==='ar'?'اكتشف تطبيق دعاء اليوم للأدعية والأذكار وقراءة القرآن':isEn
         ? 'Discover DUAA: Daily supplications at 8:00 AM, Morning & Evening Azkar, Holy Quran & Prayer times ✨' 
         : 'Découvrez DUAA : Invocations quotidiennes à 8h00, Azkar du matin & du soir, Saint Coran et horaires de prière ✨',
       url: APP_URL
@@ -115,7 +115,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
             background: 'linear-gradient(135deg, #fbbf24, #f59e0b, #d97706)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
           }}>
-            {isEn ? 'Support DUAA El Yom' : 'Soutenir DUAA El Yom'}
+            {lang==='ar'?'دعم دعاء اليوم':isEn ? 'Support DUAA El Yom' : 'Soutenir DUAA El Yom'}
           </h2>
 
           <p style={{
@@ -123,7 +123,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
             fontSize: '0.92rem', lineHeight: 1.75,
             maxWidth: 370, margin: '0 auto',
           }}>
-            {isEn
+            {lang==='ar'?'يساعد دعمك على تطوير التطبيق وإبقائه مجانيًا ومن دون إعلانات.':isEn
               ? 'This app is built and maintained by a single developer for the Muslim community. Your support keeps it free, ad-free and growing.'
               : 'Cette application est développée et maintenue par un seul développeur pour la communauté musulmane. Votre soutien la garde gratuite, sans pub et en évolution constante.'}
           </p>
@@ -143,7 +143,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
               «مَن دَلَّ على خيرٍ فله مثلُ أجرِ فاعله»
             </p>
             <p style={{ fontSize: '0.77rem', color: 'rgba(255,255,255,0.45)', fontStyle: 'italic' }}>
-              {isEn
+              {lang==='ar'?'رواه مسلم':isEn
                 ? '"Whoever guides to good receives the same reward as the one who does it." — Muslim'
                 : '«Celui qui guide vers le bien a une récompense identique à celui qui l\'accomplit.» — Muslim'}
             </p>
@@ -171,8 +171,8 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
           >
             {sharedApp ? <Check size={16} style={{ color: '#10b981' }} /> : <Share2 size={16} style={{ color: '#f59e0b' }} />}
             {sharedApp 
-              ? (isEn ? 'Link copied!' : 'Lien copié !') 
-              : (isEn ? 'Share app with family & friends' : 'Partager l\'application avec vos proches')
+              ? (lang==='ar'?'تم نسخ الرابط':isEn ? 'Link copied!' : 'Lien copié !')
+              : (lang==='ar'?'شارك التطبيق مع أهلك وأصدقائك':isEn ? 'Share app with family & friends' : 'Partager l\'application avec vos proches')
             }
           </button>
         </div>
@@ -185,7 +185,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
             color: 'rgba(255,255,255,0.38)', textTransform: 'uppercase',
             letterSpacing: 1, marginBottom: '0.65rem',
           }}>
-            {isEn ? '✏️ Choose your amount (optional)' : '✏️ Choisissez votre montant (optionnel)'}
+            {lang==='ar'?'اختر مبلغًا اختياريًا':isEn ? '✏️ Choose your amount (optional)' : '✏️ Choisissez votre montant (optionnel)'}
           </p>
 
           <div style={{ position: 'relative' }}>
@@ -199,7 +199,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
               type="number"
               min="1"
               step="1"
-              placeholder={isEn ? 'Enter amount...' : 'Entrez un montant...'}
+              placeholder={lang==='ar'?'أدخل المبلغ':isEn ? 'Enter amount...' : 'Entrez un montant...'}
               value={amount}
               onChange={e => setAmount(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -239,7 +239,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
               marginTop: '0.6rem', fontSize: '0.82rem',
               color: 'rgba(245,158,11,0.75)', textAlign: 'center',
             }}>
-              {isEn
+              {lang==='ar'?`ستتبرع بمبلغ ${Number(amount).toFixed(2)} €`:isEn
                 ? `You're about to donate €${Number(amount).toFixed(2)} on Ko-fi 🤍`
                 : `Vous allez donner ${Number(amount).toFixed(2)}€ sur Ko-fi 🤍`}
             </p>
@@ -267,12 +267,12 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
             }}
           >
             {clicked ? (
-              <><Star size={20} /> {isEn ? 'Opening Ko-fi... ✨' : 'Ouverture de Ko-fi... ✨'}</>
+              <><Star size={20} /> {lang==='ar'?'جارٍ فتح Ko-fi':isEn ? 'Opening Ko-fi... ✨' : 'Ouverture de Ko-fi... ✨'}</>
             ) : (
               <><Coffee size={20} />
                 {amount && Number(amount) > 0
-                  ? (isEn ? `Donate €${Number(amount).toFixed(2)} on Ko-fi` : `Donner ${Number(amount).toFixed(2)}€ sur Ko-fi`)
-                  : (isEn ? 'Support on Ko-fi' : 'Soutenir sur Ko-fi')
+                  ? (lang==='ar'?`تبرع عبر Ko-fi ${Number(amount).toFixed(2)} €`:isEn ? `Donate €${Number(amount).toFixed(2)} on Ko-fi` : `Donner ${Number(amount).toFixed(2)}€ sur Ko-fi`)
+                  : (lang==='ar'?'الدعم عبر Ko-fi':isEn ? 'Support on Ko-fi' : 'Soutenir sur Ko-fi')
                 }
                 <ChevronRight size={18} />
               </>
@@ -283,7 +283,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
             textAlign: 'center', marginTop: '0.85rem',
             fontSize: '0.77rem', color: 'rgba(255,255,255,0.3)',
           }}>
-            {isEn
+            {lang==='ar'?'شكرًا على دعمك 🤍':isEn
               ? 'Every contribution, big or small, is deeply appreciated 🤍'
               : 'Chaque contribution, grande ou petite, est profondément appréciée 🤍'}
           </p>
