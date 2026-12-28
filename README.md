@@ -13,7 +13,7 @@ Live preview: [duaa-app.vercel.app](https://duaa-app.vercel.app/)
 - **Digital Tasbih** — Interactive virtual *Tasbih* counter modal.
 - **Prayer Times & Hijri Calendar** — Prayer times lookup and current Hijri date display.
 - **Share & Export** — Share invocations visually and export to PDF.
-- **Multilingual & Themes** — Supports French (`fr`) and English (`en`) UI, plus Light, Sepia, and Dark themes.
+- **Multilingual & Themes** — Supports French (`fr`), English (`en`), and Arabic (`ar`) with full RTL layout, plus Light, Sepia, and Dark themes.
 - **PWA Support** — Installable on mobile and desktop with a web manifest and service worker.
 
 ## Tech Stack
@@ -34,12 +34,15 @@ Live preview: [duaa-app.vercel.app](https://duaa-app.vercel.app/)
 │   ├── duaasData.js        # Invocations dataset
 │   └── azkarData.js        # Morning/evening Azkar dataset
 ├── src/
+│   ├── catalog/            # Local JSON catalogs synced with Flutter
 │   ├── components/         # React UI components & tab views
 │   ├── data/               # Quran metadata
-│   ├── i18n/               # French & English translations
+│   ├── i18n/               # French, English & Arabic (RTL) translations
 │   ├── services/           # Duaa, Quran, Hijri, Prayer Times, Streak & PDF services
 │   ├── App.jsx             # Root application component
 │   └── main.jsx            # Vite entry point
+├── test/                   # Node test suite (i18n RTL, catalogs, Quran)
+├── .github/workflows/      # GitHub Actions CI (test & build)
 ├── index.html
 ├── package.json
 └── vite.config.js
@@ -49,13 +52,21 @@ Live preview: [duaa-app.vercel.app](https://duaa-app.vercel.app/)
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 22.12+ and npm
 
 ### Installation
 
 ```bash
-npm install
+npm ci
 ```
+
+### Tests
+
+```bash
+npm test
+```
+
+Runs the Node.js test suite (`test/*.test.js`), covering Arabic RTL translations, catalog integrity, the 8:00 AM daily cycle reset, and Quran text formatting. When placed inside the parent Flutter workspace, it also verifies that the three JSON catalogs match `../assets/data/`.
 
 ### Development
 
