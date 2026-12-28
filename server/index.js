@@ -53,7 +53,9 @@ setupRoutes(app);
 const distPath = path.join(__dirname, '../dist');
 app.use(express.static(distPath, {
   maxAge: '1d',
-  etag: true
+  etag: true,
+  extensions: ['html'],
+  redirect: false
 }));
 
 // ── Root API Info ─────────────────────────────────────────────────────────────

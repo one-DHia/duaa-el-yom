@@ -25,7 +25,7 @@ body .app-container{max-width:760px;margin:0 auto;border:0;box-shadow:none;overf
 .bismillah{font:clamp(28px,6.6vw,43px)/1.6 Amiri,serif;margin:20px 0 0}
 .ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:#dab46d;font-size:12px}
 .ornament:before,.ornament:after{content:'';height:1px;width:46px;background:#cda25a66}
-.hero p{font-size:13px;color:#dbcbb8;margin:8px 0 20px}
+.hero p,.hero .hero-tagline{font-size:13px;font-weight:500;color:#dbcbb8;margin:8px 0 20px}
 .actions button{flex:1;background:transparent;border-color:#b7945966;color:#ffefcf}
 .actions button:first-child{background:#fff5e3;color:#2c1b0c}
 .shortcuts button,.periods button{flex:1;flex-direction:column;min-width:0}
@@ -120,3 +120,30 @@ html[dir=rtl] .search-input{text-align:right}
  .language-code{display:inline}
  #language-options{inset-inline-end:-30px}
 }
+
+/* ── SEO / GEO About, Sources & FAQ Footer Section ───────────────────────── */
+.seo-info{margin-top:8px;display:grid;gap:14px;border-top:1px solid var(--border-color);padding-top:20px;color:var(--text-primary)}
+.seo-info-title{font:700 17px var(--font-heading);margin:0;color:var(--text-primary)}
+.seo-info-grid{display:grid;gap:12px}
+.seo-card,.seo-faq{border:1px solid var(--border-color);border-radius:20px;padding:18px;background:var(--bg-card)}
+.seo-card h3,.seo-faq h3{display:flex;align-items:center;gap:8px;font:700 15px var(--font-heading);color:var(--accent);margin:0 0 10px}
+.seo-card p{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:var(--text-secondary)}
+.seo-list{margin:0 0 10px;padding-inline-start:18px;display:grid;gap:6px;font-size:13px;line-height:1.65;color:var(--text-secondary)}
+.seo-meta-note{margin:8px 0 0;font-size:12.5px;color:var(--text-muted)}
+.seo-ext-link{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.seo-quick-links{margin-top:12px;padding-top:10px;border-top:1px solid var(--border-color)}
+.seo-quick-links h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+.seo-quick-links nav{display:flex;flex-wrap:wrap;gap:6px}
+.seo-quick-links a{font-size:12px;font-weight:600;color:var(--text-primary);background:var(--accent-soft);border:1px solid var(--border-color);border-radius:999px;padding:5px 11px;text-decoration:none}
+.seo-quick-links a:hover{border-color:var(--accent);color:var(--accent)}
+.seo-faq-list{display:grid;gap:8px}
+.seo-faq details{border:1px solid var(--border-color);border-radius:14px;padding:12px 14px;background:var(--bg-primary)}
+.seo-faq summary{cursor:pointer;font-weight:600;font-size:13.5px;line-height:1.5;color:var(--text-primary)}
+.seo-faq details p{margin:8px 0 0;font-size:13px;line-height:1.7;color:var(--text-secondary)}
+@media(min-width:760px){
+ .seo-info-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1000px){
+ .app-content:has(.welcome) .seo-info{grid-column:1 / -1;grid-row:4}
+}
+html[dir=rtl] .seo-card p,html[dir=rtl] .seo-list,html[dir=rtl] .seo-faq details p{font-size:15px;line-height:1.9}

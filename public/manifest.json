@@ -1,6 +1,10 @@
 {
+  "id": "/",
   "short_name": "Duaa El Yom",
-  "name": "Duaa El Yom",
+  "name": "Duaa El Yom — Invocations, Azkar & Coran",
+  "lang": "fr",
+  "dir": "auto",
+  "categories": ["lifestyle", "books", "education"],
   "icons": [
     {
       "src": "/duaa-touch.png",
@@ -23,5 +27,5 @@
   "theme_color": "#301f13",
   "display": "standalone",
   "orientation": "portrait",
-  "description": "DUAA Islamic App - Invocations quotidiennes à 8h00, Azkar du matin et du soir, chapelet numérique et horaires des prières."
+  "description": "Application islamique gratuite et sans publicité : invocations quotidiennes à 8h00, 370 Azkar matin et soir, Coran Hafs & Warsh, 99 Noms d'Allah, 25 Prophètes, Tasbih et calendrier Hijri (FR/EN/AR)."
 }

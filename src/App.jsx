@@ -5,6 +5,7 @@ import DuaaExplorer from './components/DuaaExplorer';
 import NotificationSettings from './components/NotificationSettings';
 import ShareModal from './components/ShareModal';
 import TasbihModal from './components/TasbihModal';
+import AboutSourcesFaq from './components/AboutSourcesFaq';
 import {Welcome, LibraryPage, Navigation, Periods} from './components/Companion';
 import DailyTab from './components/tabs/DailyTab';
 import SabahTab from './components/tabs/SabahTab';
@@ -17,6 +18,7 @@ import { TRANSLATIONS } from './i18n/translations';
 import { getDaily8AMDuaaInfo, getStaticCatalog } from './services/duaaService';
 import { getHijriDate } from './services/hijriService';
 import { getStreakData, recordRecitation } from './services/streakService';
+import { parsePathname, buildPath, syncDocumentSeo } from './services/seoRouter';
 
 export default function App() {
   // ── Instant Data State (0ms wait time) ───────────────────────────────────────
@@ -33,16 +35,20 @@ export default function App() {
   const [hijriData, setHijriData] = useState(() => getHijriDate());
   const [streakData, setStreakData] = useState(() => getStreakData());
 
-  // ── UI Modals State ──────────────────────────────────────────────────────────
-  const [activeTab, setActiveTab] = useState('daily');
+  // ── UI Modals State (synced with URL) ───────────────────────────────────────
+  const initialRoute = parsePathname(typeof window !== 'undefined' ? window.location.pathname : '/');
+  const [activeTab, setActiveTab] = useState(
+    initialRoute.tab === 'tasbih' ? 'daily' : initialRoute.tab
+  );
   const [theme, setTheme] = useState('light');
   const [lang, setLang] = useState(() => {
+    if (initialRoute.lang) return initialRoute.lang;
     const saved = localStorage.getItem('duaa_lang');
     return ['fr','en','ar'].includes(saved) ? saved : 'fr';
   });
   const [favorites, setFavorites] = useState([]);
   const [showNotifModal, setShowNotifModal] = useState(false);
-  const [showTasbihModal, setShowTasbihModal] = useState(false);
+  const [showTasbihModal, setShowTasbihModal] = useState(initialRoute.tab === 'tasbih');
   const [showSupportModal, setShowSupportModal] = useState(false);
   const [shareDuaa, setShareDuaa] = useState(null);
   const [toastMsg, setToastMsg] = useState(null);
@@ -89,6 +95,11 @@ export default function App() {
   const toggleLang = (next) => {
     setLang(next);
     localStorage.setItem('duaa_lang', next);
+    const currentTab = showTasbihModal ? 'tasbih' : activeTab;
+    const nextPath = buildPath(currentTab, next, next !== 'fr');
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({ tab: currentTab, lang: next }, '', nextPath);
+    }
     showToast(next === 'ar' ? 'تم اختيار العربية' : next === 'en' ? 'Language switched to English' : 'Langue changée en Français');
   };
 
@@ -118,16 +129,49 @@ export default function App() {
 
   // ── Shared props for tabs ─────────────────────────────────────────────────────
   const sharedTabProps = { favorites, onToggleFavorite: toggleFavorite, onShare: setShareDuaa, showToast, lang };
-  const go = tab => {
-    if(tab==='tasbih') return setShowTasbihModal(true);
+  const go = useCallback((tab) => {
+    const nextPath = buildPath(tab, lang, lang !== 'fr');
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({ tab, lang }, '', nextPath);
+    }
+    if (tab === 'tasbih') {
+      setShowTasbihModal(true);
+      return;
+    }
+    setShowTasbihModal(false);
     setActiveTab(tab);
-    window.scrollTo(0,0);
-  };
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = lang === 'ar' ? 'دعاء اليوم' : 'Duaa El Yom';
+    window.scrollTo(0, 0);
   }, [lang]);
+
+  const closeTasbih = useCallback(() => {
+    setShowTasbihModal(false);
+    const nextPath = buildPath(activeTab, lang, lang !== 'fr');
+    if (window.location.pathname !== nextPath) {
+      window.history.replaceState({ tab: activeTab, lang }, '', nextPath);
+    }
+  }, [activeTab, lang]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parsePathname(window.location.pathname);
+      if (parsed.lang) {
+        setLang(parsed.lang);
+        localStorage.setItem('duaa_lang', parsed.lang);
+      }
+      if (parsed.tab === 'tasbih') {
+        setShowTasbihModal(true);
+      } else {
+        setShowTasbihModal(false);
+        setActiveTab(parsed.tab);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    syncDocumentSeo(showTasbihModal ? 'tasbih' : activeTab, lang);
+  }, [activeTab, showTasbihModal, lang]);
 
   return (
     <div className="app-container">
@@ -137,8 +181,9 @@ export default function App() {
         theme={theme}
         toggleTheme={toggleTheme}
         openNotifModal={() => setShowNotifModal(true)}
-        openTasbihModal={() => setShowTasbihModal(true)}
+        openTasbihModal={() => go('tasbih')}
         openSupportModal={() => setShowSupportModal(true)}
+        onGoHome={() => go('daily')}
         lang={lang}
         toggleLang={toggleLang}
       />
@@ -173,6 +218,7 @@ export default function App() {
           <FavoritesTab favoriteDuaas={favoriteDuaas} {...sharedTabProps} />
         )}
         <LibraryPage tab={activeTab} lang={lang} date={hijriData} go={go} />
+        {activeTab === 'daily' && <AboutSourcesFaq lang={lang} go={go} />}
       </main>
 
       <Navigation
@@ -192,7 +238,7 @@ export default function App() {
 
       {showTasbihModal && (
         <TasbihModal
-          onClose={() => setShowTasbihModal(false)}
+          onClose={closeTasbih}
           showToast={showToast}
           lang={lang}
         />

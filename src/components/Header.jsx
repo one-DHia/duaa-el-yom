@@ -8,6 +8,7 @@ export default function Header({
   openNotifModal, 
   openTasbihModal,
   openSupportModal,
+  onGoHome,
   lang, 
   toggleLang 
 }) {
@@ -20,16 +21,25 @@ export default function Header({
 
   return (
     <header className="app-header">
-      <div className="brand-logo">
+      <a
+        href={lang === 'fr' ? '/' : `/${lang}`}
+        className="brand-logo"
+        onClick={(e) => {
+          if (!onGoHome || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          onGoHome();
+        }}
+        style={{ textDecoration: 'none', color: 'inherit' }}
+      >
         <div className="brand-logo-frame">
-          <img src="/app-logo.png" alt="" className="brand-logo-img" />
+          <img src="/app-logo.png" alt="" width="40" height="40" className="brand-logo-img" />
         </div>
 
         <div className="brand-text">
           <span className="brand-main-title">{lang==='ar'?'دعاء اليوم':'Duaa El Yom'}</span>
           <span className="brand-sub">{lang==='ar'?'السلام عليكم':lang==='fr'?'Que la paix soit sur vous':'Peace be upon you'}</span>
         </div>
-      </div>
+      </a>
 
       <div className="header-actions">
         {/* Ko-fi Support Button */}

@@ -1,0 +1,42 @@
+# Duaa El Yom (دعاء اليوم)
+
+> Free, ad-free, open-source Islamic Progressive Web App (PWA) and Flutter Android app offering a daily supplication refreshed at 8:00 AM local time, 370 authentic Adhkar, the Holy Quran (Hafs & Warsh readings), the 99 Names of Allah, 25 Quranic Prophets stories, a digital Tasbih, and a Hijri calendar in French, English, and Arabic (RTL).
+
+## Core Facts
+
+- **Website (PWA):** https://duaa-app.vercel.app/
+- **Source Code (MIT License):** https://github.com/one-DHia/duaa-el-yom
+- **Android Companion App:** Flutter app (`com.duaaelyom.app`) with offline SQLite Quran database (6,236 verses including Warsh column), home screen widget, and daily reminders.
+- **Cost & Privacy:** 100% free, zero advertisements, no account required; favorites, streaks, and worship tracking are stored locally on the user's device.
+- **Languages:** French (`fr`), English (`en`), and Arabic (`ar`) with full right-to-left (RTL) layout.
+- **Catalog Size:** 370 authentic invocation entries (including 14 remembrances shared between morning and evening Azkar), 114 Quran surahs (6,236 verses), 99 Names of Allah (Asma al-Husna), and 25 Quranic Prophets stories with verse references.
+- **Daily Cycle:** Featured daily Duaa resets automatically at 8:00 AM local time.
+
+## Authentic Sources
+
+- **Invocations & Adhkar:** *Hisn al-Muslim* (Fortress of the Muslim), the Holy Quran, *Sahih al-Bukhari*, *Sahih Muslim*, and authentic *Sunan* narrations.
+- **Quran Text:** Complete 6,236 verses supporting both *Hafs 'an 'Asim* and *Warsh 'an Nafi'* readings.
+
+## Main Pages
+
+- [Home / Daily Duaa (FR)](https://duaa-app.vercel.app/): Daily 8:00 AM invocation, quick navigation, Hijri date, and FAQ.
+- [Home / Daily Duaa (EN)](https://duaa-app.vercel.app/en): English interface for daily supplications and Azkar.
+- [الصفحة الرئيسية (AR RTL)](https://duaa-app.vercel.app/ar): Full Arabic right-to-left interface.
+- [Holy Quran Reader](https://duaa-app.vercel.app/coran): 114 surahs, Arabic typography, translations, audio recitations, Hafs & Warsh support.
+- [370 Adhkar & Duaas Library](https://duaa-app.vercel.app/adhkar): Searchable catalog of authentic supplications by category.
+- [Morning Azkar (Azkar Al-Sabah)](https://duaa-app.vercel.app/adhkar/matin): Morning remembrances with interactive repetition counter.
+- [Evening Azkar (Azkar Al-Masaa)](https://duaa-app.vercel.app/adhkar/soir): Evening remembrances with interactive repetition counter.
+- [99 Names of Allah (Asma al-Husna)](https://duaa-app.vercel.app/99-noms): All 99 Names in Arabic with transliteration and meanings.
+- [25 Quranic Prophets Stories](https://duaa-app.vercel.app/prophetes): Chapter-by-chapter stories of all 25 Prophets named in the Quran with surah/ayah references.
+- [Hijri Calendar](https://duaa-app.vercel.app/hijri): Current Islamic date and White Days (13, 14, 15).
+- [Digital Tasbih](https://duaa-app.vercel.app/tasbih): Online dhikr counter.
+- [Daily Worship Tracker](https://duaa-app.vercel.app/suivi): Local-only checklist for the 5 prayers, morning/evening Adhkar, and Quran.
+
+## Optional REST API (Self-Hosted Express Server)
+
+- `GET /api/duaa/daily` — Today's 8:00 AM invocation
+- `GET /api/duaa/random` — Random authentic invocation
+- `GET /api/duaa/all` — Full invocation catalog
+- `GET /api/duaa/categories` — Invocation categories
+- `GET /api/azkar/sabah` — Morning Azkar
+- `GET /api/azkar/masaa` — Evening Azkar

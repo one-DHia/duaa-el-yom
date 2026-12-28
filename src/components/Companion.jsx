@@ -24,7 +24,7 @@ export function Welcome({go,lang,date,streak}){
  <button onClick={()=>go('tracker')}><Flame size={14}/>{streak||0} {lang==='ar'?'يوم':en?'days':'j'}</button></div>
  <div className="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
  <div className="ornament">✦</div>
- <p>{lang==='ar'?'لحظة للذكر والتلاوة':en?'A moment for remembrance and reading':'Un moment de rappel et de lecture'}</p>
+ <h1 className="hero-tagline">{lang==='ar'?'دعاء اليوم — لحظة للذكر والتلاوة':en?'Duaa El Yom — A moment for remembrance and reading':'Duaa El Yom — Un moment de rappel et de lecture'}</h1>
  <div className="actions"><button onClick={()=>go('quran')}><BookOpen size={18}/>{lang==='ar'?'اقرأ القرآن':en?'Read Quran':'Lire le Coran'}</button>
  <button onClick={()=>go('explore')}><BookMarked size={18}/>{lang==='ar'?'الأذكار':'Adhkar'}</button></div>
  </div>
