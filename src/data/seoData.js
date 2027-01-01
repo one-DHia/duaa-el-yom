@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://duaa-app.vercel.app';
 export const GITHUB_URL = 'https://github.com/one-DHia/duaa-el-yom';
+export const GOOGLE_PLAY_URL = '';
 export const SUPPORTED_LANGS = ['fr', 'en', 'ar'];
 
 export const OG_LOCALE_MAP = {
@@ -20,6 +21,8 @@ export const ROUTE_SLUGS = {
   tasbih: 'tasbih',
   favorites: 'favoris',
   tracker: 'suivi',
+  blog: 'blog',
+  assistant: 'assistant',
 };
 
 export const SLUG_TO_TAB = Object.fromEntries(
@@ -311,6 +314,58 @@ export const ROUTE_META = {
       h1: 'المتابعة اليومية للعبادات',
       intro:
         'سجّل يومياً الصلوات الخمس وأذكار الصباح والمساء وقراءة القرآن، مع حفظ البيانات محلياً على جهازك فقط.',
+    },
+  },
+  blog: {
+    fr: {
+      title: 'Blog, Sources & FAQ — Duaa El Yom',
+      description:
+        'Découvrez les articles, sources authentiques (Hisn al-Muslim, Coran Hafs & Warsh, Sahih al-Bukhari & Muslim) et réponses aux questions fréquentes sur Duaa El Yom.',
+      h1: 'Blog, Sources authentiques & FAQ',
+      intro:
+        'Retrouvez ici la présentation complète de Duaa El Yom, nos sources islamiques authentiques (Coran, Hisn al-Muslim, Sahih al-Bukhari et Muslim) ainsi que les réponses aux questions fréquentes.',
+    },
+    en: {
+      title: 'Blog, Sources & FAQ — Duaa El Yom',
+      description:
+        'Read about Duaa El Yom, our authentic Islamic sources (Hisn al-Muslim, Holy Quran Hafs & Warsh, Sahih al-Bukhari & Muslim), and answers to frequently asked questions.',
+      h1: 'Blog, Authentic Sources & FAQ',
+      intro:
+        'Explore the full guide to Duaa El Yom, our verified Islamic sources (Quran, Fortress of the Muslim, Sahih al-Bukhari and Muslim), and answers to common questions.',
+    },
+    ar: {
+      title: 'المدونة، المصادر والأسئلة الشائعة — دعاء اليوم',
+      description:
+        'تعرّف على تطبيق دعاء اليوم ومصادره الشرعية الموثوقة (القرآن الكريم، حصن المسلم، صحيح البخاري ومسلم) وإجابات الأسئلة الشائعة.',
+      h1: 'المدونة، المصادر الشرعية والأسئلة الشائعة',
+      intro:
+        'صفحة مخصصة للتعريف بتطبيق دعاء اليوم، وبيان المصادر المعتمدة للأدعية والأذكار والقرآن الكريم، مع إجابات لأهم الأسئلة الشائعة.',
+    },
+  },
+  assistant: {
+    fr: {
+      title: 'Assistant Islamique Sourcé (Coran & Hadith) — Duaa El Yom',
+      description:
+        'Posez vos questions sur l’Islam et obtenez une réponse structurée avec preuve du Coran ou du Hadith et précision du degré d’authenticité (Sahih, Hasan, Da‘if ou Mawdu‘).',
+      h1: 'Assistant Islamique avec preuves du Coran et de la Sunnah',
+      intro:
+        'Interrogez l’assistant islamique de Duaa El Yom pour trouver des réponses sourcées par le Saint Coran et les recueils de Hadiths avec indication du degré d’authenticité.',
+    },
+    en: {
+      title: 'Verified Islamic AI Assistant (Quran & Hadith) — Duaa El Yom',
+      description:
+        'Ask Islamic questions and receive structured answers with proofs from the Holy Quran or Hadith, including authenticity grading (Sahih, Hasan, Da‘if, or Mawdu‘).',
+      h1: 'Islamic AI Assistant with Quran & Hadith Proofs',
+      intro:
+        'Ask questions and explore evidence-based answers grounded in the Holy Quran and authentic Hadith collections with clear authenticity grades.',
+    },
+    ar: {
+      title: 'الباحث الشرعي الذكي (القرآن والحديث ودرجته) — دعاء اليوم',
+      description:
+        'اطرح أسئلتك الإسلامية واحصل على إجابة موثقة بالدليل من القرآن الكريم أو السنة النبوية مع بيان درجة الحديث (صحيح، حسن، ضعيف أو موضوع).',
+      h1: 'الباحث الشرعي — إجابات بالدليل من القرآن والحديث',
+      intro:
+        'مساعد للبحث الشرعي يقدّم إجابات واضحة مرفقة بآيات القرآن الكريم والأحاديث النبوية مع توضيح درجة صحة الحديث.',
     },
   },
 };

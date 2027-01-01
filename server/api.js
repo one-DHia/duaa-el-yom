@@ -1,7 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { rateLimit } from 'express-rate-limit';
-import { getStaticCatalog } from '../src/services/duaaService.js';
+import { getStaticCatalog, getDaily8AMDuaaInfo as getClientDaily8AMDuaaInfo } from '../src/services/duaaService.js';
 const {duaas: DUAAS_DATA, azkarSabah: AZKAR_SABAH, azkarMasaa: AZKAR_MASAA} = getStaticCatalog();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -49,43 +49,13 @@ function isValidId(id) {
  * Day cycle runs from 08:00:00 to 07:59:59 next day.
  */
 export function getDaily8AMDuaaInfo(now = new Date()) {
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const date = now.getDate();
-  const hours = now.getHours();
-
-  // Determine effective date for the 8am cycle
-  let cycleDate = new Date(year, month, date);
-  if (hours < 8) {
-    cycleDate.setDate(cycleDate.getDate() - 1);
-  }
-
-  const cycleDateStr = `${cycleDate.getFullYear()}-${String(cycleDate.getMonth() + 1).padStart(2, '0')}-${String(cycleDate.getDate()).padStart(2, '0')}`;
-
-  // Next 8 AM target
-  let next8AM = new Date(year, month, date, 8, 0, 0, 0);
-  if (now >= next8AM) {
-    next8AM.setDate(next8AM.getDate() + 1);
-  }
-
-  const timeRemainingMs = Math.max(0, next8AM.getTime() - now.getTime());
-
-  // Deterministic seed based on cycleDateStr
-  let hash = 0;
-  for (let i = 0; i < cycleDateStr.length; i++) {
-    hash = (hash << 5) - hash + cycleDateStr.charCodeAt(i);
-    hash |= 0;
-  }
-
-  const index = (hash & 0x7fffffff) % DUAAS_DATA.length;
-  const dailyDuaa = DUAAS_DATA[index];
-
+  const { data, meta } = getClientDaily8AMDuaaInfo(now);
   return {
-    cycleDate: cycleDateStr,
-    nextRefreshAt: next8AM.toISOString(),
-    timeRemainingMs,
-    totalDuaas: DUAAS_DATA.length,
-    duaa: dailyDuaa
+    cycleDate: meta.cycleDate,
+    nextRefreshAt: meta.nextRefreshAt,
+    timeRemainingMs: meta.timeRemainingMs,
+    totalDuaas: meta.totalPoolSize,
+    duaa: data,
   };
 }
 
@@ -208,8 +178,10 @@ export function setupRoutes(app) {
     });
   });
 
-  // 8. JSON Database Export
+  // 8. JSON Database Export (live 370-item catalog)
   app.get('/api/duaa/export/json', (req, res) => {
-    res.sendFile(path.join(__dirname, '../public/data/duaas.json'));
+    const allCatalog = [...DUAAS_DATA, ...AZKAR_SABAH, ...AZKAR_MASAA];
+    res.setHeader('Content-Disposition', 'attachment; filename="duaas.json"');
+    res.json(allCatalog);
   });
 }

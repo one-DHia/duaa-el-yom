@@ -32,7 +32,7 @@ export default function Header({
         style={{ textDecoration: 'none', color: 'inherit' }}
       >
         <div className="brand-logo-frame">
-          <img src="/app-logo.png" alt="" width="40" height="40" className="brand-logo-img" />
+          <img src="/app-logo-80.webp" alt="" width="40" height="40" className="brand-logo-img" />
         </div>
 
         <div className="brand-text">
@@ -46,6 +46,7 @@ export default function Header({
         <button
           className="icon-btn support-btn"
           onClick={openSupportModal}
+          aria-label={lang === 'ar' ? 'دعم التطبيق' : lang === 'fr' ? 'Soutenir l\'application' : 'Support the App'}
           title={lang === 'ar' ? 'دعم التطبيق' : lang === 'fr' ? 'Soutenir l\'application' : 'Support the App'}
           style={{
             background: 'linear-gradient(135deg, rgba(245,158,11,0.15), rgba(217,119,6,0.2))',
@@ -56,17 +57,17 @@ export default function Header({
           <Heart size={15} fill="currentColor" />
         </button>
 
-        <button className="icon-btn" onClick={openTasbihModal} title={lang==='ar'?'المسبحة':'Tasbih • Chapelet'}>
+        <button className="icon-btn" onClick={openTasbihModal} aria-label={lang==='ar'?'المسبحة':'Tasbih'} title={lang==='ar'?'المسبحة':'Tasbih • Chapelet'}>
           <Hand size={16} />
         </button>
 
         <LanguagePicker lang={lang} onChange={toggleLang}/>
 
-        <button className="icon-btn" onClick={openNotifModal} title={lang==='ar'?'التذكير':'Rappel / Reminder'}>
+        <button className="icon-btn" onClick={openNotifModal} aria-label={lang==='ar'?'التذكير':lang==='en'?'Reminder':'Rappel'} title={lang==='ar'?'التذكير':lang==='en'?'Reminder':'Rappel'}>
           <Bell size={16} />
         </button>
 
-        <button className="icon-btn" onClick={toggleTheme} title={lang==='ar'?'المظهر':'Thème / Theme'}>
+        <button className="icon-btn" onClick={toggleTheme} aria-label={lang==='ar'?'المظهر':lang==='en'?'Theme':'Thème'} title={lang==='ar'?'المظهر':lang==='en'?'Theme':'Thème'}>
           {themeIcon()}
         </button>
       </div>

@@ -1,20 +1,21 @@
-import React, {useState} from 'react';
-import {BookOpen,Home,ScrollText,CalendarDays,Sunrise,Moon,Heart,Stars,Hand,CheckCircle2,BookMarked,Flame} from 'lucide-react';
-import prophets from '../catalog/prophets_stories.json';
-import names from '../catalog/asma_ul_husna.json';
+import React, {useState, useEffect, lazy, Suspense} from 'react';
+import {BookOpen,Home,ScrollText,CalendarDays,Sunrise,Moon,Heart,Stars,Hand,CheckCircle2,BookMarked,Flame,Sparkles} from 'lucide-react';
+import WorshipTracker from './WorshipTracker';
+const SeerahTimeline = lazy(() => import('./SeerahTimeline'));
 
-const arabic = {daily:'الرئيسية',quran:'القرآن',explore:'الأذكار',favorites:'المفضلة',prophets:'قصص الأنبياء',tasbih:'المسبحة',names:'أسماء الله',calendar:'الهجري',tracker:'المتابعة'};
+const arabic = {daily:'الرئيسية',quran:'القرآن',explore:'الأذكار',assistant:'الباحث',favorites:'المفضلة',prophets:'قصص الأنبياء',tasbih:'المسبحة',names:'أسماء الله',calendar:'الهجري',tracker:'المتابعة'};
 const shortcuts=[
  ['prophets',ScrollText,'Prophètes','Prophets'],['tasbih',Hand,'Tasbih','Tasbih'],
  ['names',Stars,'99 Noms','99 Names'],['calendar',CalendarDays,'Hégire','Hijri'],
  ['tracker',CheckCircle2,'Suivi','Tracker']
 ];
 const tabs=[['daily',Home,'Accueil','Home'],['quran',BookOpen,'Coran','Quran'],
- ['explore',BookMarked,'Adhkar','Adhkar'],['favorites',Heart,'Favoris','Favorites']];
+ ['explore',BookMarked,'Adhkar','Adhkar'],['assistant',Sparkles,'IA','AI'],['favorites',Heart,'Favoris','Favorites']];
 export function Navigation({activeTab,setActiveTab,lang,favoritesCount}){
  return <nav className="bottom-nav">{tabs.map(([id,Icon,fr,en])=>
  <button key={id} onClick={()=>setActiveTab(id)} className={'nav-item '+(activeTab===id?'active':'')}>
- <Icon size={20}/>{lang==='ar'?arabic[id]:lang==='fr'?fr:en}{id==='favorites'&&favoritesCount>0?' · '+favoritesCount:''}</button>)}</nav>
+ <span className="nav-icon-wrap"><Icon size={20}/>{id==='favorites'&&favoritesCount>0&&<span className="nav-badge">{favoritesCount > 99 ? '99+' : favoritesCount}</span>}</span>
+ <span>{lang==='ar'?arabic[id]:lang==='fr'?fr:en}</span></button>)}</nav>
 }
 export function Welcome({go,lang,date,streak}){
  const en=lang==='en';
@@ -34,23 +35,26 @@ export function Welcome({go,lang,date,streak}){
 }
 export function LibraryPage({tab,lang,date,go}){
  const en=lang==='en', suffix=lang==='ar'?'Ar':en?'En':'Fr';
- const key='duaa-tracker-'+new Date().toDateString();
- const [checks,setChecks]=useState(()=>JSON.parse(localStorage.getItem(key)||'[]'));
+ const [names,setNames]=useState([]);
+ const [prophets,setProphets]=useState([]);
+ useEffect(()=>{
+  if(tab==='names'&&names.length===0){import('../catalog/asma_ul_husna.json').then(m=>setNames(m.default));}
+  if(tab==='prophets'&&prophets.length===0){import('../catalog/prophets_stories.json').then(m=>setProphets(m.default));}
+ },[tab,names.length,prophets.length]);
  const title=shortcuts.find(item=>item[0]===tab);
  if(!title)return null;
  return <section className="library"><button className="return" onClick={()=>go('daily')}>{lang==='ar'?'→ الرئيسية':en?'← Home':'← Accueil'}</button>
  <h2>{lang==='ar'?arabic[tab]:title[en?3:2]}</h2>
  {tab==='names'&&<div className="names">{names.map(n=><article key={n.number}><small>{n.number}</small><div dir="rtl">{n.arabic}</div>{lang!=='ar'&&<><b>{n.transliteration}</b><p>{en?n.english:n.french}</p></>}</article>)}</div>}
- {tab==='prophets'&&prophets.map(p=><details key={p.id}><summary>{p['name'+suffix]}{lang!=='ar'&&' · '+p.nameAr}</summary>
- {p.chapters.map((c,i)=><section key={i}><h3>{c['title'+suffix]}</h3><p>{c['body'+suffix]}</p><small>{lang==='ar'?c.refLabel.replace('Coran','القرآن'):c.refLabel}</small></section>)}</details>)}
+ {tab==='prophets'&&prophets.map(p=><details key={p.id} open={p.id===25}><summary>{p['name'+suffix]}{lang!=='ar'&&' · '+p.nameAr}{p.id===25&&<span className="seerah-badge">{lang==='ar'?'١٤ مرحلة':en?'14 stages':'14 étapes'}</span>}</summary>
+ {p.id===25
+  ? <Suspense fallback={null}><SeerahTimeline lang={lang} dua={p.dua}/></Suspense>
+  : p.chapters.map((c,i)=><section key={i}><h3>{c['title'+suffix]}</h3><p>{c['body'+suffix]}</p><small>{lang==='ar'?c.refLabel.replace('Coran','القرآن'):c.refLabel}</small></section>)}
+ </details>)}
  {tab==='calendar'&&<article><h3>{lang==='ar'?date.formattedAr:en?date.formattedEn:date.formattedFr}</h3>
  <p>{new Date().toLocaleDateString(lang,{dateStyle:'full'})}</p>{lang!=='ar'&&<p dir="rtl">{date.formattedAr}</p>}
  <p>{lang==='ar'?'الأيام البيض':en?'White days':'Jours blancs'} · 13, 14, 15</p></article>}
- {tab==='tracker'&&(lang==='ar'?['الفجر','الظهر','العصر','المغرب','العشاء','أذكار الصباح','أذكار المساء','القرآن']:['Fajr','Dhuhr','Asr','Maghrib','Isha','Adhkar Sabah','Adhkar Masaa',en?'Quran':'Coran']).map((name,i)=>
- <label key={i}><input type="checkbox" checked={checks.includes(i)} onChange={()=>{
- const next=checks.includes(i)?checks.filter(n=>n!==i):[...checks,i];
- localStorage.setItem(key,JSON.stringify(next));setChecks(next)
- }}/>{name}</label>)}
+ {tab==='tracker'&&<WorshipTracker lang={lang} go={go}/>}
  </section>
 }
 export function Periods({go,lang}){

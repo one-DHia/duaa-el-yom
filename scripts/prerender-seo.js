@@ -43,6 +43,8 @@ function buildNavHtml(lang) {
       calendar: 'Calendrier Hijri',
       tasbih: 'Tasbih',
       tracker: 'Suivi quotidien',
+      blog: 'Blog & FAQ',
+      assistant: 'Assistant IA',
     },
     en: {
       daily: 'Home',
@@ -55,6 +57,8 @@ function buildNavHtml(lang) {
       calendar: 'Hijri Calendar',
       tasbih: 'Digital Tasbih',
       tracker: 'Worship Tracker',
+      blog: 'Blog & FAQ',
+      assistant: 'Islamic AI',
     },
     ar: {
       daily: 'الرئيسية',
@@ -67,6 +71,8 @@ function buildNavHtml(lang) {
       calendar: 'التقويم الهجري',
       tasbih: 'المسبحة الإلكترونية',
       tracker: 'المتابعة اليومية',
+      blog: 'المدونة والأسئلة الشائعة',
+      assistant: 'الباحث الشرعي',
     },
   }[lang];
 
@@ -139,7 +145,7 @@ function buildPageStaticBody(tab, lang, catalogs) {
     .map((f) => `<details open><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`)
     .join('');
 
-  if (tab === 'daily') {
+  if (tab === 'blog') {
     sections.push(
       `<section><h2>${escapeHtml(about.aboutTitle)}</h2><p>${escapeHtml(about.aboutBody)}</p><ul>${highlightsHtml}</ul></section>`,
       `<section><h2>${escapeHtml(about.sourcesTitle)}</h2><ul>${sourcesHtml}</ul><p>${escapeHtml(about.androidNote)} <a href="${GITHUB_URL}">${escapeHtml(about.githubLabel)}</a></p></section>`,
@@ -147,7 +153,7 @@ function buildPageStaticBody(tab, lang, catalogs) {
     );
   } else {
     sections.push(
-      `<footer><p>${escapeHtml(about.aboutBody)}</p><p><a href="${GITHUB_URL}">${escapeHtml(about.githubLabel)}</a></p></footer>`
+      `<footer><p>${escapeHtml(about.aboutBody)}</p><p><a href="${buildPath('blog', lang, lang !== 'fr')}">${escapeHtml(about.sectionTitle)}</a> · <a href="${GITHUB_URL}">${escapeHtml(about.githubLabel)}</a></p></footer>`
     );
   }
 
@@ -242,6 +248,8 @@ export function generateSitemapXml(lastmod = new Date().toISOString().slice(0, 1
     calendar: '0.7',
     tasbih: '0.7',
     tracker: '0.6',
+    blog: '0.8',
+    assistant: '0.8',
   };
 
   const urlBlocks = [];

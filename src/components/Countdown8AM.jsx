@@ -45,7 +45,7 @@ export default function Countdown8AM({ nextRefreshAt, onRefresh, lang = 'fr', hi
           </div>
         </div>
         
-        <button className="icon-btn" onClick={onRefresh} title="Actualiser / Refresh">
+        <button className="icon-btn" onClick={onRefresh} title={lang === 'ar' ? 'تحديث' : lang === 'en' ? 'Refresh' : 'Actualiser'} aria-label={lang === 'ar' ? 'تحديث' : lang === 'en' ? 'Refresh' : 'Actualiser'}>
           <RefreshCw size={16} />
         </button>
       </div>
@@ -63,14 +63,14 @@ export default function Countdown8AM({ nextRefreshAt, onRefresh, lang = 'fr', hi
           {hijriData && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <Calendar size={13} />
-              <span>{lang === 'en' ? hijriData.formattedEn : hijriData.formattedFr}</span>
+              <span>{lang === 'ar' ? hijriData.formattedAr : lang === 'en' ? hijriData.formattedEn : hijriData.formattedFr}</span>
             </div>
           )}
 
           {streakData?.streak > 0 && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: 'var(--text-primary)', fontWeight: 700 }}>
               <Flame size={13} fill="currentColor" />
-              <span>{streakData.streak} {lang === 'en' ? 'day streak' : 'j de suite'}</span>
+              <span>{streakData.streak} {lang === 'ar' ? 'أيام متتالية' : lang === 'en' ? 'day streak' : 'j de suite'}</span>
             </div>
           )}
         </div>

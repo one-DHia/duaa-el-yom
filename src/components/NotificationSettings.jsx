@@ -51,7 +51,7 @@ export default function NotificationSettings({ onClose, showToast, lang = 'fr' }
         try {
           new Notification(t.appTitle, {
             body: t.notifModalDesc,
-            icon: '/favicon.ico'
+            icon: '/duaa-icon-192.png'
           });
         } catch (_) {}
       } else {
@@ -73,15 +73,21 @@ export default function NotificationSettings({ onClose, showToast, lang = 'fr' }
   // Condition to show iOS / PWA Installation guide
   const showIosGuide = isIOS && !isStandalone;
 
+  useEffect(() => {
+    const onKeyDown = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={t.notifModalTitle}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '420px' }}>
         <div className="modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Bell size={20} className="modal-title" />
             <span className="modal-title">{t.notifModalTitle}</span>
           </div>
-          <button className="icon-btn" onClick={onClose}><X size={18} /></button>
+          <button className="icon-btn" onClick={onClose} aria-label="Close"><X size={18} /></button>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

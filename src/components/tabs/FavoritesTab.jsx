@@ -10,7 +10,11 @@ export default function FavoritesTab({ favoriteDuaas, favorites, onToggleFavorit
 
   const handleExportPdf = () => {
     if (favoriteDuaas.length === 0) return;
-    const success = generatePrintableBooklet(favoriteDuaas, lang==='ar'?'المفضلة':'Mes Favoris • DUAA Islamic App', lang);
+    const success = generatePrintableBooklet(
+      favoriteDuaas,
+      lang === 'ar' ? 'المفضلة • دعاء اليوم' : lang === 'en' ? 'My Favorites • Duaa El Yom' : 'Mes Favoris • Duaa El Yom',
+      lang
+    );
     if (success && showToast) showToast(lang==='ar'?'جارٍ إعداد الملف':lang === 'en' ? 'Generating PDF Booklet...' : 'Génération du livret PDF...');
   };
 
@@ -39,7 +43,7 @@ export default function FavoritesTab({ favoriteDuaas, favorites, onToggleFavorit
             className="btn-secondary"
             onClick={handleExportPdf}
             style={{ fontSize: '0.78rem', padding: '0.35rem 0.75rem', gap: '0.35rem' }}
-            title="Exporter mes favoris en PDF / Livret Imprimable"
+            title={lang === 'ar' ? 'تصدير المفضلة PDF' : lang === 'en' ? 'Export favorites as printable PDF' : 'Exporter mes favoris en PDF / Livret Imprimable'}
           >
             <Printer size={14} />
             <span>PDF</span>

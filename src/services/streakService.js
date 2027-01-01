@@ -18,13 +18,18 @@ export function getStreakData() {
   };
 }
 
+function formatLocalDate(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
 export function recordRecitation() {
   const data = getStreakData();
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const todayStr = formatLocalDate(now);
 
-  const yesterday = new Date();
+  const yesterday = new Date(now);
   yesterday.setDate(yesterday.getDate() - 1);
-  const yesterdayStr = yesterday.toISOString().split('T')[0];
+  const yesterdayStr = formatLocalDate(yesterday);
 
   let newStreak = data.streak;
   let completedToday = data.completedToday;
@@ -68,6 +73,8 @@ export function recordRecitation() {
     badges
   };
 
-  localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(updated));
+  try {
+    localStorage.setItem(STREAK_STORAGE_KEY, JSON.stringify(updated));
+  } catch (_) {}
   return updated;
 }

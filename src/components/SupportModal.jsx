@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Coffee, ChevronRight, Star, Share2, Check } from 'lucide-react';
 
 const KO_FI_URL = 'https://ko-fi.com/nbdhia';
@@ -14,8 +14,8 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
     const shareData = {
       title: lang==='ar'?'دعاء اليوم':isEn ? 'DUAA — Islamic App' : 'DUAA — Application Islamique',
       text: lang==='ar'?'اكتشف تطبيق دعاء اليوم للأدعية والأذكار وقراءة القرآن':isEn
-        ? 'Discover DUAA: Daily supplications at 8:00 AM, Morning & Evening Azkar, Holy Quran & Prayer times ✨' 
-        : 'Découvrez DUAA : Invocations quotidiennes à 8h00, Azkar du matin & du soir, Saint Coran et horaires de prière ✨',
+        ? 'Discover DUAA: Daily supplications at 8:00 AM, Morning & Evening Azkar, Holy Quran & Digital Tasbih ✨' 
+        : 'Découvrez DUAA : Invocations quotidiennes à 8h00, Azkar du matin & du soir, Saint Coran et Tasbih numérique ✨',
       url: APP_URL
     };
 
@@ -46,9 +46,18 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
     if (e.key === 'Enter' && amount) handleKofi();
   };
 
+  useEffect(() => {
+    const onKeyDown = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
     <div
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={lang==='ar'?'دعم دعاء اليوم':isEn ? 'Support DUAA El Yom' : 'Soutenir DUAA El Yom'}
       style={{
         position: 'fixed', inset: 0,
         background: 'rgba(0,0,0,0.82)',
@@ -63,31 +72,32 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
       <div
         onClick={e => e.stopPropagation()}
         style={{
-          background: 'linear-gradient(160deg, #0f172a 0%, #1e1b4b 60%, #0b0f19 100%)',
-          border: '1px solid rgba(245,158,11,0.28)',
-          borderRadius: '28px 28px 0 0',
+          background: 'var(--bg-primary)',
+          border: '1px solid var(--border-color)',
+          borderRadius: '24px 24px 0 0',
           width: '100%',
-          maxWidth: '680px',
+          maxWidth: '640px',
           maxHeight: '90vh',
           overflowY: 'auto',
           padding: '0 0 calc(1.5rem + env(safe-area-inset-bottom, 0px)) 0',
-          boxShadow: '0 -20px 60px rgba(0,0,0,0.7), 0 0 50px rgba(245,158,11,0.08)',
+          boxShadow: '0 -16px 48px rgba(0,0,0,0.32)',
           position: 'relative',
-          animation: 'slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          color: 'var(--text-primary)',
+          animation: 'slideUp 0.25s cubic-bezier(0.23, 1, 0.32, 1)',
         }}
       >
         {/* Drag handle */}
         <div style={{
-          width: 44, height: 5, background: 'rgba(255,255,255,0.18)',
+          width: 44, height: 5, background: 'var(--border-color)',
           borderRadius: 99, margin: '14px auto 0',
         }} />
 
         {/* Close */}
-        <button onClick={onClose} style={{
-          position: 'absolute', top: 16, right: 16,
-          background: 'rgba(255,255,255,0.08)',
-          border: '1px solid rgba(255,255,255,0.12)',
-          color: '#fff', borderRadius: '50%',
+        <button onClick={onClose} aria-label="Close" style={{
+          position: 'absolute', top: 16, insetInlineEnd: 16,
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-color)',
+          color: 'var(--text-primary)', borderRadius: '50%',
           width: 36, height: 36,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           cursor: 'pointer', transition: 'all 0.2s',
@@ -98,30 +108,28 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
         {/* ── Hero ── */}
         <div style={{ textAlign: 'center', padding: '2rem 1.5rem 1.5rem' }}>
           <div style={{
-            width: 76, height: 76, borderRadius: '50%',
-            background: 'linear-gradient(135deg, rgba(245,158,11,0.18), rgba(139,92,246,0.18))',
-            border: '2px solid rgba(245,158,11,0.35)',
+            width: 72, height: 72, borderRadius: '50%',
+            background: 'var(--accent-soft)',
+            border: '1.5px solid var(--accent)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            margin: '0 auto 1.25rem',
-            boxShadow: '0 0 30px rgba(245,158,11,0.15)',
+            margin: '0 auto 1.15rem',
           }}>
-            <span style={{ fontSize: '2rem' }}>🤍</span>
+            <span style={{ fontSize: '1.9rem' }}>🤍</span>
           </div>
 
           <h2 style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontSize: '1.7rem', fontWeight: 800,
+            fontFamily: 'var(--font-heading)',
+            fontSize: '1.55rem', fontWeight: 800,
             margin: '0 0 0.5rem',
-            background: 'linear-gradient(135deg, #fbbf24, #f59e0b, #d97706)',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+            color: 'var(--text-primary)',
           }}>
             {lang==='ar'?'دعم دعاء اليوم':isEn ? 'Support DUAA El Yom' : 'Soutenir DUAA El Yom'}
           </h2>
 
           <p style={{
-            color: 'rgba(255,255,255,0.65)',
-            fontSize: '0.92rem', lineHeight: 1.75,
-            maxWidth: 370, margin: '0 auto',
+            color: 'var(--text-secondary)',
+            fontSize: '0.9rem', lineHeight: 1.7,
+            maxWidth: 380, margin: '0 auto',
           }}>
             {lang==='ar'?'يساعد دعمك على تطوير التطبيق وإبقائه مجانيًا ومن دون إعلانات.':isEn
               ? 'This app is built and maintained by a single developer for the Muslim community. Your support keeps it free, ad-free and growing.'
@@ -130,19 +138,19 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
 
           {/* Hadith */}
           <div style={{
-            margin: '1.25rem auto 0', maxWidth: 380,
-            background: 'rgba(245,158,11,0.07)',
-            border: '1px solid rgba(245,158,11,0.2)',
+            margin: '1.25rem auto 0', maxWidth: 400,
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-color)',
             borderRadius: 16, padding: '1rem 1.25rem',
           }}>
             <p style={{
-              fontFamily: "'Scheherazade New', serif",
-              fontSize: '1.2rem', direction: 'rtl', color: '#fbbf24',
-              marginBottom: '0.5rem', lineHeight: 2,
+              fontFamily: "'Amiri', 'Scheherazade New', serif",
+              fontSize: '1.25rem', direction: 'rtl', color: 'var(--accent)',
+              marginBottom: '0.45rem', lineHeight: 1.9,
             }}>
               «مَن دَلَّ على خيرٍ فله مثلُ أجرِ فاعله»
             </p>
-            <p style={{ fontSize: '0.77rem', color: 'rgba(255,255,255,0.45)', fontStyle: 'italic' }}>
+            <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
               {lang==='ar'?'رواه مسلم':isEn
                 ? '"Whoever guides to good receives the same reward as the one who does it." — Muslim'
                 : '«Celui qui guide vers le bien a une récompense identique à celui qui l\'accomplit.» — Muslim'}
@@ -158,18 +166,18 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '0.5rem',
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
-              color: '#ffffff',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border-color)',
+              color: 'var(--text-primary)',
               borderRadius: 99,
               padding: '0.55rem 1.1rem',
               fontSize: '0.82rem',
               fontWeight: 600,
               cursor: 'pointer',
-              transition: 'all 0.2s ease',
+              transition: 'border-color 0.16s ease',
             }}
           >
-            {sharedApp ? <Check size={16} style={{ color: '#10b981' }} /> : <Share2 size={16} style={{ color: '#f59e0b' }} />}
+            {sharedApp ? <Check size={16} style={{ color: '#10b981' }} /> : <Share2 size={16} style={{ color: 'var(--accent)' }} />}
             {sharedApp 
               ? (lang==='ar'?'تم نسخ الرابط':isEn ? 'Link copied!' : 'Lien copié !')
               : (lang==='ar'?'شارك التطبيق مع أهلك وأصدقائك':isEn ? 'Share app with family & friends' : 'Partager l\'application avec vos proches')
@@ -182,17 +190,17 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
         <div style={{ padding: '0 1.5rem 1.25rem' }}>
           <p style={{
             fontSize: '0.75rem', fontWeight: 700,
-            color: 'rgba(255,255,255,0.38)', textTransform: 'uppercase',
-            letterSpacing: 1, marginBottom: '0.65rem',
+            color: 'var(--text-muted)', textTransform: 'uppercase',
+            letterSpacing: 0.8, marginBottom: '0.6rem',
           }}>
-            {lang==='ar'?'اختر مبلغًا اختياريًا':isEn ? '✏️ Choose your amount (optional)' : '✏️ Choisissez votre montant (optionnel)'}
+            {lang==='ar'?'اختر مبلغًا اختياريًا':isEn ? 'Choose your amount (optional)' : 'Choisissez votre montant (optionnel)'}
           </p>
 
           <div style={{ position: 'relative' }}>
             {/* Currency symbol */}
             <span style={{
               position: 'absolute', left: '1.1rem', top: '50%', transform: 'translateY(-50%)',
-              color: '#f59e0b', fontWeight: 800, fontSize: '1.2rem', pointerEvents: 'none',
+              color: 'var(--accent)', fontWeight: 800, fontSize: '1.15rem', pointerEvents: 'none',
             }}>€</span>
 
             <input
@@ -205,25 +213,25 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
               onKeyDown={handleKeyDown}
               style={{
                 width: '100%',
-                background: 'rgba(255,255,255,0.05)',
-                border: `1px solid ${amount ? 'rgba(245,158,11,0.55)' : 'rgba(255,255,255,0.1)'}`,
-                borderRadius: 16,
-                padding: '1rem 1rem 1rem 2.75rem',
-                color: '#fff',
-                fontSize: '1.2rem',
+                background: 'var(--bg-card)',
+                border: `1px solid ${amount ? 'var(--accent)' : 'var(--border-color)'}`,
+                borderRadius: 14,
+                padding: '0.9rem 1rem 0.9rem 2.6rem',
+                color: 'var(--text-primary)',
+                fontSize: '1.1rem',
                 fontWeight: 700,
                 outline: 'none',
-                transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
-                boxShadow: amount ? '0 0 20px rgba(245,158,11,0.12)' : 'none',
+                transition: 'border-color 0.2s ease',
               }}
             />
 
             {amount && (
               <button
                 onClick={() => setAmount('')}
+                aria-label="Clear"
                 style={{
-                  position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)',
-                  background: 'rgba(255,255,255,0.1)', border: 'none', color: 'rgba(255,255,255,0.5)',
+                  position: 'absolute', right: '0.9rem', top: '50%', transform: 'translateY(-50%)',
+                  background: 'var(--accent-soft)', border: 'none', color: 'var(--text-secondary)',
                   borderRadius: '50%', width: 28, height: 28,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   cursor: 'pointer', fontSize: '0.8rem',
@@ -237,7 +245,7 @@ export default function SupportModal({ onClose, lang = 'fr' }) {
           {amount && !isNaN(amount) && Number(amount) > 0 && (
             <p style={{
               marginTop: '0.6rem', fontSize: '0.82rem',
-              color: 'rgba(245,158,11,0.75)', textAlign: 'center',
+              color: 'var(--accent)', textAlign: 'center', fontWeight: 600,
             }}>
               {lang==='ar'?`ستتبرع بمبلغ ${Number(amount).toFixed(2)} €`:isEn
                 ? `You're about to donate €${Number(amount).toFixed(2)} on Ko-fi 🤍`

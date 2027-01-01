@@ -20,6 +20,21 @@ const API_UTHMANI = 'https://api.alquran.cloud/v1/quran/quran-uthmani';
 const API_TRANSLATION_FR = 'https://api.alquran.cloud/v1/quran/fr.hamidullah';
 const API_TRANSLATION_EN = 'https://api.alquran.cloud/v1/quran/en.sahih';
 const API_TAFSIR_MUYASSAR = 'https://api.alquran.cloud/v1/quran/ar.muyassar';
+const API_WARSH_SURAH_BASE = 'https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh';
+
+export const QURAN_RECITERS = [
+  { id: 'Alafasy_128kbps', riwaya: 'hafs', nameFr: 'Mishary Alafasy (Hafs)', nameEn: 'Mishary Alafasy (Hafs)', nameAr: 'مشاري العفاسي (حفص)' },
+  { id: 'warsh/warsh_yassin_al_jazaery_64kbps', riwaya: 'warsh', nameFr: 'Yassine El Djazairi (Warsh)', nameEn: 'Yassine El Djazairi (Warsh)', nameAr: 'ياسين الجزائري (ورش)' },
+  { id: 'Abdul_Basit_Murattal_192kbps', riwaya: 'hafs', nameFr: 'Abdul Basit Murattal (Hafs)', nameEn: 'Abdul Basit Murattal (Hafs)', nameAr: 'عبد الباسط عبد الصمد (حفص)' },
+  { id: 'MaherAlMuaiqly128kbps', riwaya: 'hafs', nameFr: 'Maher Al-Muaiqly (Hafs)', nameEn: 'Maher Al-Muaiqly (Hafs)', nameAr: 'ماهر المعيقلي (حفص)' },
+  { id: 'Husary_128kbps', riwaya: 'hafs', nameFr: 'Al-Husary (Hafs)', nameEn: 'Al-Husary (Hafs)', nameAr: 'محمود خليل الحصري (حفص)' },
+];
+
+export function getAyahAudioUrl(surahNumber, ayahNumberInSurah, reciterId = 'Alafasy_128kbps') {
+  const s = String(surahNumber).padStart(3, '0');
+  const a = String(ayahNumberInSurah).padStart(3, '0');
+  return `https://everyayah.com/data/${reciterId}/${s}${a}.mp3`;
+}
 
 // Initialisation IndexedDB
 function openDB() {
@@ -139,11 +154,12 @@ export async function downloadFullQuran(onProgress) {
   }
 }
 
-// Récupérer les ayat d'une sourate (Arabe + Traduction Fr / En si demandée)
-export async function getSurahData(surahNumber, transLang = 'fr') {
+// Récupérer les ayat d'une sourate (Arabe Hafs ou Warsh + Traduction Fr / En si demandée)
+export async function getSurahData(surahNumber, transLang = 'fr', riwaya = 'hafs') {
   try {
     let surahUthmani = null;
     let surahTrans = null;
+    let warshVerses = null;
 
     // 1. Essayer depuis IndexedDB
     const fullUthmani = await dbGet('full_quran_uthmani');
@@ -166,6 +182,24 @@ export async function getSurahData(surahNumber, transLang = 'fr') {
       }
     }
 
+    if (riwaya === 'warsh') {
+      const cachedWarsh = await dbGet(`warsh_surah_${surahNumber}`);
+      if (Array.isArray(cachedWarsh) && cachedWarsh.length > 0) {
+        warshVerses = cachedWarsh;
+      } else {
+        try {
+          const resW = await fetch(`${API_WARSH_SURAH_BASE}/${surahNumber}.json`);
+          if (resW.ok) {
+            const jsonW = await resW.json();
+            if (Array.isArray(jsonW.chapter) && jsonW.chapter.length > 0) {
+              warshVerses = jsonW.chapter;
+              await dbPut(`warsh_surah_${surahNumber}`, warshVerses);
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
     if (!surahTrans && transLang !== 'none') {
       const edition = transLang === 'en' ? 'en.sahih' : 'fr.hamidullah';
       const resT = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/${edition}`);
@@ -177,14 +211,17 @@ export async function getSurahData(surahNumber, transLang = 'fr') {
 
     if (!surahUthmani) return null;
 
-    // Combiner l'arabe et la traduction
+    // Combiner l'arabe (Hafs ou Warsh) et la traduction
     const ayahsCombined = surahUthmani.ayahs.map((ayah, idx) => {
       const isFirstAyah = idx === 0 && ![1, 9].includes(Number(surahNumber));
+      const rawArabic = (riwaya === 'warsh' && warshVerses && warshVerses[idx]?.text)
+        ? warshVerses[idx].text
+        : ayah.text;
 
       // Nettoyer la Basmalah du verset 1 (elle est affichée séparément en en-tête)
       const cleanArabicText = isFirstAyah
-        ? removeBismillahPrefix(ayah.text, surahNumber)
-        : ayah.text;
+        ? removeBismillahPrefix(rawArabic, surahNumber)
+        : rawArabic;
 
       let translationText = surahTrans && surahTrans.ayahs && surahTrans.ayahs[idx]
         ? surahTrans.ayahs[idx].text
@@ -205,6 +242,7 @@ export async function getSurahData(surahNumber, transLang = 'fr') {
 
     return {
       ...surahUthmani,
+      riwaya: riwaya === 'warsh' && warshVerses ? 'warsh' : 'hafs',
       ayahs: ayahsCombined,
     };
   } catch (err) {

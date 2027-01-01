@@ -36,12 +36,18 @@ export default function TasbihModal({ onClose, showToast, lang = 'fr' }) {
   const progress = target > 0 ? Math.min(100, (count / target) * 100) : 0;
   const strokeDashoffset = 283 - (283 * progress) / 100;
 
+  useEffect(() => {
+    const onKeyDown = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={lang==='ar'?'المسبحة الإلكترونية':'Tasbih'}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '400px', textAlign: 'center' }}>
         <div className="modal-header">
           <span className="modal-title">{lang==='ar'?'المسبحة الإلكترونية':'📿 Tasbih — Chapelet Numérique'}</span>
-          <button className="icon-btn" onClick={onClose}><X size={18} /></button>
+          <button className="icon-btn" onClick={onClose} aria-label="Close"><X size={18} /></button>
         </div>
 
         {/* Goal Selectors */}

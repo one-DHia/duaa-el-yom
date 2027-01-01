@@ -1,6 +1,6 @@
 # DUAA — Islamic App
 
-**DUAA** is a free, ad-free Progressive Web App (PWA) for daily Islamic invocations (*Ad'iya*), morning and evening *Azkar*, Quran reading, digital *Tasbih*, and prayer times.
+**DUAA** is a free, ad-free Progressive Web App (PWA) for daily Islamic invocations (*Ad'iya*), morning and evening *Azkar*, Quran reading, digital *Tasbih*, and Hijri calendar.
 
 Live preview: [duaa-app.vercel.app](https://duaa-app.vercel.app/)
 
@@ -11,7 +11,7 @@ Live preview: [duaa-app.vercel.app](https://duaa-app.vercel.app/)
 - **Duaa Explorer & Favorites** — Browse invocations by category, save favorites locally, and track daily recitation streaks.
 - **Quran Reader** — Built-in Surah browser and reader with audio support.
 - **Digital Tasbih** — Interactive virtual *Tasbih* counter modal.
-- **Prayer Times & Hijri Calendar** — Prayer times lookup and current Hijri date display.
+- **Hijri Calendar & Worship Tracker** — Current Hijri date display, Sunnah fasting reminders, and daily worship tracking.
 - **Share & Export** — Share invocations visually and export to PDF.
 - **Multilingual & Themes** — Supports French (`fr`), English (`en`), and Arabic (`ar`) with full RTL layout, plus Light, Sepia, and Dark themes.
 - **PWA Support** — Installable on mobile and desktop with a web manifest and service worker.
@@ -28,17 +28,15 @@ Live preview: [duaa-app.vercel.app](https://duaa-app.vercel.app/)
 .
 ├── public/                 # PWA manifest, icons, service worker, OG images
 ├── scripts/                # Utility scripts (e.g. generate-og.js)
-├── server/                 # Express API server & invocation datasets
+├── server/                 # Express API server
 │   ├── index.js            # Server entry point (port 3001)
-│   ├── api.js              # REST API routes
-│   ├── duaasData.js        # Invocations dataset
-│   └── azkarData.js        # Morning/evening Azkar dataset
+│   └── api.js              # REST API routes
 ├── src/
 │   ├── catalog/            # Local JSON catalogs synced with Flutter
 │   ├── components/         # React UI components & tab views
 │   ├── data/               # Quran metadata
 │   ├── i18n/               # French, English & Arabic (RTL) translations
-│   ├── services/           # Duaa, Quran, Hijri, Prayer Times, Streak & PDF services
+│   ├── services/           # Duaa, Quran, Hijri, Streak, SEO & PDF services
 │   ├── App.jsx             # Root application component
 │   └── main.jsx            # Vite entry point
 ├── test/                   # Node test suite (i18n RTL, catalogs, Quran)

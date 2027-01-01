@@ -19,22 +19,29 @@ app.use(helmet({
 }));
 
 // ── CORS — Permissive in dev, configurable for production ────────────────────
+const EXTRA_ORIGINS = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 const ALLOWED_ORIGINS = [
+  'https://duaa-app.vercel.app',
   'http://localhost:3000',
   'http://localhost:3001',
   'http://localhost:5173',
   'http://127.0.0.1:3000',
   'http://127.0.0.1:3001',
   'http://127.0.0.1:5173',
+  ...EXTRA_ORIGINS,
 ];
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (mobile apps, curl, Postman, server-side fetch)
-    if (!origin || ALLOWED_ORIGINS.includes(origin) || origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1')) {
+    // Allow requests with no origin (mobile apps, curl, server-side fetch) and explicit allowlist
+    if (!origin || ALLOWED_ORIGINS.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
       callback(null, true);
     } else {
-      callback(null, true); // Allow for local network preview
+      callback(new Error('Origine CORS non autorisée'));
     }
   },
   methods: ['GET', 'POST', 'OPTIONS'],

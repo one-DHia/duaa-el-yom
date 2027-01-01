@@ -27,12 +27,16 @@ test('Le routeur SEO parse et construit les URLs propres FR/EN/AR', () => {
   assert.deepEqual(parsePathname('/adhkar/matin'), { lang: null, tab: 'sabah', hasLangPrefix: false });
   assert.deepEqual(parsePathname('/en/99-noms'), { lang: 'en', tab: 'names', hasLangPrefix: true });
   assert.deepEqual(parsePathname('/tasbih'), { lang: null, tab: 'tasbih', hasLangPrefix: false });
+  assert.deepEqual(parsePathname('/blog'), { lang: null, tab: 'blog', hasLangPrefix: false });
+  assert.deepEqual(parsePathname('/ar/blog'), { lang: 'ar', tab: 'blog', hasLangPrefix: true });
 
   assert.equal(buildPath('daily', 'fr', false), '/');
   assert.equal(buildPath('daily', 'en', true), '/en');
   assert.equal(buildPath('daily', 'ar', true), '/ar');
   assert.equal(buildPath('quran', 'fr', false), '/coran');
   assert.equal(buildPath('sabah', 'ar', true), '/ar/adhkar/matin');
+  assert.equal(buildPath('blog', 'fr', false), '/blog');
+  assert.equal(buildPath('blog', 'en', true), '/en/blog');
 });
 
 test('Chaque route et section À propos/Sources/FAQ est complète en FR, EN et AR', () => {
@@ -69,7 +73,9 @@ test('Les données structurées JSON-LD contiennent WebApplication, BreadcrumbLi
   assert.ok(types.includes('WebSite'));
   assert.ok(types.includes('WebApplication'));
   assert.ok(types.includes('BreadcrumbList'));
-  assert.ok(types.includes('FAQPage'));
+
+  const blogLd = buildStructuredData('blog', 'fr');
+  assert.ok(blogLd['@graph'].some((n) => n['@type'] === 'FAQPage'));
 
   const namesLd = buildStructuredData('names', 'ar', ['الرحمن', 'الرحيم']);
   assert.ok(namesLd['@graph'].some((n) => n['@type'] === 'ItemList' && n.numberOfItems === 2));

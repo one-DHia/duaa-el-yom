@@ -3,7 +3,7 @@ import { Heart, Copy, Share2, Check, ShieldCheck, RotateCcw } from 'lucide-react
 import AudioPlayer from './AudioPlayer';
 import { TRANSLATIONS } from '../i18n/translations';
 
-export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, showToast, lang = 'fr' }) {
+export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, onRecite, showToast, lang = 'fr' }) {
   const [currentCount, setCurrentCount] = useState(0);
   const [copied, setCopied] = useState(false);
   const t = TRANSLATIONS[lang] || TRANSLATIONS.fr;
@@ -19,6 +19,7 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
     if (currentCount < targetCount) {
       const next = currentCount + 1;
       setCurrentCount(next);
+      if (onRecite) onRecite();
       if (next === targetCount && showToast) {
         showToast(t.completedTitle);
       }
@@ -153,7 +154,7 @@ export default function ZikrCard({ zikr, isFavorite, onToggleFavorite, onShare, 
         )}
       </div>
 
-      <AudioPlayer textArabic={zikr.arabic} lang={lang} />
+      <AudioPlayer duaa={zikr} textArabic={zikr.arabic} lang={lang} />
     </div>
   );
 }

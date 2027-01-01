@@ -1,7 +1,8 @@
 import React from 'react';
-import { BookOpen, ShieldCheck, HelpCircle, ExternalLink } from 'lucide-react';
+import { BookOpen, ShieldCheck, HelpCircle, ExternalLink, ArrowLeft, ArrowRight } from 'lucide-react';
 import { ABOUT_CONTENT, GITHUB_URL } from '../data/seoData';
 import { buildPath } from '../services/seoRouter';
+import GooglePlayBanner from './GooglePlayBanner';
 
 const QUICK_LINKS = [
   ['quran', 'Coran (Hafs & Warsh)', 'Quran (Hafs & Warsh)', 'القرآن الكريم'],
@@ -26,9 +27,13 @@ export default function AboutSourcesFaq({ lang = 'fr', go }) {
 
   return (
     <section className="seo-info" aria-labelledby="seo-info-heading">
-      <h2 id="seo-info-heading" className="seo-info-title">
+      <button type="button" className="seo-back-btn" onClick={() => go('daily')}>
+        {lang === 'ar' ? <ArrowRight size={15} aria-hidden="true" /> : <ArrowLeft size={15} aria-hidden="true" />}
+        <span>{lang === 'ar' ? 'الرئيسية' : lang === 'en' ? 'Home' : 'Accueil'}</span>
+      </button>
+      <h1 id="seo-info-heading" className="seo-info-title">
         {c.sectionTitle}
-      </h2>
+      </h1>
 
       <div className="seo-info-grid">
         <article className="seo-card">
@@ -81,6 +86,8 @@ export default function AboutSourcesFaq({ lang = 'fr', go }) {
           </div>
         </article>
       </div>
+
+      <GooglePlayBanner lang={lang} variant="full" />
 
       <div className="seo-faq">
         <h3>

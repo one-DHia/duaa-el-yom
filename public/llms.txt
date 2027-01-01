@@ -31,6 +31,8 @@
 - [Hijri Calendar](https://duaa-app.vercel.app/hijri): Current Islamic date and White Days (13, 14, 15).
 - [Digital Tasbih](https://duaa-app.vercel.app/tasbih): Online dhikr counter.
 - [Daily Worship Tracker](https://duaa-app.vercel.app/suivi): Local-only checklist for the 5 prayers, morning/evening Adhkar, and Quran.
+- [Blog, Sources & FAQ](https://duaa-app.vercel.app/blog): Detailed guide, authentic Islamic sources, and frequently asked questions.
+- [Verified Islamic AI Assistant](https://duaa-app.vercel.app/assistant): Evidence-based Q&A citing Quran and Hadith proofs with authenticity grading (Sahih, Hasan, Da'if, Mawdu').
 
 ## Optional REST API (Self-Hosted Express Server)
 

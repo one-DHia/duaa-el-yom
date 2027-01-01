@@ -148,7 +148,7 @@ export function buildStructuredData(tab = 'daily', lang = 'fr', extraItems = nul
     itemListElement: breadcrumbs,
   });
 
-  if (tab === 'daily') {
+  if (tab === 'blog') {
     graph.push({
       '@type': 'FAQPage',
       mainEntity: about.faq.map((item) => ({

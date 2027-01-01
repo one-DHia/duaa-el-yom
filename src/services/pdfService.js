@@ -2,16 +2,27 @@
  * PDF / Printable Booklet Generator Service for Supplications
  */
 
+function escapeHtml(value = '') {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function generatePrintableBooklet(duaas = [], title = 'Recueil d\'Invocations • DUAA Islamic App', lang = 'fr') {
   const printWindow = window.open('', '_blank');
   if (!printWindow) return false;
+  printWindow.opener = null;
+  const safeTitle = escapeHtml(title);
 
   const html = `
     <!DOCTYPE html>
     <html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">
     <head>
       <meta charset="UTF-8">
-      <title>${title}</title>
+      <title>${safeTitle}</title>
       <style>
         @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap');
         
@@ -110,17 +121,17 @@ export function generatePrintableBooklet(duaas = [], title = 'Recueil d\'Invocat
     </head>
     <body>
       <div class="header">
-        <h1>${title}</h1>
+        <h1>${safeTitle}</h1>
         <p>${lang==='ar'?'دعاء اليوم':'DUAA Islamic App • Invocations Quotidiennes & Remèdes du Cœur'}</p>
       </div>
 
-      ${duaas.map((d, idx) => `
+      ${duaas.map((d) => `
         <div class="duaa-item">
-          <div class="duaa-category">${lang==='ar'?d.categoryAr:d.category || d.categoryEn || 'Invocation'}</div>
-          <div class="arabic-text">${d.arabic}</div>
-          ${lang==='ar'?'':`<div class="transliteration">${d.transliteration}</div>
-          <div class="translation">"${lang === 'en' && d.english ? d.english : d.french}"</div>
-          ${(d.benefit || d.benefitEn) ? `<div class="benefit">💡 <strong>${lang === 'en' ? 'Benefit' : 'Bienfait'} :</strong> ${lang === 'en' && d.benefitEn ? d.benefitEn : d.benefit}</div>` : ''}`}
+          <div class="duaa-category">${escapeHtml(lang==='ar'?d.categoryAr:d.category || d.categoryEn || 'Invocation')}</div>
+          <div class="arabic-text">${escapeHtml(d.arabic)}</div>
+          ${lang==='ar'?'':`<div class="transliteration">${escapeHtml(d.transliteration)}</div>
+          <div class="translation">"${escapeHtml(lang === 'en' && d.english ? d.english : d.french)}"</div>
+          ${(d.benefit || d.benefitEn) ? `<div class="benefit">💡 <strong>${lang === 'en' ? 'Benefit' : 'Bienfait'} :</strong> ${escapeHtml(lang === 'en' && d.benefitEn ? d.benefitEn : d.benefit)}</div>` : ''}`}
         </div>
       `).join('')}
 

@@ -77,7 +77,7 @@ export default function DailyDuaaCard({ duaa, isFavorite, onToggleFavorite, onSh
         </div>
       )}
 
-      <AudioPlayer textArabic={duaa.arabic} lang={lang} />
+      <AudioPlayer duaa={duaa} textArabic={duaa.arabic} lang={lang} />
 
       {lang!=='ar' && duaa.tags && duaa.tags.length > 0 && (
         <div className="tags-list">
